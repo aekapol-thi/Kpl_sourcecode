@@ -1,0 +1,29 @@
+# Apache/LiteSpeed (cPanel shared hosting) — จำเป็นสำหรับ React Router (BrowserRouter)
+# ทุก path ที่ไม่ใช่ไฟล์จริงต้องตกไปที่ index.html ไม่งั้น /exhibition/xxx จะเป็น 404 ตอนรีเฟรช
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# MIME สำหรับโมเดล 3D / SVG / webmanifest
+<IfModule mod_mime.c>
+  AddType model/gltf-binary .glb
+  AddType model/gltf+json .gltf
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# service worker ห้ามถูก cache ไม่งั้นอัปเดตไม่เข้า
+<FilesMatch "^(sw\.js|registerSW\.js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</FilesMatch>

@@ -1,0 +1,6 @@
+# กันไว้อีกชั้น: ถ้า Apache เสิร์ฟโฟลเดอร์นี้ตรง ๆ (ตั้ง Document Root ผิด) ห้ามเปิดไฟล์สำคัญของระบบ
+# ปกติ Node.js เป็นคนตอบทุก request และ Document Root ควรเป็นโฟลเดอร์ public/ ไฟล์นี้จึงไม่มีผล
+<FilesMatch "^(\.env.*|package(-lock)?\.json|app\.js|reinstall\.flag)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(dist|node_modules|knowledge|install-ui)(/|$)

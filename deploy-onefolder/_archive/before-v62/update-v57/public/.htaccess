@@ -1,0 +1,19 @@
+# ไม่ใช้กฎ rewrite ไป index.html ที่นี่ — แอป Node.js (app.js) จัดการ React Router และ /install เอง
+# ถ้าใส่กฎนั้น Apache จะตอบ index.html ให้ทุก path ก่อนถึง Node.js ทำให้หน้า /install เปิดไม่ได้
+DirectoryIndex index.html
+Options -Indexes
+
+# MIME สำหรับโมเดล 3D / SVG / webmanifest
+<IfModule mod_mime.c>
+  AddType model/gltf-binary .glb
+  AddType model/gltf+json .gltf
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# service worker ห้ามถูก cache ไม่งั้นอัปเดตไม่เข้า
+<FilesMatch "^(sw\.js|registerSW\.js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</FilesMatch>

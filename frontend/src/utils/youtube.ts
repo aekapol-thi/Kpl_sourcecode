@@ -1,0 +1,37 @@
+/** ดึง video ID จาก URL YouTube ได้ทุกรูปแบบที่พบบ่อย (youtu.be, watch?v=, /embed/, /shorts/) */
+export function getYoutubeId(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('youtu.be')) return u.pathname.slice(1) || null;
+    if (u.hostname.includes('youtube.com')) {
+      if (u.pathname === '/watch') return u.searchParams.get('v');
+      const match = u.pathname.match(/\/(embed|shorts)\/([^/?]+)/);
+      if (match) return match[2];
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * สร้าง URL สำหรับฝัง iframe แบบเล่นอัตโนมัติ
+ * หมายเหตุ: เบราว์เซอร์อนุญาต autoplay เฉพาะวิดีโอที่ปิดเสียง (mute=1) เท่านั้น
+ * ผู้ชมกดปุ่มเปิดเสียงในตัวเล่นของ YouTube เองได้
+ */
+export function toYoutubeEmbedUrl(url: string, options: { loop?: boolean } = {}): string | null {
+  const id = getYoutubeId(url);
+  if (!id) return null;
+  const params = new URLSearchParams({
+    autoplay: '1',
+    mute: '1',
+    rel: '0',
+    modestbranding: '1',
+    playsinline: '1',
+  });
+  if (options.loop) {
+    params.set('loop', '1');
+    params.set('playlist', id); // YouTube ต้องใช้ playlist=วนซ้ำวิดีโอเดียว ควบคู่กับ loop=1
+  }
+  return `https://www.youtube.com/embed/${id}?${params.toString()}`;
+}

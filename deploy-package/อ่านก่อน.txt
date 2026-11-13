@@ -1,0 +1,46 @@
+ชุดอัปโหลดสำเร็จรูป — ไม่ต้องแก้ไฟล์อะไรเลย
+=============================================
+
+มี 2 โฟลเดอร์ ให้อัปโหลดไปไว้ที่ "ระดับบนสุด" ของ FTP (ที่เดียวกับโฟลเดอร์ httpdocs / jbics.thcodecraft.com)
+
+  1) jbics.thcodecraft.com   = หน้าเว็บ (frontend)  -> ใช้ทับโฟลเดอร์เดิมชื่อเดียวกันบนเซิร์ฟเวอร์
+  2) jbics-backend           = ระบบหลังบ้าน (API)    -> โฟลเดอร์ใหม่ ห้ามไว้ในข้อ 1
+
+ขั้นตอน (FileZilla)
+-------------------
+ก. ในโฟลเดอร์ /jbics.thcodecraft.com บนเซิร์ฟเวอร์ ให้ลบไฟล์ backend ที่เคยอัปโหลดผิดที่ออกให้หมดก่อน
+   (dist, install-ui, knowledge, migrations, node_modules, seeds, src, app.js, package.json ฯลฯ)
+ข. เมนู Server > Force showing hidden files  (เพื่อให้เห็นไฟล์ .htaccess)
+ค. อัปโหลด "ไฟล์ข้างใน" โฟลเดอร์ jbics.thcodecraft.com ของชุดนี้ ไปไว้ใน /jbics.thcodecraft.com
+   ต้องเห็น index.html อยู่ที่ /jbics.thcodecraft.com/index.html
+ง. อัปโหลดโฟลเดอร์ jbics-backend ทั้งโฟลเดอร์ ไปไว้ที่ /jbics-backend (นอก jbics.thcodecraft.com)
+จ. เปิด https://jbics.thcodecraft.com/  -> ต้องเห็นหน้าแรกของนิทรรศการ (หายจาก 403)
+
+เปิดใช้ระบบหลังบ้าน (ทำหลังข้อ จ.)
+----------------------------------
+Plesk > jbics.thcodecraft.com > Node.js
+  - Application Root    : /jbics-backend
+  - Application Startup File : app.js
+  - Node.js version     : 18 ขึ้นไป
+  กด Enable Node.js (ไม่ต้องกด NPM install เพราะแพ็กเกจมี node_modules ให้แล้ว)
+แล้วเปิด https://jbics.thcodecraft.com/install  เพื่อตั้งค่าฐานข้อมูล + รหัส Superadmin
+
+หมายเหตุ
+- ต้องสร้างฐานข้อมูล MySQL ใน Plesk (Databases) ไว้ก่อน แล้วนำชื่อ/ผู้ใช้/รหัสผ่านมากรอกในหน้า /install
+- ถ้าไม่เห็นเมนู Node.js ใน Plesk แปลว่าแพ็กเกจโฮสต์ไม่รองรับ ให้ติดต่อ Hostatom ขอเปิดใช้
+
+ติดตั้งใหม่ทั้งหมด (เริ่มใหม่ตั้งแต่ศูนย์)
+-----------------------------------------
+หลังติดตั้งสำเร็จ wizard จะล็อกตัวเอง (กันคนอื่นมาติดตั้งทับ) ถ้าต้องการติดตั้งใหม่ทั้งหมด:
+  1) เปิด https://jbics.thcodecraft.com/install
+  2) กรอกอีเมล + รหัสผ่าน Superadmin เดิม -> กด "ติดตั้งใหม่ทั้งหมด"
+  3) กรอกฐานข้อมูล -> ตั้งบัญชี Superadmin ใหม่
+  4) ติ๊ก "ล้างข้อมูลเดิมทั้งหมด" (ติ๊กไว้ให้แล้ว) = ลบทุกตารางของระบบแล้วสร้างใหม่
+     ติ๊ก "ใส่ข้อมูลตัวอย่าง" ถ้าอยากได้ห้อง/ชิ้นงานตัวอย่าง
+  5) กดติดตั้งใหม่ แล้ว Restart App ใน Plesk > Node.js
+
+ลืมรหัสผ่าน Superadmin เดิม?
+  สร้างไฟล์เปล่าชื่อ  reinstall.flag  ในโฟลเดอร์ /jbics-backend ผ่าน FTP แล้วเปิด /install
+  จะเข้าหน้าติดตั้งได้เลยโดยไม่ต้องใช้รหัสเดิม (ไฟล์นี้ถูกลบเองหลังติดตั้งเสร็จ)
+
+หมายเหตุ: "ล้างข้อมูล" ลบเฉพาะตารางของระบบนี้ ตารางของเว็บอื่นในฐานข้อมูลเดียวกันจะไม่ถูกแตะ

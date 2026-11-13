@@ -1,0 +1,16 @@
+{
+  "title": "Guided tours",
+  "empty": "No guided tours are available right now",
+  "duration": "About {{minutes}} minutes",
+  "difficulty": {
+    "label": "Level",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "In depth"
+  },
+  "step": "Stop {{current}} of {{total}}",
+  "start": "Start tour",
+  "stop": "End tour",
+  "goTo": "Go to {{room}}",
+  "finished": "Tour complete — thank you for visiting!"
+}

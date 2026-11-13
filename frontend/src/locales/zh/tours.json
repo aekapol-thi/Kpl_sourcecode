@@ -1,0 +1,16 @@
+{
+  "title": "导览路线",
+  "empty": "暂无可用的导览路线",
+  "duration": "约 {{minutes}} 分钟",
+  "difficulty": {
+    "label": "难度",
+    "easy": "轻松",
+    "medium": "适中",
+    "hard": "深度"
+  },
+  "step": "第 {{current}} 站，共 {{total}} 站",
+  "start": "开始导览",
+  "stop": "结束导览",
+  "goTo": "前往{{room}}",
+  "finished": "导览结束，感谢参观！"
+}

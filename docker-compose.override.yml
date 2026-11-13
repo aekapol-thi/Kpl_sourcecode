@@ -1,0 +1,10 @@
+# สำหรับทดสอบในเครื่อง dev เท่านั้น — เปิดพอร์ตตรงจาก frontend/backend
+# โดยข้าม proxy (ซึ่งต้องมีใบรับรอง SSL ก่อนถึงจะสตาร์ตได้)
+# ตอน deploy จริงบนเซิร์ฟเวอร์ ให้ลบไฟล์นี้ทิ้งแล้วใช้ proxy ตาม docker-compose.yml ปกติ
+services:
+  backend:
+    ports:
+      - '5000:5000'
+  frontend:
+    ports:
+      - '8080:80'

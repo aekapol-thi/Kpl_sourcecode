@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+logs/
+coverage/
+.DS_Store
+.vite/
+*.tsbuildinfo
+
+# --- แพ็กเกจ deploy: dist/ คือโค้ดที่คอมไพล์แล้วซึ่งเป็น "ซอร์สจริง" ของเวอร์ชันที่ติดตั้ง (ไม่มี TypeScript ต้นฉบับ) ต้องเก็บไว้ ---
+!deploy-windows/dist/
+!deploy-onefolder/**/dist/
+# ไฟล์ล็อกชั่วคราวของเครื่องมือ
+.claude/scheduled_tasks.lock

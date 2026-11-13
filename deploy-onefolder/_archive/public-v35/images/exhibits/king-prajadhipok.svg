@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="450" viewBox="0 0 700 450">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241a12"/>
+      <stop offset="1" stop-color="#12100c"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#e8c67a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e8c67a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d99a"/>
+      <stop offset="1" stop-color="#b6863c"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="450" fill="url(#bg3)"/>
+  <circle cx="350" cy="190" r="220" fill="url(#glow3)"/>
+  <rect x="18" y="18" width="664" height="414" fill="none" stroke="#c9a55c" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- ornamental medallion frame -->
+  <g transform="translate(350,200)">
+    <circle r="118" fill="#1a1611" stroke="url(#gold3)" stroke-width="4"/>
+    <circle r="98" fill="none" stroke="#c9a55c" stroke-width="1.2" opacity="0.6"/>
+    <!-- eight-point radiant star motif, not a portrait -->
+    <g stroke="url(#gold3)" stroke-width="2" opacity="0.85">
+      <line x1="0" y1="-90" x2="0" y2="90"/>
+      <line x1="-90" y1="0" x2="90" y2="0"/>
+      <line x1="-64" y1="-64" x2="64" y2="64"/>
+      <line x1="-64" y1="64" x2="64" y2="-64"/>
+    </g>
+    <circle r="34" fill="url(#gold3)"/>
+    <text x="0" y="12" text-anchor="middle" font-family="'Noto Sans Thai', serif" font-size="30" font-weight="700" fill="#1a1206">ร.๗</text>
+  </g>
+
+  <text x="350" y="360" text-anchor="middle" font-family="'Noto Sans Thai', sans-serif" font-size="22" fill="#f3d99a" font-weight="700">พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว</text>
+  <text x="350" y="388" text-anchor="middle" font-family="'Noto Sans Thai', sans-serif" font-size="14" fill="#9a8a6f">รัชกาลที่ 7 แห่งราชวงศ์จักรี</text>
+  <text x="350" y="416" text-anchor="middle" font-family="'Noto Sans Thai', sans-serif" font-size="12" fill="#6b6152" font-style="italic">ภาพประกอบ · รอเพิ่มเติมภาพจากหอจดหมายเหตุแห่งชาติ</text>
+</svg>

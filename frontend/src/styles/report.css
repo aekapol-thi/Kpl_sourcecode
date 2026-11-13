@@ -1,0 +1,279 @@
+/* ======================================================================
+   รายงานสถิติผู้เข้าชม (ส่งออก PDF) — เทมเพลตทางการ A4
+   - บนหน้าจอซ่อนไว้ (display:none) ใช้เฉพาะตอนพิมพ์/บันทึกเป็น PDF
+   - หัวเอกสาร (โลโก้) อยู่ใน <thead> จึงซ้ำทุกหน้าที่พิมพ์
+   ====================================================================== */
+.vr-doc {
+  display: none;
+  --vr-navy: #863055;
+  --vr-green: #98305b;
+  --vr-red: #c1272d;
+  --vr-line: #e4cfd8;
+  --vr-soft: #fbf3f6;
+  color: #612e44;
+  background: #ffffff;
+  font-family: 'Bai Jamjuree', 'Noto Sans Thai', 'Sarabun', Tahoma, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.vr-doc * {
+  box-sizing: border-box;
+}
+.vr-page {
+  width: 100%;
+  border-collapse: collapse;
+}
+.vr-page > thead,
+.vr-page > tfoot {
+  display: table-header-group;
+}
+.vr-page > tfoot {
+  display: table-footer-group;
+}
+.vr-page td {
+  padding: 0;
+}
+
+/* หัวเอกสาร (ซ้ำทุกหน้า) */
+.vr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12mm;
+  padding-bottom: 3mm;
+  margin-bottom: 5mm;
+  border-bottom: 1.2mm solid var(--vr-navy);
+  position: relative;
+}
+.vr-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2.4mm;
+  width: 38mm;
+  height: 1.2mm;
+  background: var(--vr-green);
+}
+.vr-logo {
+  height: 14mm;
+  width: auto;
+  display: block;
+}
+.vr-head-r {
+  text-align: right;
+  font-size: 9pt;
+  color: #754a5c;
+  line-height: 1.35;
+}
+.vr-head-r b {
+  display: block;
+  color: var(--vr-navy);
+  font-size: 11pt;
+}
+
+/* ชื่อรายงาน */
+.vr-title {
+  margin: 0 0 1mm;
+  text-align: center;
+  color: var(--vr-navy);
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.vr-sub {
+  margin: 0 0 5mm;
+  text-align: center;
+  color: #8a576c;
+  font-size: 11pt;
+}
+.vr-meta {
+  width: 100%;
+  margin-bottom: 5mm;
+  border-collapse: collapse;
+  font-size: 10pt;
+}
+.vr-meta th,
+.vr-meta td {
+  padding: 1.6mm 3mm;
+  border: 0.3mm solid var(--vr-line);
+  text-align: left;
+  vertical-align: top;
+}
+.vr-meta th {
+  width: 32mm;
+  background: var(--vr-soft);
+  color: var(--vr-navy);
+  font-weight: 600;
+}
+
+/* หัวข้อส่วน */
+.vr-h2 {
+  margin: 6mm 0 2.5mm;
+  padding: 1.2mm 3mm;
+  border-left: 1.6mm solid var(--vr-green);
+  background: var(--vr-soft);
+  color: var(--vr-navy);
+  font-size: 12pt;
+  font-weight: 700;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.vr-note {
+  margin: 1.5mm 0 0;
+  color: #825a6b;
+  font-size: 8.8pt;
+}
+
+/* ตารางข้อมูล */
+.vr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.8pt;
+}
+.vr-table th,
+.vr-table td {
+  padding: 1.3mm 2.6mm;
+  border: 0.3mm solid var(--vr-line);
+}
+.vr-table thead th {
+  background: var(--vr-navy);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+}
+.vr-table tbody tr:nth-child(even) td {
+  background: #fdfafb;
+}
+.vr-table td.n,
+.vr-table th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vr-table tfoot td,
+.vr-table tr.total td {
+  background: #f8e8ef;
+  color: var(--vr-navy);
+  font-weight: 700;
+}
+.vr-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+/* ตารางในส่วนเนื้อหา: หัวตารางซ้ำเมื่อข้ามหน้า */
+.vr-table thead {
+  display: table-header-group;
+}
+
+/* การ์ดตัวเลขสรุป */
+.vr-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2.5mm;
+}
+.vr-kpi {
+  padding: 2.4mm 2.6mm;
+  border: 0.3mm solid var(--vr-line);
+  border-top: 1.2mm solid var(--vr-green);
+  border-radius: 1.5mm;
+  background: #ffffff;
+  break-inside: avoid;
+}
+.vr-kpi small {
+  display: block;
+  color: #825a6b;
+  font-size: 8.4pt;
+}
+.vr-kpi b {
+  display: block;
+  color: var(--vr-navy);
+  font-size: 15pt;
+  line-height: 1.2;
+}
+.vr-kpi em {
+  font-style: normal;
+  color: #906a7a;
+  font-size: 7.8pt;
+}
+
+/* กราฟ */
+.vr-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 1mm 0;
+  break-inside: avoid;
+}
+.vr-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  break-inside: avoid;
+}
+.vr-cols .vr-table {
+  font-size: 9pt;
+}
+
+/* ลงนาม */
+.vr-sign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16mm;
+  margin-top: 14mm;
+  break-inside: avoid;
+  text-align: center;
+  font-size: 10pt;
+}
+.vr-sign div {
+  padding-top: 12mm;
+}
+.vr-sign hr {
+  margin: 0 8mm 1.5mm;
+  border: 0;
+  border-top: 0.3mm solid #612e44;
+}
+.vr-sign small {
+  display: block;
+  color: #825a6b;
+}
+
+/* ท้ายเอกสาร (ซ้ำทุกหน้า) */
+.vr-foot {
+  margin-top: 4mm;
+  padding-top: 2mm;
+  border-top: 0.3mm solid var(--vr-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  color: #906a7a;
+  font-size: 8pt;
+}
+.vr-foot b {
+  color: var(--vr-navy);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm 14mm;
+    @bottom-right {
+      content: 'หน้า ' counter(page) ' / ' counter(pages);
+      font-size: 8pt;
+      color: #906a7a;
+    }
+  }
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  /* ซ่อนทุกอย่างของแอป เหลือเฉพาะรายงาน */
+  body > *:not(.vr-doc) {
+    display: none !important;
+  }
+  .vr-doc {
+    display: block !important;
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "app": {
+    "title": "颂扬拉玛七世王后兰芭碧（Rambhai Barni）",
+    "subtitle": "线上巡回展览 · 王后诞辰120周年暨册封王后100周年",
+    "kicker": "沉浸式3D展览 · 随时随地参观"
+  },
+  "home": {
+    "features": {
+      "tour": {
+        "title": "3D 漫游参观",
+        "desc": "自由探索虚拟展区，点击发光标记了解每块展板的内容"
+      },
+      "lang": {
+        "title": "支持 3 种语言",
+        "desc": "泰语、英语与中文，参观过程中可随时切换"
+      }
+    },
+    "stats": {
+      "rooms": "展厅",
+      "exhibits": "展品",
+      "floors": "楼层"
+    },
+    "visitors": "累计访客",
+    "visitorsUnit": "人",
+    "ar": {
+      "badge": "AR · 3D",
+      "title": "进入展览",
+      "desc": "通过两大主题、六个展区，了解兰芭碧王后的生平、事迹与风范。",
+      "cta": "开始参观",
+      "others": "其他展览"
+    },
+    "history": {
+      "kicker": "重要时刻 · 颂扬兰芭碧王后",
+      "spaces": "展览目的",
+      "timeline": "重要时间线"
+    }
+  },
+  "nav": {
+    "home": "首页",
+    "explore": "进入展览",
+    "tour": "导览路线",
+    "search": "搜索",
+    "map": "展览平面图",
+    "settings": "设置",
+    "back": "返回",
+    "mapShow": "显示平面图",
+    "mapHide": "收起平面图",
+    "admin": "管理员",
+    "game": "历史解谜游戏"
+  },
+  "buttons": {
+    "start": "开始",
+    "play": "播放",
+    "pause": "暂停",
+    "resume": "继续",
+    "next": "下一个",
+    "previous": "上一个",
+    "close": "关闭",
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "send": "发送",
+    "clear": "清空",
+    "retry": "重试"
+  },
+  "controls": {
+    "title": "操作方式",
+    "move": "移动",
+    "look": "环视",
+    "interact": "互动",
+    "sprint": "疾走",
+    "moveHint": "使用 W A S D 或方向键行走",
+    "lookHint": "按住并拖动鼠标环视四周",
+    "interactHint": "点击发光标记查看展品详情",
+    "touchHint": "滑动查看，点击互动",
+    "floor": "楼层",
+    "quality": "画质",
+    "qualityLow": "低",
+    "qualityMedium": "中",
+    "qualityHigh": "高"
+  },
+  "exhibit": {
+    "details": "详情",
+    "related": "相关展品",
+    "category": "类别",
+    "listen": "收听讲解",
+    "noDescription": "该展品暂无说明。",
+    "viewFull": "查看大图",
+    "zoomIn": "点击图片放大",
+    "zoomOut": "点击图片缩小"
+  },
+  "loading": {
+    "assets": "正在加载展览…",
+    "models": "正在加载3D模型…",
+    "ready": "已就绪",
+    "tips": [
+      "使用 W A S D 在展厅中行走",
+      "点击发光标记阅读展品介绍",
+      "打开地图可直接传送到其他展厅"
+    ]
+  },
+  "errors": {
+    "generic": "出现错误，请重试。",
+    "network": "无法连接服务器",
+    "notFound": "未找到相关内容",
+    "webgl": "您的设备不支持 WebGL，无法显示3D画面。"
+  },
+  "status": {
+    "offline": "离线 — 正在显示已保存的内容",
+    "online": "已恢复在线"
+  },
+  "language": "语言",
+  "zone": {
+    "label": "展区",
+    "floor": "{{floor}}楼",
+    "position": "第{{index}}展区，共{{total}}个",
+    "prev": "上一个展区",
+    "next": "下一个展区",
+    "all": "选择展区",
+    "current": "当前位置",
+    "door": "前往",
+    "doorHint": "点击门前往",
+    "upstairs": "上到{{floor}}楼",
+    "downstairs": "下到{{floor}}楼",
+    "entered": "您现在位于"
+  },
+  "plan": {
+    "title": "展览平面图",
+    "subtitle": "分楼层的室内平面图——点击展区前往，点击编号图钉查看展板",
+    "open": "平面图",
+    "zones": "展区",
+    "noZones": "本层暂无开放展区",
+    "soon": "敬请期待",
+    "goTo": "前往",
+    "entrance": "主入口",
+    "legend": "图例",
+    "legendYou": "您的位置与朝向",
+    "legendZone": "展区（点击前往）",
+    "legendPin": "展板（点击查看）",
+    "legendStairs": "楼梯",
+    "legendDoor": "门 / 开口",
+    "disclaimer": "本图为依据两层殖民风格建筑绘制的示意平面图，并非原始建筑图纸，房间尺寸与位置可能与实际建筑不同。"
+  },
+  "connect": {
+    "goTo": "前往",
+    "door": "门",
+    "portal": "拱廊",
+    "press": "穿过",
+    "tap": "点击前往"
+  }
+}

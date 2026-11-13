@@ -1,0 +1,152 @@
+{
+  "app": {
+    "title": "In Honour of Queen Rambhai Barni, Queen Consort of King Rama VII",
+    "subtitle": "An online travelling exhibition · the 120th anniversary of her birth and the 100th anniversary of her investiture as Queen Consort",
+    "kicker": "Immersive 3D Exhibition · Open anytime, anywhere"
+  },
+  "home": {
+    "features": {
+      "tour": {
+        "title": "Walk through in 3D",
+        "desc": "Explore the virtual exhibition zones and click the glowing markers to see the details of each board"
+      },
+      "lang": {
+        "title": "3 languages supported",
+        "desc": "Thai, English and Chinese — switch anytime while you visit"
+      }
+    },
+    "stats": {
+      "rooms": "Rooms",
+      "exhibits": "Exhibits",
+      "floors": "Floors"
+    },
+    "visitors": "Total visitors",
+    "visitorsUnit": "",
+    "ar": {
+      "badge": "AR · 3D",
+      "title": "Enter the exhibition",
+      "desc": "Learn about the life, royal works and conduct of Queen Rambhai Barni through two exhibitions in six zones.",
+      "cta": "Start exploring",
+      "others": "Other exhibitions"
+    },
+    "history": {
+      "kicker": "Key milestones · in honour of Queen Rambhai Barni",
+      "spaces": "Objectives of the exhibition",
+      "timeline": "Timeline of key milestones"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "explore": "Enter exhibition",
+    "tour": "Guided tour",
+    "search": "Search",
+    "map": "Exhibition Map",
+    "settings": "Settings",
+    "back": "Back",
+    "mapShow": "Show map",
+    "mapHide": "Collapse map",
+    "admin": "Admin",
+    "game": "Historical puzzle game"
+  },
+  "buttons": {
+    "start": "Start",
+    "play": "Play",
+    "pause": "Pause",
+    "resume": "Resume",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "send": "Send",
+    "clear": "Clear",
+    "retry": "Retry"
+  },
+  "controls": {
+    "title": "Controls",
+    "move": "Move",
+    "look": "Look around",
+    "interact": "Interact",
+    "sprint": "Sprint",
+    "moveHint": "Use W A S D or the arrow keys to walk",
+    "lookHint": "Click and drag to look around",
+    "interactHint": "Click a glowing marker to open an exhibit",
+    "touchHint": "Swipe to look, tap to interact",
+    "floor": "Floor",
+    "quality": "Graphics quality",
+    "qualityLow": "Low",
+    "qualityMedium": "Medium",
+    "qualityHigh": "High"
+  },
+  "exhibit": {
+    "details": "Details",
+    "related": "Related exhibits",
+    "category": "Category",
+    "listen": "Listen to narration",
+    "noDescription": "No description available for this exhibit yet.",
+    "viewFull": "View full image",
+    "zoomIn": "Click the image to zoom in",
+    "zoomOut": "Click the image to zoom out"
+  },
+  "loading": {
+    "assets": "Loading the exhibition...",
+    "models": "Loading 3D models...",
+    "ready": "Ready",
+    "tips": [
+      "Use W A S D to walk through each room",
+      "Click a glowing marker to read about an exhibit",
+      "Open the map to teleport straight to another room"
+    ]
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Cannot reach the server",
+    "notFound": "We couldn't find what you were looking for",
+    "webgl": "Your device does not support WebGL, so the 3D view cannot be shown."
+  },
+  "status": {
+    "offline": "Offline — showing saved content",
+    "online": "Back online"
+  },
+  "language": "Language",
+  "zone": {
+    "label": "Zone",
+    "floor": "Floor {{floor}}",
+    "position": "Zone {{index}} of {{total}}",
+    "prev": "Previous zone",
+    "next": "Next zone",
+    "all": "Choose a zone",
+    "current": "You are here",
+    "door": "Go to",
+    "doorHint": "Click the door to go",
+    "upstairs": "Up to floor {{floor}}",
+    "downstairs": "Down to floor {{floor}}",
+    "entered": "You are in"
+  },
+  "plan": {
+    "title": "Exhibition Floor Plan",
+    "subtitle": "Interior plan by floor — click an exhibition zone to walk there, or a numbered pin to view the panel",
+    "open": "Floor plan",
+    "zones": "Exhibition zones",
+    "noZones": "No exhibition zone is open on this floor yet",
+    "soon": "coming soon",
+    "goTo": "Go to",
+    "entrance": "Main entrance",
+    "legend": "Legend",
+    "legendYou": "Your position and direction",
+    "legendZone": "Exhibition zone (click to walk)",
+    "legendPin": "Exhibit panel (click for details)",
+    "legendStairs": "Stairs",
+    "legendDoor": "Door / opening",
+    "disclaimer": "An illustrative plan based on a two-storey colonial-style building — not the original architectural drawing. Room sizes and positions may differ from the real building."
+  },
+  "connect": {
+    "goTo": "Go to",
+    "door": "Door",
+    "portal": "Archway",
+    "press": "to walk through",
+    "tap": "Tap to go"
+  }
+}

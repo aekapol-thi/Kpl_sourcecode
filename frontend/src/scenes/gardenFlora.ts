@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 /**
  * พรรณไม้ที่ตั้งพระนามเพื่อเทิดพระเกียรติสมเด็จพระนางเจ้ารำไพพรรณี (ตรงกับป้ายนิทรรศการ 6 ป้าย)
@@ -104,6 +105,56 @@ function tube(a: THREE.Vector3, b: THREE.Vector3, r0: number, r1: number, mat: T
   m.position.copy(a);
   m.quaternion.setFromUnitVectors(Z, b.clone().sub(a).normalize());
   return m;
+}
+
+
+/**
+ * โมเดล 3 มิติจริง (Meshy) ที่ย่อแล้ว: กล้วยไม้ม่วง (orchid.glb) และต้นไม้ดอกชมพู (blossom.glb)
+ * สีอยู่ที่จุดยอด (COLOR_0) — แปลงจาก sRGB เป็น linear ตอนโหลด; ปรับขนาดให้สูง targetHeight เมตร และวางฐานที่ y = 0
+ */
+const modelCache = new Map<string, Promise<THREE.Object3D | null>>();
+function loadFloraModel(url: string, targetHeight: number): Promise<THREE.Object3D | null> {
+  const key = `${url}|${targetHeight}`;
+  let p = modelCache.get(key);
+  if (!p) {
+    p = new Promise((resolve) => {
+      new GLTFLoader().load(
+        url,
+        (gltf) => {
+          const root = gltf.scene;
+          const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide });
+          root.traverse((o) => {
+            const m = o as THREE.Mesh;
+            if (!m.isMesh) return;
+            m.material = mat;
+            if (!m.geometry.getAttribute('normal')) m.geometry.computeVertexNormals();
+            const col = m.geometry.getAttribute('color');
+            if (col && !m.geometry.userData.linearized) {
+              const c = new THREE.Color();
+              for (let i = 0; i < col.count; i++) {
+                c.setRGB(col.getX(i), col.getY(i), col.getZ(i), THREE.SRGBColorSpace);
+                col.setXYZ(i, c.r, c.g, c.b);
+              }
+              col.needsUpdate = true;
+              m.geometry.userData.linearized = true;
+            }
+          });
+          const box = new THREE.Box3().setFromObject(root);
+          const size = box.getSize(new THREE.Vector3());
+          const k = targetHeight / Math.max(size.y, 1e-3);
+          const holder = new THREE.Group();
+          root.scale.setScalar(k);
+          root.position.set(-((box.min.x + box.max.x) / 2) * k, -box.min.y * k, -((box.min.z + box.max.z) / 2) * k);
+          holder.add(root);
+          resolve(holder);
+        },
+        undefined,
+        () => resolve(null)
+      );
+    });
+    modelCache.set(key, p);
+  }
+  return p;
 }
 
 export interface Flora {
@@ -355,17 +406,12 @@ function plaqueTexture(th: string, latin: string): THREE.CanvasTexture {
 function bed(radius: number, th: string, latin: string, facing: number): THREE.Group {
   const g = new THREE.Group();
   const stone = matStd(0xd9cdb6, 0.75);
-  const ring = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.05, 0.3, 28), stone);
-  ring.position.y = 0.15;
-  const soil = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.9, radius * 0.9, 0.02, 28), matStd(0x2b1d14, 1));
-  soil.position.y = 0.305;
-  const moss = new THREE.Mesh(new THREE.CircleGeometry(radius * 0.88, 24), matStd(0x3a6b3a, 1));
-  moss.rotation.x = -Math.PI / 2;
-  moss.position.y = 0.318;
-  const trim = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.98, 0.018, 6, 40), matStd(0xd4a850, 0.3, 0.8));
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.08, 0.14, 32), stone);
+  ring.position.y = 0.07;
+  const trim = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.99, 0.018, 6, 44), matStd(0xd4a850, 0.3, 0.8));
   trim.rotation.x = Math.PI / 2;
-  trim.position.y = 0.3;
-  g.add(ring, soil, moss, trim);
+  trim.position.y = 0.14;
+  g.add(ring, trim);
   // ป้ายชื่อ (หันหน้าออกจากสระ)
   const plaque = new THREE.Group();
   const leg = tube(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0.38, 0), 0.012, 0.012, matStd(0xd4a850, 0.3, 0.8));
@@ -378,7 +424,7 @@ function bed(radius: number, th: string, latin: string, facing: number): THREE.G
   back.position.set(0, 0.46, 0);
   back.rotation.x = -0.35;
   plaque.add(leg, back, plate);
-  plaque.position.set(0, 0.3, radius + 0.28);
+  plaque.position.set(0, 0.14, radius + 0.28);
   g.add(plaque);
   g.rotation.y = facing;
   return g;
@@ -393,12 +439,12 @@ export function buildFlora(r: Rng, ring: number, pondY: number): Flora {
   const lilyGroup = buildWaterLilies(r, pondY);
   group.add(lilyGroup);
 
-  const species: Array<{ angle: number; make: () => Flora; th: string; latin: string; scale: number }> = [
-    { angle: 235, make: () => burong(r), th: 'บุหรงรำไพพรรณี', latin: 'Dasymaschalon rambhaibarniae', scale: 1.15 },
-    { angle: 300, make: () => rhynchostylis(r), th: 'ช้างชมพูรำไพพรรณี', latin: 'Rhynchostylis', scale: 1.1 },
-    { angle: 5, make: () => vanda(r, 0x6a5fc9, 0x8f83e0, 0x3a2f8a), th: 'แวนด้า “ศรีสวัสดิวัตน์”', latin: 'Vanda ‘Sri-Svasti’', scale: 1.1 },
-    { angle: 65, make: () => vanda(r, 0xe9779f, 0xf7bdd4, 0xb02a68), th: 'แวนด้าควีนรำไพพรรณี', latin: 'Vanda ‘Queen Rambhai Barni’', scale: 1.1 },
-    { angle: 125, make: () => paphiopedilum(r), th: 'รองเท้านารีรำไพพรรณี', latin: 'Paphiopedilum', scale: 1.3 },
+  const species: Array<{ angle: number; make: () => Flora; th: string; latin: string; scale: number; model: { url: string; height: number; spin: number } }> = [
+    { angle: 235, make: () => burong(r), th: 'บุหรงรำไพพรรณี', latin: 'Dasymaschalon rambhaibarniae', scale: 1.15, model: { url: '/models/flora/blossom.glb', height: 2.3, spin: 0.4 } },
+    { angle: 300, make: () => rhynchostylis(r), th: 'ช้างชมพูรำไพพรรณี', latin: 'Rhynchostylis', scale: 1.1, model: { url: '/models/flora/orchid.glb', height: 1.35, spin: 1.1 } },
+    { angle: 5, make: () => vanda(r, 0x6a5fc9, 0x8f83e0, 0x3a2f8a), th: 'แวนด้า “ศรีสวัสดิวัตน์”', latin: 'Vanda ‘Sri-Svasti’', scale: 1.1, model: { url: '/models/flora/orchid.glb', height: 1.45, spin: 2.0 } },
+    { angle: 65, make: () => vanda(r, 0xe9779f, 0xf7bdd4, 0xb02a68), th: 'แวนด้าควีนรำไพพรรณี', latin: 'Vanda ‘Queen Rambhai Barni’', scale: 1.1, model: { url: '/models/flora/orchid.glb', height: 1.3, spin: 3.0 } },
+    { angle: 125, make: () => paphiopedilum(r), th: 'รองเท้านารีรำไพพรรณี', latin: 'Paphiopedilum', scale: 1.3, model: { url: '/models/flora/orchid.glb', height: 1.2, spin: 4.0 } },
   ];
   species.forEach((s) => {
     const a = (s.angle * Math.PI) / 180;
@@ -411,10 +457,20 @@ export function buildFlora(r: Rng, ring: number, pondY: number): Flora {
     holder.add(bed(0.62, s.th, s.latin, outward));
     const f = s.make();
     f.group.scale.setScalar(s.scale);
-    f.group.position.y = 0.3;
+    f.group.position.y = 0.14;
     f.group.rotation.y = outward + Math.PI;
     holder.add(f.group);
     sway.push(...f.sway.map((w) => ({ ...w, obj: f.group })));
+    // โมเดล 3 มิติจริงมาแทนที่เมื่อโหลดเสร็จ (ถ้าโหลดไม่ได้ ใช้ของเดิมต่อไป)
+    void loadFloraModel(s.model.url, s.model.height).then((m) => {
+      if (!m) return;
+      const inst = m.clone();
+      inst.position.y = 0.14;
+      inst.rotation.y = s.model.spin;
+      holder.remove(f.group);
+      holder.add(inst);
+      sway.push({ obj: inst, phase: r() * 6, amp: 0.006 });
+    });
     group.add(holder);
   });
   return { group, sway, lily: lilyGroup };

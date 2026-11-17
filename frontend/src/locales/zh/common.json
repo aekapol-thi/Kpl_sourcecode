@@ -46,7 +46,8 @@
     "mapShow": "显示平面图",
     "mapHide": "收起平面图",
     "admin": "管理员",
-    "game": "历史解谜游戏"
+    "game": "历史解谜游戏",
+    "floorPlan": "楼层平面图"
   },
   "buttons": {
     "start": "开始",
@@ -148,5 +149,16 @@
     "portal": "拱廊",
     "press": "穿过",
     "tap": "点击前往"
+  },
+  "vbar": {
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "up": "向上看",
+    "down": "向下看",
+    "left": "向左转",
+    "right": "向右转",
+    "home": "回到起点",
+    "auto": "自动旋转",
+    "plan": "楼层平面图"
   }
 }

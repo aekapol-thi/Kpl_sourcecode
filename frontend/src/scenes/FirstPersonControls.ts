@@ -32,6 +32,11 @@ export class FirstPersonControls {
   private dragging = false;
   private lastPointer = { x: 0, y: 0 };
   private touchMove = { x: 0, y: 0 };
+  /** ปุ่มมองรอบบนแถบควบคุม: -1..1 (ซ้าย/ขวา, ลง/ขึ้น) ค้างไว้เพื่อหมุนต่อเนื่อง */
+  private lookInput = { x: 0, y: 0 };
+  /** หมุนดูรอบตัวอัตโนมัติ (ปุ่ม ✳) */
+  autoRotate = false;
+  private baseFov: number;
 
   /** ขอบเขตเดินได้ (กันเดินทะลุกำแพง/ตกขอบแผนที่) */
   bounds: THREE.Box3 | null = null;
@@ -62,6 +67,7 @@ export class FirstPersonControls {
   constructor(camera: THREE.PerspectiveCamera, domElement: HTMLElement) {
     this.camera = camera;
     this.domElement = domElement;
+    this.baseFov = camera.fov;
     this.camera.position.y = EYE_HEIGHT;
     this.camera.rotation.order = 'YXZ';
     this.attach();
@@ -130,6 +136,23 @@ export class FirstPersonControls {
   /** จอยสติ๊กบนมือถือ: ค่า -1..1 */
   setTouchMove(x: number, y: number) {
     this.touchMove = { x, y };
+  }
+
+  /** ปุ่มมองรอบ: ค่า -1..1 (x = หันซ้าย/ขวา, y = ก้ม/เงย) */
+  setLookInput(x: number, y: number) {
+    this.lookInput = { x, y };
+  }
+
+  /** ซูม: ปรับมุมมองกล้อง (factor > 0 ซูมเข้า) ภายใน 30°–ค่าเริ่มต้น */
+  zoomBy(factor: number) {
+    this.camera.fov = THREE.MathUtils.clamp(this.camera.fov / factor, 30, this.baseFov);
+    this.camera.updateProjectionMatrix();
+  }
+
+  resetView() {
+    this.camera.fov = this.baseFov;
+    this.camera.updateProjectionMatrix();
+    this.autoRotate = false;
   }
 
   // ---------- movement ----------
@@ -211,6 +234,10 @@ export class FirstPersonControls {
     }
 
     if (!this.enabled) return;
+
+    // มองรอบด้วยปุ่ม / หมุนอัตโนมัติ
+    const spin = this.lookInput.x + (this.autoRotate ? -0.25 : 0);
+    if (spin || this.lookInput.y) this.applyLook(-spin * 1.4 * dt, -this.lookInput.y * 1.0 * dt);
 
     const forward =
       Number(this.keys.has('KeyW') || this.keys.has('ArrowUp')) -

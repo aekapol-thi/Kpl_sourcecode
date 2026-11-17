@@ -46,7 +46,8 @@
     "mapShow": "Show map",
     "mapHide": "Collapse map",
     "admin": "Admin",
-    "game": "Historical puzzle game"
+    "game": "Historical puzzle game",
+    "floorPlan": "Floor plan"
   },
   "buttons": {
     "start": "Start",
@@ -148,5 +149,16 @@
     "portal": "Archway",
     "press": "to walk through",
     "tap": "Tap to go"
+  },
+  "vbar": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "up": "Look up",
+    "down": "Look down",
+    "left": "Turn left",
+    "right": "Turn right",
+    "home": "Back to start",
+    "auto": "Auto rotate",
+    "plan": "Floor plan"
   }
 }

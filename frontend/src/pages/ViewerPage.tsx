@@ -10,6 +10,7 @@ import { ExhibitInfoPanel } from '@/components/ExhibitInfoPanel';
 import { NavigationControls } from '@/components/NavigationControls';
 import { TouchJoystick } from '@/components/TouchJoystick';
 import { ZoneBanner, ZoneNavigator } from '@/components/ZoneNavigator';
+import { ViewerToolbar } from '@/components/ViewerToolbar';
 import { FloorPlanModal } from '@/components/FloorPlanModal';
 import { ConnectionPrompt, type NearConnection } from '@/components/ConnectionPrompt';
 import { openExhibit } from '@/store/exhibitionSlice';
@@ -26,6 +27,8 @@ export function ViewerPage() {
   const { exhibition, loading, loadProgress, error } = useAppSelector((s) => s.exhibition);
   const [fading, setFading] = useState(false);
   const [planOpen, setPlanOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(true);
+  const [autoRotate, setAutoRotate] = useState(false);
   const [near, setNear] = useState<NearConnection | null>(null);
   const nearRef = useRef<NearConnection | null>(null);
   nearRef.current = near;
@@ -148,7 +151,27 @@ export function ViewerPage() {
           <ZoneNavigator onGoToRoom={goToRoom} />
           <ZoneBanner />
           <ConnectionPrompt near={near} onGo={goToRoom} />
-          <Minimap onTeleport={goToRoom} cameraPosition={cameraPose} onOpenPlan={() => setPlanOpen(true)} />
+          {panelOpen && (
+            <Minimap
+              onTeleport={goToRoom}
+              cameraPosition={cameraPose}
+              onOpenPlan={() => setPlanOpen(true)}
+              onClose={() => setPanelOpen(false)}
+            />
+          )}
+          <ViewerToolbar
+            controls={() => scene.current?.controls}
+            onHome={() => {
+              scene.current?.controls.resetView();
+              setAutoRotate(false);
+              const first = exhibition.rooms[0];
+              if (first) goToRoom(first);
+            }}
+            autoRotate={autoRotate}
+            onAutoRotate={setAutoRotate}
+            planOpen={panelOpen}
+            onTogglePlan={() => setPanelOpen((v) => !v)}
+          />
           <ExhibitInfoPanel />
           {planOpen && (
             <FloorPlanModal

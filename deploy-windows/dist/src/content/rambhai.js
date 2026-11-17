@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 7;
+exports.RAMBHAI_CONTENT_VERSION = 8;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -35,8 +35,8 @@ exports.LEGACY_SLUGS = [
 ];
 exports.RAMBHAI_SLUGS = [exports.EXHIBITION_SLUG];
 const SOURCE = require('./rambhai.data.json').exhibitions;
-const ROOM_W = 16;
-const ROOM_H = 12;
+const ROOM_W = 18;
+const ROOM_H = 9;
 const FLOOR_GAP = 60;
 const FACE = 0.1; // ผิวด้านในของผนัง (ผนังหนา 0.2 ม.) — ต้องตรงกับ scenes/standeeLayout.ts
 const STANDEE_GAP = 0.38;
@@ -108,7 +108,7 @@ const FLOWERS = [
     kind: 'flower',
 }));
 // ---------------------------------------------------------------------------------------------
-/** ประกอบนิทรรศการเดียว 9 โซน 2 ชั้น (ไม่ต้องใช้ฐานข้อมูล — ทดสอบได้) */
+/** ประกอบนิทรรศการเดียว 9 โซน ชั้นเดียว (ไม่ต้องใช้ฐานข้อมูล — ทดสอบได้) */
 function buildExhibitionDef() {
     const C = 'rambhai-100-years-queen-consort';
     const U = 'rambhai-unesco-royal-works';
@@ -230,7 +230,7 @@ function buildExhibitionDef() {
         const wide = z.boards.filter((b) => b.wall === undefined);
         if (z.slug === 'zone-garden') {
             // ป้ายดอกไม้ 6 ป้าย: ผนังหลัง 3 + ผนังขวา 3 ล้อมเกาะกลางสวน
-            const spots = [[0, -5], [0, 0], [0, 5], [2, -3.2], [2, 0], [2, 3.2]];
+            const spots = [[0, -5], [0, 0], [0, 5], [2, -5], [2, 0], [2, 5]];
             wide.forEach((b, i) => { b.wall = spots[i][0]; b.offset = spots[i][1]; });
             continue;
         }
@@ -275,31 +275,33 @@ function buildExhibitionDef() {
 exports.buildExhibitionDef = buildExhibitionDef;
 // ---------------------------------------------------------------------------------------------
 /**
- * ตำแหน่งห้อง (x, z) ภายในแต่ละชั้น: เรียงแถวแบบงูเลื้อย ห้องที่เรียงต่อกันอยู่ติดกันเสมอ
- * ชั้น 1 = 2 คอลัมน์ (2×2), ชั้น 2 = 3 คอลัมน์ — ห้องวางชิดกันพอดี ฉากไม่สร้างผนังระหว่างโซน
- * (ห้องบนชั้น 2 อยู่ห่างออกไป FLOOR_GAP ม. ตามแกน z — ผู้ชมข้ามชั้นด้วยประตู "ขึ้นชั้น 2 / ลงชั้น 1")
+ * ผังอาคารรูปตัว L (ตามแบบ): กริด 3 คอลัมน์ × 4 แถว ช่องล่างซ้าย 2 แถวถูกตัดออก
+ *   แถว 0-1 เต็ม 3 ช่อง · แถว 2-3 มีเฉพาะคอลัมน์ 1-2  → สัดส่วนรวม 54 × 36 ม. (3:2)
+ * ลำดับเดินชมเป็นงูเลื้อย เริ่มบนขวา: แนะนำ → 1.1 → 1.2 → (ลงแถว 1) 1.3 → 2.1 → 2.2 → 2.3 → สวนดอกไม้ → ส่งท้าย
+ * สวนดอกไม้กินพื้นที่ 2 แถว (18 × 18 ม.) ห้องวางชิดกัน ไม่สร้างผนังระหว่างโซน
+ * แต่ละช่อง: c = คอลัมน์, r = แถว, rs = จำนวนแถวที่กิน
  */
-function roomPosition(floor, k) {
-    const cols = 3;
-    const row = Math.floor(k / cols);
-    const c = k % cols;
-    const col = row % 2 === 0 ? c : cols - 1 - c;
-    return [col * ROOM_W, (floor - 1) * FLOOR_GAP + row * ROOM_H];
+const SLOTS = [
+    { c: 2, r: 0 }, { c: 1, r: 0 }, { c: 0, r: 0 },
+    { c: 0, r: 1 }, { c: 1, r: 1 }, { c: 2, r: 1 },
+    { c: 2, r: 2 },
+    { c: 1, r: 2, rs: 2 },
+    { c: 2, r: 3 },
+];
+/** ตำแหน่งกึ่งกลางห้องและขนาดของโซนลำดับที่ k */
+function roomPosition(k) {
+    const s = SLOTS[k] ?? { c: k % 3, r: Math.floor(k / 3) };
+    const rs = s.rs ?? 1;
+    return { x: s.c * ROOM_W, z: (s.r + (rs - 1) / 2) * ROOM_H, w: ROOM_W, h: rs * ROOM_H };
 }
-/** ตำแหน่งห้องทั้งหมด (ยังไม่มี id) — ลำดับตามการเดินชม ชั้น 1 ก่อนชั้น 2 */
+/** ตำแหน่งห้องทั้งหมด (ยังไม่มี id) — ลำดับตามการเดินชม */
 function layoutRooms(def) {
-    const perFloor = {};
-    return def.zones.map((z, i) => {
-        const k = perFloor[z.floor] ?? 0;
-        perFloor[z.floor] = k + 1;
-        const [x, zz] = roomPosition(z.floor, k);
-        return { zone: z, floor: z.floor, x, z: zz, order: i + 1 };
-    });
+    return def.zones.map((z, i) => ({ zone: z, floor: z.floor, ...roomPosition(i), order: i + 1 }));
 }
 /** จุดยืนของบอร์ดบนผนัง (พิกัดโลก) — สูตรเดียวกับ scenes/standeeLayout.ts (wallBasis + wallPoint) */
 function wallPoint(room, wall, t) {
-    const hw = ROOM_W / 2;
-    const hd = ROOM_H / 2;
+    const hw = room.w / 2;
+    const hd = room.h / 2;
     const g = FACE + STANDEE_GAP;
     return [
         [room.x + t, room.z - hd + g],
@@ -397,8 +399,8 @@ async function applyRambhaiContent(knex) {
         position_x: r.x,
         position_y: 0,
         position_z: r.z,
-        size_width: ROOM_W,
-        size_height: ROOM_H,
+        size_width: r.w,
+        size_height: r.h,
         display_order: r.order,
         thumbnail_url: r.zone.thumbnail,
         doors_custom: true,

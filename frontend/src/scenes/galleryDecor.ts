@@ -168,7 +168,7 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
   // โคมระย้า 2 ดวงสองข้างป้ายแขวน
   for (const sx of [-1, 1]) {
     const p = pendant(H);
-    p.position.set(cx + sx * w * 0.32, 0, cz + d * 0.02);
+    p.position.set(cx + sx * w * 0.4, 0, cz + d * 0.02);
     root.add(p);
   }
 }

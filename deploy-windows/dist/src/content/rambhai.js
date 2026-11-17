@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 10;
+exports.RAMBHAI_CONTENT_VERSION = 11;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -35,8 +35,8 @@ exports.LEGACY_SLUGS = [
 ];
 exports.RAMBHAI_SLUGS = [exports.EXHIBITION_SLUG];
 const SOURCE = require('./rambhai.data.json').exhibitions;
-const ROOM_W = 13;
-const ROOM_H = 13;
+const ROOM_W = 10;
+const ROOM_H = 10;
 const PHOTO_DIR = '/images/exhibits/rambhai/photos';
 const { PHOTOS } = require('./rambhai.photos');
 const FLOOR_GAP = 60;
@@ -247,7 +247,7 @@ function buildExhibitionDef() {
         const wide = z.boards.filter((b) => b.wall === undefined);
         if (z.slug === 'zone-garden') {
             // ป้ายดอกไม้ 6 ป้าย: ผนังหลัง 3 + ผนังขวา 3 ล้อมเกาะกลางสวน
-            const spots = [[0, -4], [0, 0], [0, 4], [2, -4], [2, 0], [2, 4]];
+            const spots = [[0, -3.2], [0, 0], [0, 3.2], [2, -3.2], [2, 0], [2, 3.2]];
             wide.forEach((b, i) => { b.wall = spots[i][0]; b.offset = spots[i][1]; });
             continue;
         }
@@ -292,7 +292,7 @@ function buildExhibitionDef() {
 exports.buildExhibitionDef = buildExhibitionDef;
 // ---------------------------------------------------------------------------------------------
 /**
- * ผังอาคารรูปตัว L เหมือนกันทั้ง 2 ชั้น: กริด 3 คอลัมน์ × 2 แถว ตัดช่องล่างซ้ายออก = 5 ห้องต่อชั้น (ห้องละ 13 × 13 ม.)
+ * ผังอาคารรูปตัว L เหมือนกันทั้ง 2 ชั้น: กริด 3 คอลัมน์ × 2 แถว ตัดช่องล่างซ้ายออก = 5 ห้องต่อชั้น (ห้องละ 10 × 10 ม.)
  *   แถว 0 = คอลัมน์ 0-1-2 · แถว 1 = คอลัมน์ 1-2 → รวม 54 × 36 ม. (3:2)
  * ชั้น 1 เดินจากมุมบนซ้าย → … → มุมบนขวา (บันไดอยู่ห้องมุมบนขวา)
  * ชั้น 2 เริ่มที่มุมบนขวา (ตำแหน่งเดียวกับบันได) เดินย้อนเส้นทางเดิมจบที่มุมบนซ้าย
@@ -346,13 +346,13 @@ const hasNeighbour = (laid, room, wall) => {
 const GAP_WALL = 0.4; // ช่องไฟระหว่างภาพแขวนผนัง
 const GAP_STANDEE = 1.15; // ช่องไฟระหว่างภาพตั้งพื้นบนเส้นที่ติดห้องข้างเคียง (ต้องเดินผ่านได้)
 const CORNER = 1.9;
-const PHOTO_HEIGHTS = [1.35, 1.15, 1.0, 0.88, 0.76, 0.66]; // ลองจากใหญ่ไปเล็กจนวางครบ
+const PHOTO_HEIGHTS = [1.35, 1.15, 1.0, 0.88, 0.76, 0.66, 0.58]; // ลองจากใหญ่ไปเล็กจนวางครบ
 const PHOTO_H = 1.35; // ความสูงภาพมาตรฐาน (ม.)
 const PHOTO_Y = 1.75; // ความสูงกึ่งกลางภาพแขวนผนัง (ม.)
 /** ความกว้างกรอบของภาพตามสัดส่วนจริง (ภาพต้นฉบับความละเอียดต่ำถูกจำกัดขนาด) */
 function photoWidth(p, h = PHOTO_H) {
     const aspect = p.w / p.h;
-    const w = Math.min(2.1, Math.max(0.62, h * aspect));
+    const w = Math.min(2.1, Math.max(0.55, h * aspect));
     return p.low ? Math.min(w, 1.0) : +w.toFixed(2);
 }
 /**
@@ -393,6 +393,34 @@ function placeAll(laid) {
         for (const [k, v] of best.taken) occupied.set(k, v);
         if (best.unplaced.length) r.unplaced = best.unplaced;
     }
+    // ห้องที่เล็กจนวางภาพไม่หมด: ภาพที่เหลือไปแขวนในห้องข้างเคียงบนชั้นเดียวกัน (โถงเปิดโล่ง เดินต่อเนื่องถึงกัน)
+    for (const r of laid) {
+        if (!r.unplaced?.length) continue;
+        const all = new Map((r.zone.photos ?? []).map((p) => [p.id, p]));
+        let left = r.unplaced.map((id) => all.get(id));
+        const idx = laid.indexOf(r);
+        const hosts = laid
+            .map((h, i) => ({ h, d: Math.abs(i - idx) }))
+            .filter(({ h }) => h !== r && h.floor === r.floor)
+            .sort((a, b) => a.d - b.d)
+            .map(({ h }) => h);
+        for (const host of hosts) {
+            if (!left.length) break;
+            let best = null;
+            for (const ph of PHOTO_HEIGHTS) {
+                const trial = placePhotos(laid, host, left, ph, cloneTaken());
+                if (!best || trial.unplaced.length < best.unplaced.length) best = trial;
+                if (!trial.unplaced.length) break;
+            }
+            if (best.items.length) {
+                host.items.push(...best.items);
+                for (const [k, v] of best.taken) occupied.set(k, v);
+                const placed = new Set(best.items.map((x) => x.slug.replace('photo-', '')));
+                left = left.filter((p) => !placed.has(p.id));
+            }
+        }
+        r.unplaced = left.length ? left.map((p) => p.id) : undefined;
+    }
 }
 /** วางภาพของห้องหนึ่งที่ความสูงภาพ ph — คืนรายการที่วางได้ รายการที่วางไม่ลง และช่วงที่ถูกจองใหม่ */
 function placePhotos(laid, r, photos, ph, occupied) {
@@ -407,7 +435,7 @@ function placePhotos(laid, r, photos, ph, occupied) {
         const len = wall === 0 || wall === 3 ? r.w : r.h;
         const gap = real ? GAP_WALL : GAP_STANDEE;
         const cap = real ? 99 : 8;
-        const corner = Math.min(CORNER, len * 0.11);
+        const corner = Math.min(CORNER, len * 0.09);
         const tOf = (u) => { const a = WALL_AXIS[wall]; return (u - (a.ax !== 0 ? r.x : r.z)) / (a.ax !== 0 ? a.ax : a.az); };
         const sample = lineOf(r, wall, 0);
         let free = [[-len / 2 + corner, len / 2 - corner]];

@@ -481,7 +481,7 @@ function buildGarden(room: Room, H: number): { group: THREE.Group; tick: (dt: nu
   group.add(pads);
 
   // พรรณไม้ที่ตั้งพระนามรำไพพรรณี 6 ชนิด: บัวกลางสระ + ไม้ 5 ชนิดในแปลงหินล้อมสระ (ดู gardenFlora.ts)
-  const flora = buildFlora(r, 5.0, 0.53);
+  const flora = buildFlora(r, Math.min(5.0, room.size_width / 2 - 1.85), 0.53);
   group.add(flora.group);
 
   // แสงเรืองกลางสระ + แสงทองรอบฐานบนพื้น

@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 9;
+exports.RAMBHAI_CONTENT_VERSION = 10;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -35,8 +35,8 @@ exports.LEGACY_SLUGS = [
 ];
 exports.RAMBHAI_SLUGS = [exports.EXHIBITION_SLUG];
 const SOURCE = require('./rambhai.data.json').exhibitions;
-const ROOM_W = 18;
-const ROOM_H = 18;
+const ROOM_W = 13;
+const ROOM_H = 13;
 const PHOTO_DIR = '/images/exhibits/rambhai/photos';
 const { PHOTOS } = require('./rambhai.photos');
 const FLOOR_GAP = 60;
@@ -247,7 +247,7 @@ function buildExhibitionDef() {
         const wide = z.boards.filter((b) => b.wall === undefined);
         if (z.slug === 'zone-garden') {
             // ป้ายดอกไม้ 6 ป้าย: ผนังหลัง 3 + ผนังขวา 3 ล้อมเกาะกลางสวน
-            const spots = [[0, -5], [0, 0], [0, 5], [2, -5], [2, 0], [2, 5]];
+            const spots = [[0, -4], [0, 0], [0, 4], [2, -4], [2, 0], [2, 4]];
             wide.forEach((b, i) => { b.wall = spots[i][0]; b.offset = spots[i][1]; });
             continue;
         }
@@ -292,7 +292,7 @@ function buildExhibitionDef() {
 exports.buildExhibitionDef = buildExhibitionDef;
 // ---------------------------------------------------------------------------------------------
 /**
- * ผังอาคารรูปตัว L เหมือนกันทั้ง 2 ชั้น: กริด 3 คอลัมน์ × 2 แถว ตัดช่องล่างซ้ายออก = 5 ห้องต่อชั้น (ห้องละ 18 × 18 ม.)
+ * ผังอาคารรูปตัว L เหมือนกันทั้ง 2 ชั้น: กริด 3 คอลัมน์ × 2 แถว ตัดช่องล่างซ้ายออก = 5 ห้องต่อชั้น (ห้องละ 13 × 13 ม.)
  *   แถว 0 = คอลัมน์ 0-1-2 · แถว 1 = คอลัมน์ 1-2 → รวม 54 × 36 ม. (3:2)
  * ชั้น 1 เดินจากมุมบนซ้าย → … → มุมบนขวา (บันไดอยู่ห้องมุมบนขวา)
  * ชั้น 2 เริ่มที่มุมบนขวา (ตำแหน่งเดียวกับบันได) เดินย้อนเส้นทางเดิมจบที่มุมบนซ้าย
@@ -343,15 +343,16 @@ const hasNeighbour = (laid, room, wall) => {
     const a = WALL_AXIS[wall];
     return laid.some((o) => o !== room && o.floor === room.floor && Math.abs(o.x - (room.x + a.dx * ROOM_W)) < 0.5 && Math.abs(o.z - (room.z + a.dz * ROOM_H)) < 0.5);
 };
-const GAP_WALL = 0.55; // ช่องไฟระหว่างภาพแขวนผนัง
-const GAP_STANDEE = 1.3; // ช่องไฟระหว่างภาพตั้งพื้นบนเส้นที่ติดห้องข้างเคียง (ต้องเดินผ่านได้)
+const GAP_WALL = 0.4; // ช่องไฟระหว่างภาพแขวนผนัง
+const GAP_STANDEE = 1.15; // ช่องไฟระหว่างภาพตั้งพื้นบนเส้นที่ติดห้องข้างเคียง (ต้องเดินผ่านได้)
 const CORNER = 1.9;
+const PHOTO_HEIGHTS = [1.35, 1.15, 1.0, 0.88, 0.76, 0.66]; // ลองจากใหญ่ไปเล็กจนวางครบ
 const PHOTO_H = 1.35; // ความสูงภาพมาตรฐาน (ม.)
 const PHOTO_Y = 1.75; // ความสูงกึ่งกลางภาพแขวนผนัง (ม.)
 /** ความกว้างกรอบของภาพตามสัดส่วนจริง (ภาพต้นฉบับความละเอียดต่ำถูกจำกัดขนาด) */
 function photoWidth(p, h = PHOTO_H) {
     const aspect = p.w / p.h;
-    const w = Math.min(2.1, Math.max(0.9, h * aspect));
+    const w = Math.min(2.1, Math.max(0.62, h * aspect));
     return p.low ? Math.min(w, 1.0) : +w.toFixed(2);
 }
 /**
@@ -377,69 +378,82 @@ function placeAll(laid) {
         const { key, u } = lineOf(r, d.wall, d.offset);
         taken(key).push([u - 1.5, u + 1.5]);
     }
-    // 2) ภาพประกอบ
+    // 2) ภาพประกอบ — ลองขนาดภาพจากใหญ่ไปเล็กจนวางครบทุกภาพในห้องนั้น
+    const cloneTaken = () => new Map([...occupied].map(([k, v]) => [k, v.map((x) => [...x])]));
     for (const r of laid) {
         const photos = r.zone.photos ?? [];
         if (!photos.length) continue;
-        // ห้องที่มีภาพมาก ย่อภาพลงเล็กน้อยให้วางครบ
-        const ph = photos.length > 12 ? 1.1 : PHOTO_H;
-        let rest = photos.map((p) => ({ p, w: photoWidth(p, ph) }));
-        const lines = [1, 2, 3, 0]
-            .map((wall) => ({ wall, real: !hasNeighbour(laid, r, wall) }))
-            .sort((a, b) => Number(b.real) - Number(a.real));
-        for (const { wall, real } of lines) {
-            if (!rest.length) break;
-            const len = wall === 0 || wall === 3 ? r.w : r.h;
-            const gap = real ? GAP_WALL : GAP_STANDEE;
-            const cap = real ? 99 : 6;
-            // ช่วงที่ว่างบนเส้นนี้ (หน่วย t จากกึ่งกลางผนัง)
-            const tOf = (u) => { const a = WALL_AXIS[wall]; return (u - (a.ax !== 0 ? r.x : r.z)) / (a.ax !== 0 ? a.ax : a.az); };
-            const sample = lineOf(r, wall, 0);
-            let free = [[-len / 2 + CORNER, len / 2 - CORNER]];
-            for (const [u0, u1] of taken(sample.key)) {
-                const [a, b] = [tOf(u0), tOf(u1)].sort((x, y) => x - y);
-                free = free.flatMap(([f0, f1]) => (b <= f0 || a >= f1 ? [[f0, f1]] : [[f0, Math.min(f1, a)], [Math.max(f0, b), f1]].filter(([x, y]) => y - x > 0.8)));
-            }
-            let used = 0;
-            for (const [f0, f1] of free) {
-                if (!rest.length || used >= cap) break;
-                const span = f1 - f0;
-                let k = 0;
-                let sum = 0;
-                while (k < rest.length && used + k < cap && sum + rest[k].w + (k + 2) * gap <= span) {
-                    sum += rest[k].w;
-                    k++;
-                }
-                if (!k) continue;
-                const gEff = (span - sum) / (k + 1);
-                let cur = f0 + gEff;
-                for (const it of rest.slice(0, k)) {
-                    const t = +(cur + it.w / 2).toFixed(2);
-                    r.items.push({
-                        slug: `photo-${it.p.id}`,
-                        category: 'photo',
-                        title: it.p.title,
-                        description: it.p.desc,
-                        images: [`${PHOTO_DIR}/${it.p.id}.webp`],
-                        imagesEn: null,
-                        width: it.w,
-                        video: null,
-                        kind: 'picture',
-                        mount: real ? 'wall' : 'standee',
-                        centerY: real ? PHOTO_Y : null,
-                        wall,
-                        offset: t,
-                    });
-                    const { key, u } = lineOf(r, wall, t);
-                    taken(key).push([u - it.w / 2 - 0.5, u + it.w / 2 + 0.5]);
-                    cur += it.w + gEff;
-                }
-                used += k;
-                rest = rest.slice(k);
-            }
+        let best = null;
+        for (const ph of PHOTO_HEIGHTS) {
+            const trial = placePhotos(laid, r, photos, ph, cloneTaken());
+            if (!best || trial.unplaced.length < best.unplaced.length) best = trial;
+            if (!trial.unplaced.length) break;
         }
-        if (rest.length) r.unplaced = rest.map((x) => x.p.id);
+        r.items.push(...best.items);
+        for (const [k, v] of best.taken) occupied.set(k, v);
+        if (best.unplaced.length) r.unplaced = best.unplaced;
     }
+}
+/** วางภาพของห้องหนึ่งที่ความสูงภาพ ph — คืนรายการที่วางได้ รายการที่วางไม่ลง และช่วงที่ถูกจองใหม่ */
+function placePhotos(laid, r, photos, ph, occupied) {
+    const taken = (key) => (occupied.get(key) ?? occupied.set(key, []).get(key));
+    const items = [];
+    let rest = photos.map((p) => ({ p, w: photoWidth(p, ph) }));
+    const lines = [1, 2, 3, 0]
+        .map((wall) => ({ wall, real: !hasNeighbour(laid, r, wall) }))
+        .sort((a, b) => Number(b.real) - Number(a.real));
+    for (const { wall, real } of lines) {
+        if (!rest.length) break;
+        const len = wall === 0 || wall === 3 ? r.w : r.h;
+        const gap = real ? GAP_WALL : GAP_STANDEE;
+        const cap = real ? 99 : 8;
+        const corner = Math.min(CORNER, len * 0.11);
+        const tOf = (u) => { const a = WALL_AXIS[wall]; return (u - (a.ax !== 0 ? r.x : r.z)) / (a.ax !== 0 ? a.ax : a.az); };
+        const sample = lineOf(r, wall, 0);
+        let free = [[-len / 2 + corner, len / 2 - corner]];
+        for (const [u0, u1] of taken(sample.key)) {
+            const [a, b] = [tOf(u0), tOf(u1)].sort((x, y) => x - y);
+            free = free.flatMap(([f0, f1]) => (b <= f0 || a >= f1 ? [[f0, f1]] : [[f0, Math.min(f1, a)], [Math.max(f0, b), f1]].filter(([x, y]) => y - x > 0.8)));
+        }
+        let used = 0;
+        for (const [f0, f1] of free) {
+            if (!rest.length || used >= cap) break;
+            const span = f1 - f0;
+            let k = 0;
+            let sum = 0;
+            while (k < rest.length && used + k < cap && sum + rest[k].w + (k + 2) * gap <= span) {
+                sum += rest[k].w;
+                k++;
+            }
+            if (!k) continue;
+            const gEff = (span - sum) / (k + 1);
+            let cur = f0 + gEff;
+            for (const it of rest.slice(0, k)) {
+                const t = +(cur + it.w / 2).toFixed(2);
+                items.push({
+                    slug: `photo-${it.p.id}`,
+                    category: 'photo',
+                    title: it.p.title,
+                    description: it.p.desc,
+                    images: [`${PHOTO_DIR}/${it.p.id}.webp`],
+                    imagesEn: null,
+                    width: it.w,
+                    video: null,
+                    kind: 'picture',
+                    mount: real ? 'wall' : 'standee',
+                    centerY: real ? PHOTO_Y : null,
+                    wall,
+                    offset: t,
+                });
+                const { key, u } = lineOf(r, wall, t);
+                taken(key).push([u - it.w / 2 - 0.4, u + it.w / 2 + 0.4]);
+                cur += it.w + gEff;
+            }
+            used += k;
+            rest = rest.slice(k);
+        }
+    }
+    return { items, unplaced: rest.map((x) => x.p.id), taken: occupied };
 }
 /** บอร์ดและภาพของห้อง พร้อมตำแหน่งบนผนังและพิกัดโลก */
 function layoutBoards(room) {

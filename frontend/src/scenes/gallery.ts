@@ -506,9 +506,6 @@ function buildGarden(room: Room, H: number): { group: THREE.Group; tick: (dt: nu
   floorGlow.rotation.x = -Math.PI / 2;
   floorGlow.position.y = 0.022;
   group.add(floorGlow);
-  const lamp = new THREE.PointLight(0xffc4e0, 9, 9, 2);
-  lamp.position.set(0, 2.4, 0);
-  group.add(lamp);
 
   // วงน้ำกระเพื่อม
   const rippleMats: THREE.MeshBasicMaterial[] = [];
@@ -626,12 +623,7 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   // ป้ายชื่อโซนแขวนจากเพดาน (ผนังกั้นระหว่างโซนถูกตัดออก จึงใช้ป้ายแขวนบอกว่าอยู่โซนไหน)
   root.add(hangingSign(room, acc.wall, H, cx, cz));
 
-  // แสงในห้อง: โทนขาวอุ่น
-  for (const sx of [-0.25, 0.25]) {
-    const lamp = new THREE.PointLight(0xffe6c0, 12, Math.max(w, d) * 1.1, 2);
-    lamp.position.set(cx + sx * w, H - 0.9, cz);
-    root.add(lamp);
-  }
+  // แสงในห้อง: ไฟอุ่นชุดเล็กของฉาก (SceneManager) ย้ายตามผู้ชม — ไม่ใส่ไฟรายห้องเพื่อลดภาระการ์ดจอ
 
   // เอฟเฟกต์เฉพาะโซน: ห้องต้อนรับ (ป้ายใหญ่ + กลีบดอกไม้ลอย) และสวนดอกไม้ (สระบัว กล้วยไม้ กลีบดอกไม้)
   const ticks: Array<(dt: number) => void> = [];

@@ -85,6 +85,10 @@ function createApp() {
                     // ไฟล์ใน assets/ มี hash ในชื่อ cache ได้ยาว
                     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
                 }
+                else if (/[\\/](images|models)[\\/]/.test(filePath)) {
+                    // ภาพนิทรรศการ / โมเดล 3 มิติ: ชื่อไฟล์ไม่มี hash แต่เปลี่ยนไม่บ่อย — cache 7 วัน ผู้เข้าชมครั้งที่สองโหลดเร็วขึ้นมาก
+                    res.setHeader('Cache-Control', 'public, max-age=604800');
+                }
             },
         }));
         // React Router: ทุก path ที่ไม่ใช่ไฟล์จริงและไม่ใช่ /api ให้ตอบ index.html (รีเฟรชหน้า /exhibition/... ได้)

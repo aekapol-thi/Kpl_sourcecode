@@ -104,6 +104,8 @@ function captionTexture(text: string, aspect: number): THREE.CanvasTexture {
   return t;
 }
 
+const LOAD_RADIUS = 24; // โหลดภาพของบอร์ดภายในระยะนี้ (ม.) — 1 ชั้นกว้างราว 30 ม. จึงโหลดล่วงหน้า 1–2 ห้อง
+
 interface WallSpec {
   center: THREE.Vector3; // จุดกึ่งกลางผิวผนังด้านใน (y=0)
   axis: THREE.Vector3; // แนวยาวของผนัง (แกน x ของบอร์ดหลังหมุน)
@@ -139,6 +141,9 @@ export class ExhibitFrameLayer {
   private standeeMat = new THREE.MeshStandardMaterial({ color: 0xf7f5f0, roughness: 0.5 });
   private goldMat = new THREE.MeshStandardMaterial({ color: 0x8a6a2b, roughness: 0.4, metalness: 0.45 });
   private raycaster = new THREE.Raycaster();
+  /** ภาพที่ยังไม่ได้โหลด — โหลดเมื่อผู้ชมเข้าใกล้ (ประหยัดเน็ตและหน่วยความจำการ์ดจอ) */
+  private pending: Array<{ x: number; z: number; start: () => void }> = [];
+  private lastLoadCheck = 0;
   /** สปอตไลต์/แอ่งแสง — แยกจาก group เพราะ group เป็นวัตถุชน (ลำแสงต้องไม่กั้นทางเดิน) */
   readonly fx = new THREE.Group();
 
@@ -191,7 +196,7 @@ export class ExhibitFrameLayer {
     };
     this.placements.set(exhibit.id, placement);
 
-    this.textureLoader.load(
+    const startLoad = () => this.textureLoader.load(
       exhibit.image_urls[0],
       (texture) => {
         texture.colorSpace = THREE.SRGBColorSpace;
@@ -278,6 +283,19 @@ export class ExhibitFrameLayer {
         // โหลดภาพไม่สำเร็จ — ไม่แสดงบอร์ด แต่ไม่ทำให้ฉากพัง
       }
     );
+    this.pending.push({ x: base.x, z: base.z, start: startLoad });
+  }
+
+  /** เรียกทุกเฟรม (ตรวจทุก 0.4 วินาที): เริ่มโหลดภาพของบอร์ดที่อยู่ในระยะ {@link LOAD_RADIUS} ม. จากผู้ชม */
+  update(camera: THREE.Camera, now: number) {
+    if (!this.pending.length || now - this.lastLoadCheck < 0.4) return;
+    this.lastLoadCheck = now;
+    const { x, z } = camera.position;
+    this.pending = this.pending.filter((p) => {
+      if (Math.hypot(p.x - x, p.z - z) > LOAD_RADIUS) return true;
+      p.start();
+      return false;
+    });
   }
 
   /**
@@ -345,6 +363,7 @@ export class ExhibitFrameLayer {
   }
 
   clear() {
+    this.pending = [];
     this.group.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;

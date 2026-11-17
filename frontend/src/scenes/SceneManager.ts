@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GALLERY_HEIGHT } from './gallery';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { FirstPersonControls } from './FirstPersonControls';
@@ -26,9 +27,10 @@ export interface SceneCallbacks {
 }
 
 const QUALITY_SETTINGS: Record<Quality, { pixelRatio: number; shadows: boolean; fogFar: number }> = {
+  // เงาปิดทุกระดับ: โถงปิดมีแสงรอบทิศอยู่แล้ว เงาจากไฟทิศทางแทบไม่เห็นแต่เพิ่มรอบวาดเกือบเท่าตัว
   low: { pixelRatio: 1, shadows: false, fogFar: 35 },
-  medium: { pixelRatio: 1.25, shadows: true, fogFar: 60 },
-  high: { pixelRatio: 2, shadows: true, fogFar: 90 },
+  medium: { pixelRatio: 1, shadows: false, fogFar: 60 },
+  high: { pixelRatio: 1.5, shadows: false, fogFar: 90 },
 };
 
 export class SceneManager {
@@ -57,6 +59,7 @@ export class SceneManager {
   private disposed = false;
 
   // ตัววัด FPS สำหรับลดคุณภาพอัตโนมัติเมื่อเครื่องช้า
+  private roomLamps: THREE.PointLight[] = [];
   private fpsSamples: number[] = [];
   private lastFpsCheck = 0;
   private autoQualityApplied = false;
@@ -109,7 +112,7 @@ export class SceneManager {
 
     const key = new THREE.DirectionalLight(0xfff0d8, 1.4);
     key.position.set(12, 18, 8);
-    key.castShadow = true;
+    key.castShadow = false;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 1;
     key.shadow.camera.far = 80;
@@ -118,6 +121,15 @@ export class SceneManager {
     key.shadow.camera.top = 40;
     key.shadow.camera.bottom = -40;
     this.scene.add(key);
+
+    // ไฟอุ่นในห้อง: ใช้ไฟชุดเล็ก 3 ดวงที่ย้ายตามผู้ชม (จำนวนไฟคงที่ ไม่ต้องคอมไพล์ shader ใหม่)
+    // แทนไฟห้องละ 2 ดวง (รวมกว่า 20 ดวง ทุกพิกเซลต้องคำนวณทุกดวง) — ลดภาระการ์ดจอลงมาก
+    for (let i = 0; i < 3; i++) {
+      const lamp = new THREE.PointLight(0xffe6c0, i === 2 ? 9 : 13, 16, 2);
+      lamp.position.set(0, GALLERY_HEIGHT - 0.9, 0);
+      this.scene.add(lamp);
+      this.roomLamps.push(lamp);
+    }
   }
 
   /** โหลดแปลนอาคารจากไฟล์ GLB — ถ้าไม่มีไฟล์ จะสร้างห้องแบบ procedural จากข้อมูลใน DB */
@@ -331,6 +343,19 @@ export class SceneManager {
     return { spot: new THREE.Vector3(x, 0, z - d / 8), look: new THREE.Vector3(x, 1.65, z - d / 2) };
   }
 
+  /** ไฟสามดวง: สองดวงอยู่กลางห้องที่ผู้ชมอยู่ (หลังคา) อีกดวงตามตัวผู้ชม */
+  private followLamps() {
+    const cam = this.camera.position;
+    const room = this.rooms.find((r) => Math.abs(cam.x - r.position_x) <= r.size_width / 2 && Math.abs(cam.z - r.position_z) <= r.size_height / 2);
+    const y = GALLERY_HEIGHT - 0.9;
+    const base = room ? new THREE.Vector3(room.position_x, 0, room.position_z) : new THREE.Vector3(cam.x, 0, cam.z);
+    const floorY = 0; // ทุกชั้นพื้นอยู่ที่ y = 0 (ต่างชั้นอยู่ห่างกันตามแกน z)
+    const w = room ? room.size_width : 10;
+    this.roomLamps[0].position.set(base.x - w * 0.25, floorY + y, base.z);
+    this.roomLamps[1].position.set(base.x + w * 0.25, floorY + y, base.z);
+    this.roomLamps[2].position.set(cam.x, floorY + y, cam.z);
+  }
+
   private detectRoom() {
     const { x, z } = this.camera.position;
     const room = this.rooms.find(
@@ -389,6 +414,8 @@ export class SceneManager {
     }
     this.detectRoom();
     this.monitorFps(dt, elapsed);
+    this.exhibitFrames.update(this.camera, elapsed);
+    this.followLamps();
 
     this.renderer.render(this.scene, this.camera);
   };

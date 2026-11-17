@@ -113,7 +113,7 @@ function tube(a: THREE.Vector3, b: THREE.Vector3, r0: number, r1: number, mat: T
  * สีอยู่ที่จุดยอด (COLOR_0) — แปลงจาก sRGB เป็น linear ตอนโหลด; ปรับขนาดให้สูง targetHeight เมตร และวางฐานที่ y = 0
  */
 const modelCache = new Map<string, Promise<THREE.Object3D | null>>();
-function loadFloraModel(url: string, targetHeight: number): Promise<THREE.Object3D | null> {
+export function loadFloraModel(url: string, targetHeight: number): Promise<THREE.Object3D | null> {
   const key = `${url}|${targetHeight}`;
   let p = modelCache.get(key);
   if (!p) {

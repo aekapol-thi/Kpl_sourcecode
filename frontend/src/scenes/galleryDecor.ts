@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadFloraModel } from './gardenFlora';
 
 /**
  * เฟอร์นิเจอร์และของตกแต่งห้องแกลเลอรี: ม้านั่งนุ่ม, กระถางต้นไม้มุมห้อง, โคมระย้า,
@@ -143,6 +144,15 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
     p.position.set(cx + sx * (w / 2 - 0.65), 0, cz + sz * (d / 2 - 0.65));
     p.rotation.y = (seed + i) * 0.9;
     root.add(p);
+    // โมเดล 3 มิติจริง (มอนสเตอร่า ย่อขนาดแล้ว) แทนต้นไม้ที่สร้างจากโค้ดเมื่อโหลดเสร็จ
+    void loadFloraModel('/models/flora/monstera.glb', 1.5 + ((seed + i) % 3) * 0.12).then((m) => {
+      if (!m) return;
+      const inst = m.clone();
+      inst.position.copy(p.position);
+      inst.rotation.y = (seed + i) * 1.3;
+      root.remove(p);
+      root.add(inst);
+    });
   });
 
   if (o.skipFurniture) return;

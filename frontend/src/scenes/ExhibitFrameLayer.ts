@@ -1,16 +1,48 @@
 import * as THREE from 'three';
 import type { Exhibit, Room } from '@/types';
-import { roomSignTexture } from './thaiDecor';
+import { GALLERY_HEIGHT } from './gallery';
 import { computeRoomLayout, PANEL_MAX_HEIGHT, resolveDoors, WALL_DEFAULT_Y, WALL_PANEL_HEIGHT } from './standeeLayout';
-import { wallOpenings } from './interiors';
-import { findSlot } from './wallSlots';
+
+/** ลำแสงสปอตไลต์: สว่างที่ปลายหลอด จางลงไปทางบอร์ด */
+let beamAlpha: THREE.CanvasTexture | null = null;
+function beamAlphaMap(): THREE.CanvasTexture {
+  if (beamAlpha) return beamAlpha;
+  const c = document.createElement('canvas');
+  c.width = 8;
+  c.height = 128;
+  const ctx = c.getContext('2d')!;
+  const g = ctx.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.6, '#555555');
+  g.addColorStop(1, '#161616');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 8, 128);
+  beamAlpha = new THREE.CanvasTexture(c);
+  return beamAlpha;
+}
+/** แอ่งแสงอุ่นบนพื้นหน้าบอร์ด */
+let poolTex: THREE.CanvasTexture | null = null;
+function poolMap(): THREE.CanvasTexture {
+  if (poolTex) return poolTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const ctx = c.getContext('2d')!;
+  const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  g.addColorStop(0, 'rgba(255,232,180,0.55)');
+  g.addColorStop(0.6, 'rgba(255,220,160,0.18)');
+  g.addColorStop(1, 'rgba(255,220,160,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  poolTex = new THREE.CanvasTexture(c);
+  poolTex.colorSpace = THREE.SRGBColorSpace;
+  return poolTex;
+}
 
 const PANEL_HEIGHT = 2.3; // ความสูงบอร์ดมาตรฐาน (แบบ roll-up/X-stand ในภาพตัวอย่าง)
 const PANEL_BASE = 0.2; // บอร์ดยกจากพื้นบนขาตั้ง
 const STANDEE_GAP = 0.38; // ระยะจากผนังถึงบอร์ด (ชิดผนัง — ปลายขาตั้งแตะผนังพอดี)
 const BORDER = 0.05;
 const MARKER_Y = 2.7; // จุด hotspot ลอยเหนือบอร์ด (ต่ำกว่าป้ายชื่อห้อง)
-const SIGN_Y = 3.17;
 
 export interface StandeePlacement {
   center: THREE.Vector3; // กึ่งกลางภาพ
@@ -54,10 +86,14 @@ export class ExhibitFrameLayer {
   private standeeMat = new THREE.MeshStandardMaterial({ color: 0xf7f5f0, roughness: 0.5 });
   private goldMat = new THREE.MeshStandardMaterial({ color: 0x8a6a2b, roughness: 0.4, metalness: 0.45 });
   private raycaster = new THREE.Raycaster();
+  /** สปอตไลต์/แอ่งแสง — แยกจาก group เพราะ group เป็นวัตถุชน (ลำแสงต้องไม่กั้นทางเดิน) */
+  readonly fx = new THREE.Group();
 
   constructor(scene: THREE.Scene) {
     this.group.name = 'exhibit-standees';
+    this.fx.name = 'exhibit-spotlights';
     scene.add(this.group);
+    scene.add(this.fx);
   }
 
   build(exhibits: Exhibit[], rooms: Room[]) {
@@ -73,7 +109,6 @@ export class ExhibitFrameLayer {
 
     for (const room of rooms) {
       const walls = wallsOf(room);
-      this.addRoomSign(room, walls[0], rooms);
 
       const list = byRoom.get(room.id) ?? [];
       const layout = computeRoomLayout(room, list, resolveDoors(rooms, room));
@@ -145,6 +180,14 @@ export class ExhibitFrameLayer {
           frame.castShadow = true;
           picture.position.set(0, cy, 0.002);
           holder.add(frame, picture, ...this.makeFeet(w));
+          this.addSpotlight(holder, w, h, cy);
+          // โถงเปิดโล่ง: บอร์ดตั้งพื้นมองเห็นได้ทั้งสองด้าน — ด้านหลังแสดงภาพเดียวกัน (ไม่ใช่แผ่นขาวเปล่า)
+          const backPic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }));
+          backPic.position.set(0, cy, -0.054);
+          backPic.rotation.y = Math.PI;
+          backPic.userData.exhibitId = exhibit.id;
+          holder.add(backPic);
+          this.pickable.push(backPic);
         }
         this.pickable.push(picture);
 
@@ -158,6 +201,41 @@ export class ExhibitFrameLayer {
         // โหลดภาพไม่สำเร็จ — ไม่แสดงบอร์ด แต่ไม่ทำให้ฉากพัง
       }
     );
+  }
+
+  /**
+   * สปอตไลต์ส่องบอร์ด: โคมที่เพดานหน้าบอร์ด + ลำแสงโปร่งใสเฉียงลงมาที่บอร์ด + แอ่งแสงบนพื้น
+   * (ใช้รูปทรงเรืองแสงแทนไฟจริง จึงเบาแม้มีบอร์ดหลายแผ่น)
+   */
+  private addSpotlight(holder: THREE.Group, w: number, h: number, cy: number) {
+    if (w < 0.7) return;
+    const g = new THREE.Group();
+    g.position.copy(holder.position);
+    g.rotation.y = holder.rotation.y;
+    const src = new THREE.Vector3(0, GALLERY_HEIGHT - 0.1, 1.7);
+    const dst = new THREE.Vector3(0, cy, 0.05);
+    const axis = src.clone().sub(dst);
+    const len = axis.length();
+    const radius = Math.max(w, h) * 0.6;
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.07, radius, len, 32, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, alphaMap: beamAlphaMap(), toneMapped: false })
+    );
+    beam.position.copy(dst).addScaledVector(axis, 0.5);
+    beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.clone().normalize());
+    beam.renderOrder = 3;
+    const lamp = new THREE.Mesh(new THREE.CircleGeometry(0.17, 20), new THREE.MeshBasicMaterial({ color: 0xfff3d6, toneMapped: false }));
+    lamp.rotation.x = Math.PI / 2;
+    lamp.position.copy(src).setY(GALLERY_HEIGHT - 0.012);
+    const pool = new THREE.Mesh(
+      new THREE.PlaneGeometry(Math.max(2.6, w * 1.7), 2.4),
+      new THREE.MeshBasicMaterial({ map: poolMap(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
+    );
+    pool.rotation.x = -Math.PI / 2;
+    pool.position.set(0, 0.03, 0.95);
+    pool.renderOrder = 2;
+    g.add(beam, lamp, pool);
+    this.fx.add(g);
   }
 
   /** ขาตั้งทรงสามเหลี่ยมสองข้างแบบในภาพตัวอย่าง */
@@ -176,33 +254,6 @@ export class ExhibitFrameLayer {
       foot.castShadow = true;
       return foot;
     });
-  }
-
-  private addRoomSign(room: Room, wall: WallSpec, rooms: Room[]) {
-    if (!room.name) return;
-    // ผนังหลังมีภาพพื้นหลัง: ป้ายจะบังเนื้อหาของภาพ (ชื่อโซนยังแสดงที่แถบด้านบนอยู่แล้ว)
-    if (room.wall_images?.['0']) return;
-    // ป้ายชื่อห้องต้องไม่ซ้อนหน้าต่าง/ประตูบนผนังหลัง: หาที่ว่างที่กว้างพอ (ย่อป้ายลงได้ถึงขั้นต่ำ)
-    const doorExtra = resolveDoors(rooms, room)
-      .filter((d) => d.wall === 0)
-      .map((d): [number, number] => [d.offset - 1.3, d.offset + 1.3]);
-    const SIGN_W = 3.3;
-    const slot = findSlot(wallOpenings(room).openings[0], wall.length, 0, SIGN_W, {
-      yMin: SIGN_Y - 0.32,
-      yMax: SIGN_Y + 0.32,
-      min: 1.7,
-      extra: doorExtra,
-    });
-    if (!slot) return;
-    const tex = roomSignTexture(room.name);
-    const sign = new THREE.Mesh(
-      new THREE.PlaneGeometry(SIGN_W, 0.64),
-      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, metalness: 0.1 })
-    );
-    sign.scale.setScalar(slot.w / SIGN_W);
-    sign.position.copy(wall.center).addScaledVector(wall.axis, slot.u).addScaledVector(wall.normal, 0.02).setY(SIGN_Y);
-    sign.rotation.y = wall.rotY;
-    this.group.add(sign);
   }
 
   placementFor(exhibitId: string): StandeePlacement | undefined {
@@ -227,6 +278,13 @@ export class ExhibitFrameLayer {
         mat.dispose();
       }
     });
+    this.fx.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose(); // พื้นผิวแสงใช้ร่วมกัน ไม่ทำลายที่นี่
+    });
+    this.fx.clear();
     this.group.clear();
     this.pickable = [];
     this.placements.clear();
@@ -237,5 +295,6 @@ export class ExhibitFrameLayer {
     this.standeeMat.dispose();
     this.goldMat.dispose();
     this.group.removeFromParent();
+    this.fx.removeFromParent();
   }
 }

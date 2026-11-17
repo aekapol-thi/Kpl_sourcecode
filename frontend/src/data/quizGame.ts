@@ -67,9 +67,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       t('กีฬา ดนตรี และศิลปะการแสดง', 'Sports, music and performing arts', '体育、音乐与表演艺术'),
     ],
     explain: t(
-      'ดูนิทรรศการ “ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ” ทั้ง 3 โซน',
-      'See the “UNESCO Honours Her Royal Works” exhibition, all three zones.',
-      '请参观“联合国教科文组织褒扬王后事迹”展览的三个展区。'
+      'ดูนิทรรศการ “ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ” ทั้ง 4 โซน',
+      'See the “UNESCO Honours Her Royal Works” exhibition, all four zones.',
+      '请参观“联合国教科文组织褒扬王后事迹”展览的四个展区。'
     ),
   },
   {
@@ -81,9 +81,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       t('อียิปต์', 'Egypt', '埃及'),
     ],
     explain: t(
-      'ดูนิทรรศการยูเนสโก โซนที่ 1 พระราชกรณียกิจด้านการศึกษา',
-      'See the UNESCO exhibition, Zone 1: royal works in education.',
-      '请参观教科文组织展览第一展区：教育事迹。'
+      'ดูโซน 2.1 พระราชกรณียกิจด้านการศึกษา',
+      'See Zone 2.1 (Exhibition 2): royal works in education.',
+      '请参观展区2.1（展览二）：教育事迹。'
     ),
   },
   {
@@ -95,9 +95,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       t('กระทรวงคมนาคม', 'The Ministry of Transport', '交通部'),
     ],
     explain: t(
-      'ดูนิทรรศการยูเนสโก โซนที่ 1 พระราชกรณียกิจด้านการศึกษา',
-      'See the UNESCO exhibition, Zone 1: royal works in education.',
-      '请参观教科文组织展览第一展区：教育事迹。'
+      'ดูโซน 2.1 พระราชกรณียกิจด้านการศึกษา',
+      'See Zone 2.1 (Exhibition 2): royal works in education.',
+      '请参观展区2.1（展览二）：教育事迹。'
     ),
   },
   {
@@ -109,9 +109,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       t('ภูเก็ต', 'Phuket', '普吉'),
     ],
     explain: t(
-      'ดูนิทรรศการยูเนสโก โซนที่ 2 พระราชกรณียกิจด้านการพัฒนาสังคม',
-      'See the UNESCO exhibition, Zone 2: royal works in social development.',
-      '请参观教科文组织展览第二展区：社会发展事迹。'
+      'ดูโซน 2.2 พระราชกรณียกิจด้านการพัฒนาสังคม',
+      'See Zone 2.2 (Exhibition 2): royal works in social development.',
+      '请参观展区2.2（展览二）：社会发展事迹。'
     ),
   },
   {
@@ -123,9 +123,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       t('เสด็จเยือนญี่ปุ่นเป็นครั้งแรก', 'Visited Japan for the first time', '首次访问日本'),
     ],
     explain: t(
-      'ดูนิทรรศการยูเนสโก โซนที่ 2 พระราชกรณียกิจด้านการพัฒนาสังคม',
-      'See the UNESCO exhibition, Zone 2: royal works in social development.',
-      '请参观教科文组织展览第二展区：社会发展事迹。'
+      'ดูโซน 2.2 พระราชกรณียกิจด้านการพัฒนาสังคม',
+      'See Zone 2.2 (Exhibition 2): royal works in social development.',
+      '请参观展区2.2（展览二）：社会发展事迹。'
     ),
   },
   {
@@ -137,9 +137,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       t('แคนาดา', 'Canada', '加拿大'),
     ],
     explain: t(
-      'ดูนิทรรศการยูเนสโก โซนที่ 3 ความเสมอภาคทางเพศ (อียิปต์ ฝรั่งเศส ฮังการี ญี่ปุ่น เวียดนาม)',
-      'See the UNESCO exhibition, Zone 3: gender equality (Egypt, France, Hungary, Japan, Vietnam).',
-      '请参观教科文组织展览第三展区：性别平等（埃及、法国、匈牙利、日本、越南）。'
+      'ดูโซน 2.3 ความเสมอภาคทางเพศ (อียิปต์ ฝรั่งเศส ฮังการี ญี่ปุ่น เวียดนาม)',
+      'See Zone 2.3 (Exhibition 2): gender equality (Egypt, France, Hungary, Japan, Vietnam).',
+      '请参观展区2.3（展览二）：性别平等（埃及、法国、匈牙利、日本、越南）。'
     ),
   },
   {
@@ -151,9 +151,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       t('การแข่งขันกีฬาโอลิมปิก', 'The Olympic Games', '奥林匹克运动会'),
     ],
     explain: t(
-      'ดูนิทรรศการยูเนสโก โซนที่ 3 ความเสมอภาคทางเพศ',
-      'See the UNESCO exhibition, Zone 3: gender equality.',
-      '请参观教科文组织展览第三展区：性别平等。'
+      'ดูโซน 2.3 ความเสมอภาคทางเพศ',
+      'See Zone 2.3 (Exhibition 2): gender equality.',
+      '请参观展区2.3（展览二）：性别平等。'
     ),
   },
   {
@@ -165,9 +165,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       t('อยุธยา', 'Ayutthaya', '大城'),
     ],
     explain: t(
-      'ดูนิทรรศการ “100 ปี สถาปนาบรมราชินี” โซนที่ 3',
-      'See the “100 Years of the Queen Consort’s Investiture” exhibition, Zone 3.',
-      '请参观“百年王后册封”展览第三展区。'
+      'ดูนิทรรศการที่ 1 “100 ปี สถาปนาบรมราชินี” โซน 1.3',
+      'See Exhibition 1 “100 Years of the Queen Consort’s Investiture”, Zone 1.3.',
+      '请参观展览一“百年王后册封”的展区1.3。'
     ),
   },
   {

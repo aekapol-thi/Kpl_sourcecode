@@ -26,9 +26,9 @@ export const HOME_UI = {
     kicker: t('VIRTUAL EXHIBITION', 'VIRTUAL EXHIBITION', '虚拟展览'),
     title: t('นิทรรศการเสมือนจริง', 'Virtual exhibition', '虚拟展览'),
     desc: t(
-      'เลือกนิทรรศการที่ต้องการเข้าชมแบบ 3 มิติ',
-      'Choose an exhibition to explore in 3D.',
-      '选择要3D参观的展览。'
+      'เดินชมทุกโซนต่อเนื่องแบบ 3 มิติ หรือเลือกดูตัวอย่างแต่ละโซนด้านล่าง',
+      'Walk through every zone in 3D, or preview each zone below.',
+      '以3D方式连续参观所有展区，或在下方浏览各展区。'
     ),
     rooms: t('ห้อง', 'rooms', '个展厅'),
     empty: t('ยังไม่มีนิทรรศการที่เปิดให้ชม', 'No exhibitions are open yet.', '暂无开放的展览。'),
@@ -39,9 +39,9 @@ export const HOME_UI = {
     kicker: t('ZONES & HIGHLIGHTS', 'ZONES & HIGHLIGHTS', '展区与亮点'),
     title: t('โซนจัดแสดงและไฮไลต์', 'Exhibition zones and highlights', '展区与亮点'),
     desc: t(
-      'นิทรรศการ 2 หัวข้อ 6 โซน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7',
-      'Two exhibitions in six zones telling the life, royal works and conduct of Queen Rambhai Barni, Queen Consort of King Rama VII.',
-      '两大主题、六个展区，讲述拉玛七世王后兰芭碧的生平、事迹与风范。'
+      'นิทรรศการเสมือนจริง 2 ชั้น 2 นิทรรศการ 9 โซน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7',
+      'A two-floor virtual exhibition with two exhibitions in nine zones telling the life, royal works and conduct of Queen Rambhai Barni, Queen Consort of King Rama VII.',
+      '两层虚拟展览、两个展览、九个展区，讲述拉玛七世王后兰芭碧的生平、事迹与风范。'
     ),
     total: t('ห้องจัดแสดงทั้งหมด', 'Halls in total', '展厅总数'),
     zone: t('ZONE', 'ZONE', '展区'),

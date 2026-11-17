@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FLOORS, OUTLINE, type L3, type PlanDoor, type PlanSpace } from '@/data/buildingPlan';
+import { FLOORS, OUTLINE, type L3, type PlanDoor, type PlanFloor, type PlanSpace } from '@/data/buildingPlan';
 import type { Exhibit, Room } from '@/types';
 
 interface Props {
   floor: number;
+  /** ผังของแต่ละชั้น (ไม่ระบุ = ผังตัวอย่างในไฟล์ buildingPlan.ts) */
+  floors?: PlanFloor[];
   rooms: Room[];
   exhibits: Exhibit[];
   currentRoomId: string | null;
@@ -59,10 +61,11 @@ const KIND_CLASS: Record<PlanSpace['kind'], string> = {
  * ผังภายในอาคารแบบ 2 มิติ (SVG) แยกชั้น — โซนจัดแสดงกดเดินไปได้ มีตำแหน่งผู้ชมพร้อมทิศที่หัน และหมุดบอร์ดทุกชิ้น
  * โซนในผังผูกกับห้องในระบบด้วย slug ดู data/buildingPlan.ts
  */
-export function BuildingPlan({ floor, rooms, exhibits, currentRoomId, camera, onSelectRoom, onSelectExhibit }: Props) {
+export function BuildingPlan({ floor, floors, rooms, exhibits, currentRoomId, camera, onSelectRoom, onSelectExhibit }: Props) {
   const { i18n, t } = useTranslation();
   const [hover, setHover] = useState<string | null>(null);
-  const plan = FLOORS.find((f) => f.level === floor) ?? FLOORS[0];
+  const all = floors ?? FLOORS;
+  const plan = all.find((f) => f.level === floor) ?? all[0];
   const L = (l: L3) => lang(l, i18n.language ?? 'th');
 
   const roomBySlug = useMemo(() => new Map(rooms.map((r) => [r.slug, r])), [rooms]);
@@ -134,7 +137,7 @@ export function BuildingPlan({ floor, rooms, exhibits, currentRoomId, camera, on
         ))}
 
       {/* ผนังภายนอก */}
-      <polygon points={OUTLINE.map((p) => p.join(',')).join(' ')} className="bp-outline" />
+      <polygon points={(plan.outline ?? OUTLINE).map((p) => p.join(',')).join(' ')} className="bp-outline" />
 
       {/* ช่องเปิดและประตู */}
       {plan.doors.map((d, i) => {
@@ -308,9 +311,11 @@ export function BuildingPlan({ floor, rooms, exhibits, currentRoomId, camera, on
         <path d="M0 -2.8 L1.3 1.4 L0 0.6 L-1.3 1.4 Z" />
         <text y="-4.6" textAnchor="middle">N</text>
       </g>
-      <text x="50" y="52.6" textAnchor="middle" className="bp-note">
-        ▼ {t('plan.entrance')}
-      </text>
+      {!plan.outline && (
+        <text x="50" y="52.6" textAnchor="middle" className="bp-note">
+          ▼ {t('plan.entrance')}
+        </text>
+      )}
     </svg>
   );
 }

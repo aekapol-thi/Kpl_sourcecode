@@ -15,7 +15,7 @@ import { ConnectionPrompt, type NearConnection } from '@/components/ConnectionPr
 import { openExhibit } from '@/store/exhibitionSlice';
 import type { Room } from '@/types';
 
-const DEFAULT_EXHIBITION = 'rambhai-100-years-queen-consort';
+const DEFAULT_EXHIBITION = 'rambhai-exhibition';
 
 export function ViewerPage() {
   const { t } = useTranslation();

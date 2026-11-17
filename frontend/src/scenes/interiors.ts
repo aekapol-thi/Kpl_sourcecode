@@ -13,6 +13,7 @@ import {
 } from './thaiDecor';
 import { buildHeritage } from './heritage';
 import { findSlot } from './wallSlots';
+import { GALLERY_HEIGHT, buildGalleryRoom } from './gallery';
 
 /**
  * ภายในห้องจัดแสดงแบบ 3 มิติของศาลากลางหลังเก่า — สร้างตามภาพจำลองการจัดแสดง
@@ -24,19 +25,18 @@ import { findSlot } from './wallSlots';
  * ระบบพิกัดผนัง: x = แนวยาวผนัง, y = สูงจากพื้น, +z = ด้านในห้อง
  */
 
-export type RoomStyle = 'arched' | 'staircase' | 'timber';
+export type RoomStyle = 'gallery' | 'arched' | 'staircase' | 'timber';
 
 export function styleOf(room: Pick<Room, 'slug' | 'floor_level'> & { room_style?: string | null }): RoomStyle {
-  if (room.room_style === 'arched' || room.room_style === 'timber') return room.room_style;
-  if (/timber|attic/.test(room.slug)) return 'timber';
-  if (/stair/.test(room.slug)) return 'staircase';
-  return room.floor_level > 1 ? 'timber' : 'arched';
+  // ห้องที่ Admin เลือกสไตล์ไว้ชัดเจนใช้ตามนั้น — นอกนั้นใช้ "แกลเลอรีสมัยใหม่" (สไตล์เริ่มต้นของนิทรรศการ)
+  if (room.room_style === 'arched' || room.room_style === 'timber' || room.room_style === 'gallery') return room.room_style;
+  return 'gallery';
 }
 
 /** ด้านที่มีซุ้มทางเดินโค้งลึก (ใช้เป็นทางเชื่อมไปห้องข้างเคียงถ้ามีห้องอยู่ถัดไป) */
 export const nicheSides = (style: RoomStyle): Array<'west' | 'east'> => (style === 'arched' ? ['west', 'east'] : []);
 
-export const heightOf = (style: RoomStyle) => (style === 'staircase' ? 5.2 : style === 'timber' ? 4.4 : 4);
+export const heightOf = (style: RoomStyle) => (style === 'gallery' ? GALLERY_HEIGHT : style === 'staircase' ? 5.2 : style === 'timber' ? 4.4 : 4);
 
 /** ผนังที่วางบอร์ดไม่ได้ (ลำดับ: 0 หลัง, 1 ซ้าย, 2 ขวา, 3 หน้า) — โถงบันไดใช้ผนังขวาเป็นที่ตั้งบันได */
 export const blockedWalls = (style: RoomStyle): Set<number> => (style === 'staircase' ? new Set([2]) : new Set());
@@ -541,7 +541,8 @@ export function wallOpenings(room: Room): { openings: Opening[][]; gaps: [number
   const winTop = style === 'staircase' ? H - 1.05 : H - 0.5;
   const win = (u: number): Opening => ({ u, kind: 'window', w: winW, y0: sill, y1: winTop });
   const customWin = Array.isArray(room.windows);
-  const noWindows = room.show_windows === false || customWin;
+  // แกลเลอรีสมัยใหม่ไม่มีหน้าต่าง (ผนังเรียบ วางบอร์ดได้เต็ม)
+  const noWindows = style === 'gallery' || room.show_windows === false || customWin;
   const niches = style === 'arched' && room.show_niches !== false;
   const plan: WindowPlan = noWindows
     ? { north: [], south: [], west: [], east: [] }
@@ -566,7 +567,7 @@ export function wallOpenings(room: Room): { openings: Opening[][]; gaps: [number
     east.push({ u: 0, kind: 'niche', w: 2.2, y0: 0.02, y1: 3.35 });
   }
   const south: Opening[] = plan.south.map(win);
-  if (Array.isArray(room.windows)) {
+  if (style !== 'gallery' && Array.isArray(room.windows)) {
     // หน้าต่างที่ Admin วางเอง (ผนัง 0=หลัง 1=ซ้าย 2=ขวา 3=หน้า)
     const lists = [north, west, east, south];
     for (const w of room.windows) lists[w.wall]?.push({ u: w.offset, kind: 'window', w: w.width, y0: sill, y1: winTop });
@@ -579,8 +580,9 @@ export function wallOpenings(room: Room): { openings: Opening[][]; gaps: [number
   };
 }
 
-export function buildRoomInterior(room: Room): THREE.Group {
+export function buildRoomInterior(room: Room, rooms: Room[] = []): THREE.Group {
   const style = styleOf(room);
+  if (style === 'gallery') return buildGalleryRoom(room, rooms);
   const H = heightOf(style);
   const w = room.size_width;
   const d = room.size_height;

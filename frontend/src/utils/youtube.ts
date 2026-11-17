@@ -19,16 +19,34 @@ export function getYoutubeId(url: string): string | null {
  * หมายเหตุ: เบราว์เซอร์อนุญาต autoplay เฉพาะวิดีโอที่ปิดเสียง (mute=1) เท่านั้น
  * ผู้ชมกดปุ่มเปิดเสียงในตัวเล่นของ YouTube เองได้
  */
-export function toYoutubeEmbedUrl(url: string, options: { loop?: boolean } = {}): string | null {
+/** อ่านเวลาเริ่ม/จบ (วินาที) จากลิงก์: ?start=…&end=… หรือ ?t=…s */
+export function getYoutubeRange(url: string): { start?: number; end?: number } {
+  try {
+    const q = new URL(url).searchParams;
+    const num = (v: string | null) => {
+      const n = v ? parseInt(v, 10) : NaN;
+      return Number.isFinite(n) && n >= 0 ? n : undefined;
+    };
+    return { start: num(q.get('start')) ?? num(q.get('t')), end: num(q.get('end')) };
+  } catch {
+    return {};
+  }
+}
+
+export function toYoutubeEmbedUrl(url: string, options: { loop?: boolean; autoplay?: boolean } = {}): string | null {
   const id = getYoutubeId(url);
   if (!id) return null;
+  const autoplay = options.autoplay ?? true;
   const params = new URLSearchParams({
-    autoplay: '1',
+    autoplay: autoplay ? '1' : '0',
     mute: '1',
     rel: '0',
     modestbranding: '1',
     playsinline: '1',
   });
+  const { start, end } = getYoutubeRange(url);
+  if (start !== undefined) params.set('start', String(start));
+  if (end !== undefined) params.set('end', String(end));
   if (options.loop) {
     params.set('loop', '1');
     params.set('playlist', id); // YouTube ต้องใช้ playlist=วนซ้ำวิดีโอเดียว ควบคู่กับ loop=1

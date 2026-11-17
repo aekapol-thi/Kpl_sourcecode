@@ -21,7 +21,20 @@ async function withTranslations(rows, type, language, fields) {
     if (!rows.length)
         return rows;
     const map = await (0, translationService_1.loadTranslations)(language, rows.map((r) => ({ type, id: r.id })));
-    return rows.map((r) => (0, translationService_1.translate)(r, type, map, fields));
+    // ชิ้นงาน: ภาพแยกตามภาษา (เช่น บอร์ดฉบับไทย/อังกฤษ) เก็บเป็นคำแปลของฟิลด์ image_urls (JSON) แล้วแปลงกลับเป็นอาร์เรย์
+    const f = type === 'exhibit' ? [...fields, 'image_urls'] : fields;
+    return rows.map((r) => {
+        const out = (0, translationService_1.translate)(r, type, map, f);
+        if (type === 'exhibit' && typeof out.image_urls === 'string') {
+            try {
+                out.image_urls = JSON.parse(out.image_urls);
+            }
+            catch {
+                /* ไม่ใช่ JSON — คงค่าเดิม */
+            }
+        }
+        return out;
+    });
 }
 async function listExhibitions(language) {
     const rows = await (0, db_1.db)('exhibitions').select('*').where('is_published', true).orderBy('created_at');
@@ -130,12 +143,20 @@ async function getExhibit(id, language) {
         'description',
     ]);
     const hotspots = await listExhibitHotspots(exhibit.id, language);
-    const related = await (0, db_1.db)('exhibits')
-        .select('id', 'slug', 'title', 'category', 'image_urls')
-        .where('category', exhibit.category)
-        .whereNot('id', exhibit.id)
-        .limit(4);
-    return { ...translated, hotspots, related_exhibits: related };
+    // ชิ้นงานที่เกี่ยวข้อง = ชิ้นอื่นในนิทรรศการเดียวกัน (ห้องเดียวกันขึ้นก่อน) — ไม่ดึงข้ามนิทรรศการ
+    const room = await (0, db_1.db)('rooms').select('exhibition_id').where('id', exhibit.room_id).first();
+    const related = room
+        ? await (0, db_1.db)('exhibits as e')
+            .join('rooms as r', 'r.id', 'e.room_id')
+            .select('e.id', 'e.slug', 'e.title', 'e.category', 'e.image_urls')
+            .where('r.exhibition_id', room.exhibition_id)
+            .whereNot('e.id', exhibit.id)
+            .orderByRaw('(e.room_id = ?) desc', [exhibit.room_id])
+            .orderBy('r.display_order')
+            .orderBy('e.display_order')
+            .limit(6)
+        : [];
+    return { ...translated, hotspots, related_exhibits: await withTranslations(related, 'exhibit', language, ['title']) };
 }
 async function listExhibitHotspots(exhibitId, language) {
     const rows = await (0, db_1.db)('hotspots')

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { closeExhibit, openExhibit } from '@/store/exhibitionSlice';
@@ -11,10 +11,18 @@ export function ExhibitInfoPanel() {
   const [imageIndex, setImageIndex] = useState(0);
   const [lightbox, setLightbox] = useState<{ src: string; zoomed: boolean } | null>(null);
 
+  // เปลี่ยนชิ้นงาน → กลับไปภาพแรก
+  useEffect(() => {
+    setImageIndex(0);
+  }, [exhibit?.id]);
+
   if (!exhibit) return null;
 
   const images = exhibit.image_urls ?? [];
-  const videoEmbedUrl = exhibit.video_url ? toYoutubeEmbedUrl(exhibit.video_url) : null;
+  const safeIndex = Math.min(imageIndex, Math.max(images.length - 1, 0));
+  const go = (d: number) => setImageIndex((safeIndex + d + images.length) % images.length);
+  // ถ้ามีทั้งภาพและวิดีโอ: แสดงภาพก่อน แล้วให้วิดีโออยู่ท้ายเนื้อหา (ไม่เล่นเอง) / มีแต่วิดีโอ: เล่นอัตโนมัติแบบปิดเสียงเหมือนเดิม
+  const videoEmbedUrl = exhibit.video_url ? toYoutubeEmbedUrl(exhibit.video_url, { autoplay: images.length === 0 }) : null;
 
   return (
     <aside className="info-panel" role="dialog" aria-label={exhibit.title}>
@@ -33,41 +41,45 @@ export function ExhibitInfoPanel() {
         </button>
       </header>
 
-      {videoEmbedUrl ? (
+      {videoEmbedUrl && images.length === 0 && (
         <div className="info-panel-video">
-          <iframe
-            key={videoEmbedUrl}
-            src={videoEmbedUrl}
-            title={exhibit.title}
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            loading="lazy"
-          />
+          <iframe key={videoEmbedUrl} src={videoEmbedUrl} title={exhibit.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
         </div>
-      ) : images.length > 0 && (
+      )}
+
+      {images.length > 0 && (
         <div className="info-panel-media">
           {/* แสดงภาพทั้งแผ่น (ไม่ครอป) — บอร์ดนิทรรศการมีข้อความอยู่ทั่วภาพ กดเพื่อดูขนาดเต็มจอ */}
           <button
             type="button"
             className="info-panel-media-btn"
-            onClick={() => setLightbox({ src: images[imageIndex], zoomed: false })}
+            onClick={() => setLightbox({ src: images[safeIndex], zoomed: false })}
             aria-label={t('exhibit.viewFull')}
           >
-            <img src={images[imageIndex]} alt={exhibit.title} loading="lazy" />
+            <img key={images[safeIndex]} src={images[safeIndex]} alt={`${exhibit.title} (${safeIndex + 1}/${images.length})`} loading="lazy" />
             <span className="info-panel-zoom-hint">🔍 {t('exhibit.viewFull')}</span>
           </button>
           {images.length > 1 && (
-            <div className="image-dots">
-              {images.map((src, i) => (
-                <button
-                  key={src}
-                  type="button"
-                  className={i === imageIndex ? 'dot is-active' : 'dot'}
-                  onClick={() => setImageIndex(i)}
-                  aria-label={`${i + 1}/${images.length}`}
-                />
-              ))}
-            </div>
+            <>
+              <button type="button" className="gallery-nav is-prev" onClick={() => go(-1)} aria-label="‹">‹</button>
+              <button type="button" className="gallery-nav is-next" onClick={() => go(1)} aria-label="›">›</button>
+              <span className="gallery-count">{safeIndex + 1} / {images.length}</span>
+              <div className="gallery-thumbs" role="tablist">
+                {images.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === safeIndex}
+                    className={i === safeIndex ? 'gallery-thumb is-active' : 'gallery-thumb'}
+                    onClick={() => setImageIndex(i)}
+                    aria-label={`${i + 1}/${images.length}`}
+                  >
+                    <img src={src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </>
           )}
         </div>
       )}
@@ -76,8 +88,31 @@ export function ExhibitInfoPanel() {
         {exhibit.description
           ? exhibit.description
               .split(/\n{2,}/)
-              .map((paragraph, i) => <p key={i}>{paragraph}</p>)
+              .map((paragraph, i) => {
+                const text = paragraph.trim();
+                // จัดรูปแบบตามลักษณะข้อความในบทนิทรรศการ: หัวข้อ "ภาพประกอบ", คำบรรยายภาพ, รายการ, ถาม–ตอบ, หมายเหตุวิดีโอ
+                if (text === 'ภาพประกอบ') return <h3 key={i} className="ip-sub">{text}</h3>;
+                const cap = text.match(/^ภาพที่ (\d+) ·/);
+                if (cap) {
+                  const n = Number(cap[1]) - 1;
+                  return (
+                    <p key={i} className={n === safeIndex ? 'ip-cap is-current' : 'ip-cap'}>
+                      <button type="button" onClick={() => setImageIndex(n)}>{text}</button>
+                    </p>
+                  );
+                }
+                if (text.startsWith('วิดีโอประกอบ')) return <p key={i} className="ip-note">🎞 {text}</p>;
+                if (text.startsWith('•')) return <p key={i} className="ip-li">{text.replace(/^•\s*/, '')}</p>;
+                if (/^\((ถาม|ตอบ)\)/.test(text)) return <p key={i} className="ip-qa">{text}</p>;
+                return <p key={i}>{text}</p>;
+              })
           : <p>{t('exhibit.noDescription')}</p>}
+
+        {videoEmbedUrl && images.length > 0 && (
+          <div className="info-panel-video is-inline">
+            <iframe key={videoEmbedUrl} src={videoEmbedUrl} title={exhibit.title} allow="encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
+          </div>
+        )}
 
         {exhibit.audio_url && (
           <>

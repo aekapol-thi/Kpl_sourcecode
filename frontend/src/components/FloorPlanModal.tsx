@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/store';
 import { BuildingPlan } from './BuildingPlan';
 import { FLOORS, type L3 } from '@/data/buildingPlan';
+import { planFromRooms } from '@/data/planFromRooms';
 import type { Room } from '@/types';
 
 interface Props {
@@ -19,7 +20,9 @@ export function FloorPlanModal({ camera, onClose, onGoToRoom, onOpenExhibit }: P
   const { t, i18n } = useTranslation();
   const { exhibition, exhibits, currentRoomId, currentFloor } = useAppSelector((s) => s.exhibition);
   const rooms = exhibition?.rooms ?? [];
-  const [floor, setFloor] = useState(FLOORS.some((f) => f.level === currentFloor) ? currentFloor : 1);
+  // ผังสร้างจากห้องจริงของนิทรรศการ (ถ้ายังไม่มีห้อง ใช้ผังตัวอย่าง)
+  const floors = useMemo(() => (rooms.length ? planFromRooms(rooms) : FLOORS), [rooms]);
+  const [floor, setFloor] = useState(floors.some((f) => f.level === currentFloor) ? currentFloor : floors[0].level);
 
   // ปิดด้วยปุ่ม Esc
   useEffect(() => {
@@ -28,7 +31,7 @@ export function FloorPlanModal({ camera, onClose, onGoToRoom, onOpenExhibit }: P
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const plan = FLOORS.find((f) => f.level === floor) ?? FLOORS[0];
+  const plan = floors.find((f) => f.level === floor) ?? floors[0];
   const roomBySlug = useMemo(() => new Map(rooms.map((r) => [r.slug, r])), [rooms]);
   const zones = plan.spaces.filter((s) => s.zone).map((s) => ({ space: s, room: roomBySlug.get(s.zone!) }));
   const soon = zones.filter((z) => !z.room);
@@ -47,7 +50,7 @@ export function FloorPlanModal({ camera, onClose, onGoToRoom, onOpenExhibit }: P
         </header>
 
         <div className="plan-tabs" role="tablist" aria-label={t('zone.floor', { floor: '' })}>
-          {FLOORS.map((f) => (
+          {floors.map((f) => (
             <button
               key={f.level}
               type="button"
@@ -65,6 +68,7 @@ export function FloorPlanModal({ camera, onClose, onGoToRoom, onOpenExhibit }: P
           <div className="plan-figure">
             <BuildingPlan
               floor={floor}
+              floors={floors}
               rooms={rooms}
               exhibits={exhibits}
               currentRoomId={currentRoomId}
@@ -97,7 +101,7 @@ export function FloorPlanModal({ camera, onClose, onGoToRoom, onOpenExhibit }: P
                       <span className="plan-zone-num">{rooms.indexOf(room) + 1}</span>
                       <span className="plan-zone-text">
                         <strong>{pick(space.label, i18n.language)}</strong>
-                        <small>{room.name.split(/\s+[—–-]\s+/)[1] ?? ''}</small>
+                        <small>{room.name.split(/\s+[—–·-]\s+/).slice(1).join(' · ')}</small>
                       </span>
                       {room.id === currentRoomId ? <em>{t('zone.current')}</em> : <span aria-hidden="true">→</span>}
                     </button>

@@ -8,6 +8,7 @@ import { ZoneDoorLayer, type DoorLabels } from './ZoneDoorLayer';
 import { ConnectionLayer, portalConnections, type Connection } from './ConnectionLayer';
 import { styleOf } from './interiors';
 import { buildRoomInterior } from './interiors';
+import { buildJourneyPath } from './journeyPath';
 import type { Exhibit, Hotspot, Quality, Room } from '@/types';
 
 export interface SceneCallbacks {
@@ -173,10 +174,15 @@ export class SceneManager {
     // ภายในห้องสร้างเป็นโครงสร้างจริง (ผนังเจาะช่อง หน้าต่าง บันได โคมระย้า ฯลฯ) ดู interiors.ts
     this.ticks = [];
     for (const room of rooms) {
-      const interior = buildRoomInterior(room);
+      const interior = buildRoomInterior(room, rooms);
       group.add(interior);
       if (typeof interior.userData.tick === 'function') this.ticks.push(interior.userData.tick as (dt: number) => void);
     }
+
+    // เส้นทางนำชมเรืองแสงตามลำดับโซน (ไหลไปทางที่ควรเดินต่อ)
+    const journey = buildJourneyPath(rooms);
+    group.add(journey.group);
+    this.ticks.push(journey.tick);
 
     this.scene.add(group);
     this.controls.colliders = [group];
@@ -303,17 +309,26 @@ export class SceneManager {
 
   /** ย้ายเข้าห้องทันที (ใช้ตอนจอมืดระหว่างเปลี่ยนโซน) หันหน้าเข้าผนังหลังของห้อง */
   enterRoom(room: Room) {
-    // จุดเกิดอยู่กลางค่อนไปทางประตูเล็กน้อย — ไม่ชิดจุดเชื่อมจนการ์ดทางไปโผล่ทันทีที่เข้าห้อง
-    const spot = new THREE.Vector3(room.position_x, 0, room.position_z + room.size_height / 8);
+    const { spot, look } = this.entryFor(room);
     this.controls.teleport(spot);
-    this.controls.moveTo(spot, new THREE.Vector3(room.position_x, 1.65, room.position_z - room.size_height / 2), 0.01);
+    this.controls.moveTo(spot, look, 0.01);
   }
 
   teleportToRoom(room: Room) {
-    this.controls.moveTo(
-      new THREE.Vector3(room.position_x, 0, room.position_z + room.size_height / 4),
-      new THREE.Vector3(room.position_x, 1.65, room.position_z)
-    );
+    const { spot, look } = this.entryFor(room);
+    this.controls.moveTo(spot, look);
+  }
+
+  /**
+   * จุดเข้าห้อง + ทิศที่มอง: โดยทั่วไปยืนค่อนไปทางผนังหลัง (ที่วางบอร์ดหลัก) ให้เห็นบอร์ดใหญ่ชัดตั้งแต่เข้าโซน
+   * สวนดอกไม้มีเกาะกลางห้อง จึงเข้าจากฝั่งตะวันตกมองไปทางเกาะ (ไม่ยืนทับเกาะ)
+   */
+  private entryFor(room: Room): { spot: THREE.Vector3; look: THREE.Vector3 } {
+    const { position_x: x, position_z: z, size_width: w, size_height: d } = room;
+    if (/garden/.test(room.slug)) {
+      return { spot: new THREE.Vector3(x - w / 2 + 1.9, 0, z + 0.4), look: new THREE.Vector3(x + 1.5, 1.7, z - 0.4) };
+    }
+    return { spot: new THREE.Vector3(x, 0, z - d / 8), look: new THREE.Vector3(x, 1.65, z - d / 2) };
   }
 
   private detectRoom() {

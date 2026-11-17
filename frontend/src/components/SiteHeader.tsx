@@ -3,7 +3,7 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { HOME_UI } from '@/data/homeUi';
 import { useLang } from '@/hooks/useLang';
 
-/** แถบเมนูหลักของเว็บไซต์: หน้าแรก · พิพิธภัณฑ์ · ข่าวสาร · นิทรรศการเสมือน */
+/** แถบเมนูหลักของเว็บไซต์: หน้าแรก · พิพิธภัณฑ์ · ข่าวสาร · วาระสำคัญ */
 export function SiteHeader() {
   const { ui } = useLang();
   const cls = ({ isActive }: { isActive: boolean }) => `tp-nav-item${isActive ? ' is-on' : ''}`;
@@ -20,7 +20,7 @@ export function SiteHeader() {
         <NavLink to="/" end className={cls}>{ui(HOME_UI.nav.home)}</NavLink>
         <NavLink to="/museum" className={cls}>{ui(HOME_UI.nav.museum)}</NavLink>
         <NavLink to="/news" className={cls}>{ui(HOME_UI.nav.news)}</NavLink>
-        <NavLink to="/virtual" className={cls}>{ui(HOME_UI.nav.virtual)}</NavLink>
+        <Link to="/?go=milestones" className="tp-nav-item">{ui(HOME_UI.nav.milestones)}</Link>
       </nav>
       <div className="tp-actions">
         <LanguageSwitcher />

@@ -644,6 +644,79 @@ kbd {
   object-fit: contain; /* ไม่ครอป — ข้อความบนบอร์ดต้องเห็นครบ */
   display: block;
 }
+.info-panel-media {
+  position: relative;
+}
+.gallery-nav {
+  position: absolute;
+  top: calc(50% - 2.2rem);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 202, 228, 0.5);
+  background: rgba(60, 20, 38, 0.72);
+  color: #f8cae4;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.gallery-nav:hover {
+  background: #ea6993;
+  color: #3a0f21;
+}
+.gallery-nav.is-prev {
+  left: 0.5rem;
+}
+.gallery-nav.is-next {
+  right: 0.5rem;
+}
+.gallery-count {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(60, 20, 38, 0.78);
+  color: #f8cae4;
+  font-size: 0.78rem;
+}
+.gallery-thumbs {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  overflow-x: auto;
+  background: rgba(40, 12, 26, 0.7);
+}
+.gallery-thumb {
+  flex: 0 0 auto;
+  width: 3.6rem;
+  height: 3.6rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #3a1426;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery-thumb.is-active {
+  border-color: #ea6993;
+  opacity: 1;
+}
+.info-panel-video.is-inline {
+  position: relative;
+  margin: 1rem 0 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
 .info-panel-zoom-hint {
   position: absolute;
   right: 0.6rem;
@@ -3651,6 +3724,7 @@ kbd {
   background: none;
   color: inherit;
   text-align: left;
+  text-decoration: none;
 }
 .tp-brand-mark {
   display: grid;
@@ -3676,17 +3750,30 @@ kbd {
   color: var(--text-dim);
 }
 .tp-nav {
-  display: none;
+  /* เมนูหลักต้องเห็นทุกขนาดจอ: จอแคบลงแถวใหม่เต็มความกว้าง เลื่อนแนวนอนได้ */
+  display: flex;
+  order: 3;
+  width: 100%;
+  overflow-x: auto;
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem;
   border-radius: 999px;
   background: rgba(84, 31, 53, 0.6);
   box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+  scrollbar-width: none;
 }
-@media (min-width: 1560px) {
+.tp-nav::-webkit-scrollbar {
+  display: none;
+}
+.tp-nav-item {
+  flex: none;
+  white-space: nowrap;
+}
+@media (min-width: 1100px) {
   .tp-nav {
-    display: flex;
+    order: 0;
+    width: auto;
   }
 }
 .tp-nav-item {
@@ -4670,3 +4757,145 @@ kbd {
 .sp-chips li { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid rgba(225, 140, 165, 0.35); background: rgba(135, 59, 91, 0.35); }
 .sp-tech { position: relative; overflow: hidden; }
 .sp-tech::after { content: ''; position: absolute; inset: auto -30% -60% auto; width: 14rem; height: 14rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(234, 105, 147, 0.22), transparent); pointer-events: none; }
+
+/* ───────── ปรับ UI: การ์ดโซนที่หน้าแรก (ภาพจริง) ───────── */
+.tp-room-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.tp-room-img img {
+  position: absolute;
+  inset: 0;
+  object-position: center 20%; /* พระพักตร์อยู่ส่วนบนของภาพ — ไม่ให้ถูกครอป */
+  transition: transform 0.6s ease;
+}
+.tp-room:hover .tp-room-img img {
+  transform: scale(1.06);
+}
+.tp-room-img::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(180deg, transparent, rgba(40, 12, 26, 0.72));
+  pointer-events: none;
+}
+.tp-zone-tag {
+  z-index: 1;
+}
+.tp-rooms {
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+}
+
+/* ───────── ปรับ UI: หน้าต่างรายละเอียดบอร์ด (ข้อความจากบทนิทรรศการ) ───────── */
+.info-panel-body {
+  font-size: 0.97rem;
+  line-height: 1.78;
+}
+.info-panel-body p {
+  margin: 0 0 0.85rem;
+  text-align: left;
+}
+.info-panel-body p:first-of-type::first-letter {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+.ip-sub {
+  margin: 1.4rem 0 0.6rem !important;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(207, 221, 157, 0.4);
+  color: var(--tea) !important;
+  letter-spacing: 0.04em;
+}
+.info-panel-body .ip-cap {
+  margin: 0 0 0.35rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+.ip-cap button {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-left: 3px solid rgba(248, 202, 228, 0.35);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ip-cap button:hover {
+  background: rgba(234, 105, 147, 0.14);
+}
+.ip-cap.is-current button {
+  border-left-color: var(--cyclamen);
+  background: rgba(234, 105, 147, 0.2);
+  color: var(--text);
+}
+.info-panel-body .ip-li {
+  position: relative;
+  margin: 0 0 0.35rem;
+  padding-left: 1.2rem;
+}
+.ip-li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  font-size: 0.6rem;
+  line-height: 2.6;
+  color: var(--cyclamen);
+}
+.info-panel-body .ip-qa {
+  margin: 0 0 0.4rem 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-left: 3px solid var(--tea);
+  border-radius: 0 10px 10px 0;
+  background: rgba(68, 122, 95, 0.22);
+  font-size: 0.93rem;
+}
+.info-panel-body .ip-note {
+  margin: 0.8rem 0 0.4rem;
+  font-size: 0.82rem;
+  color: var(--tea);
+}
+.gallery-thumbs::-webkit-scrollbar {
+  height: 6px;
+}
+.gallery-thumbs::-webkit-scrollbar-thumb {
+  background: rgba(248, 202, 228, 0.35);
+  border-radius: 6px;
+}
+
+/* หน้าต่างรายละเอียด: เลื่อนทั้งแผง (ภาพเลื่อนหายไปได้ ข้อความอ่านได้เต็มพื้นที่) */
+.info-panel {
+  width: min(460px, 92vw);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(248, 202, 228, 0.4) transparent;
+}
+.info-panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: rgba(86, 31, 54, 0.97);
+  backdrop-filter: blur(6px);
+}
+.info-panel-body {
+  flex: none;
+  overflow: visible;
+}
+.info-panel-media img {
+  max-height: 44vh;
+}
+/* หัวข้อส่วนในหน้าย่อย: เรียงแนวตั้ง ชิดซ้าย (กฎเดิมของหน้าแรกจัดแบบกระจายสองฝั่ง) */
+.sp-wrap .tp-section-head { display: block; margin: 0.4rem 0 0.2rem; }
+.sp-wrap .tp-section-head h1, .sp-wrap .tp-section-head h2 { margin: 0.35rem 0 0.5rem; }
+.sp-exhibition { display: grid; gap: 1.2rem; }
+
+.tp-room-img img { object-position: top center; }
+.tp-room-group { display: block; margin-bottom: 0.25rem; color: var(--text-dim); font-size: 0.78rem; line-height: 1.35; }

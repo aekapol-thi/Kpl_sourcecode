@@ -34,7 +34,8 @@ interface PlaqueDef {
   footer: string;
 }
 
-const PLAQUES: Record<RoomStyle, [PlaqueDef, PlaqueDef]> = {
+// เฉพาะห้องสไตล์ศาลากลางเดิม (arched/staircase/timber) — แกลเลอรีสมัยใหม่ไม่ใช้องค์ประกอบนี้
+const PLAQUES: Record<Exclude<RoomStyle, 'gallery'>, [PlaqueDef, PlaqueDef]> = {
   arched: [
     {
       th: 'เมืองเชียงราย',
@@ -182,7 +183,7 @@ export function buildHeritage(room: Room, style: RoomStyle, H: number, walls: Wa
   };
 
   // แผ่นจารึกทองเหลือง 2 แผ่นบนผนังหน้า (ด้านหลังผู้ชมตอนเข้าห้อง) ระหว่างหน้าต่าง
-  const [pa, pb] = PLAQUES[style];
+  const [pa, pb] = PLAQUES[style === 'gallery' ? 'arched' : style];
   const uPlaque = style === 'staircase' ? 4.0 * s16 : 5.05 * s16;
   // วางเฉพาะที่ว่างที่ไม่ชนหน้าต่าง/ประตู (ถ้าที่ว่างตรงตำแหน่งนั้นไม่พอ จะเลื่อนไปที่ว่างใกล้ที่สุด หรือไม่วาง)
   for (const [def, c] of [[pa, -uPlaque], [pb, uPlaque]] as const) {

@@ -62,6 +62,8 @@ export interface PlanFloor {
     /** วางป้ายชื่อทางซ้ายของบันได */
     labelLeft?: boolean;
   }[];
+  /** กรอบอาคารของชั้นนี้ (ผังที่สร้างจากห้องจริงกำหนดเอง ถ้าไม่มีใช้ OUTLINE) */
+  outline?: [number, number][];
   /** โครงสร้างไม้หลังคา (เส้นทแยง) ใช้ในห้องใต้หลังคา */
   trusses?: [number, number, number, number][];
 }

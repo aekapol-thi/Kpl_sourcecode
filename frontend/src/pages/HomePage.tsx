@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '@/services/api';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { GamesMenu } from '@/components/GamesMenu';
 import { SurveyLink } from '@/components/SurveyLink';
 import { HOME_UI, KPI_CONTACT } from '@/data/homeUi';
+import { zoneTag, zoneTitleOf } from '@/utils/zoneCode';
 import { DeveloperCredit } from '@/components/DeveloperCredit';
 import type { ExhibitionSummary, HomeHistory, L3Text, Room } from '@/types';
 import { DEFAULT_HISTORY } from '@/data/homeHistoryDefault';
@@ -208,6 +209,16 @@ export function HomePage() {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const hallCount = Object.values(roomsBySlug).reduce((n, list) => n + list.length, 0);
 
+  // ลิงก์จากหน้าย่อย (/?go=milestones) — เลื่อนไปยังส่วนที่ระบุเมื่อโหลดหน้าแรกเสร็จ
+  const [params] = useSearchParams();
+  const goTo = params.get('go');
+  useEffect(() => {
+    if (!goTo) return;
+    const id = setTimeout(() => scrollTo(goTo), 400);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [goTo, history]);
+
   return (
     <main className="home hm" ref={mainRef} onPointerMove={onPointerMove}>
       {/* พื้นหลัง: แสง + ลายไทย + ฝุ่นทองลอย */}
@@ -233,8 +244,6 @@ export function HomePage() {
           <button type="button" className="tp-nav-item is-on" onClick={() => scrollTo('top')}>{ui(HOME_UI.nav.home)}</button>
           <Link to="/museum" className="tp-nav-item">{ui(HOME_UI.nav.museum)}</Link>
           <Link to="/news" className="tp-nav-item">{ui(HOME_UI.nav.news)}</Link>
-          <Link to="/virtual" className="tp-nav-item">{ui(HOME_UI.nav.virtual)}</Link>
-          <button type="button" className="tp-nav-item" onClick={() => scrollTo('halls')}>{ui(HOME_UI.nav.halls)}</button>
           <button type="button" className="tp-nav-item" onClick={() => scrollTo('milestones')}>{ui(HOME_UI.nav.milestones)}</button>
         </nav>
 
@@ -249,6 +258,61 @@ export function HomePage() {
       </header>
 
       <div id="top" />
+
+      {/* ── โซนจัดแสดงและไฮไลต์ (การ์ดห้องของทุกนิทรรศการ) ─────────────── */}
+      <section className="tp-section" id="halls" data-reveal>
+        <header className="tp-section-head">
+          <div>
+            <span className="tp-kicker">▣ {ui(HOME_UI.halls.kicker)}</span>
+            <h2>{ui(HOME_UI.halls.title)}</h2>
+            <p>{ui(HOME_UI.halls.desc)}</p>
+          </div>
+          {hallCount > 0 && (
+            <span className="tp-count">
+              {ui(HOME_UI.halls.total)} <b>{hallCount}</b>
+            </span>
+          )}
+        </header>
+
+        {exhibitions.map((ex) => {
+          const list = roomsBySlug[ex.slug] ?? [];
+          if (list.length === 0) return null;
+          return (
+            <div className="tp-ex" key={ex.id}>
+              <h3 className="tp-ex-title">{ex.title}</h3>
+              <div className="tp-rooms">
+                {list.map((room, i) => (
+                  <article className="tp-room" key={room.id}>
+                    <div className="tp-room-img">
+                      {room.thumbnail_url && (
+                        <img
+                          src={room.thumbnail_url}
+                          alt=""
+                          loading="lazy"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).style.display = 'none';
+                          }}
+                        />
+                      )}
+                      <span className="tp-zone-tag">{ui(HOME_UI.halls.zone)} {zoneTag(room.name, i)}</span>
+                    </div>
+                    <div className="tp-room-body">
+                      {typeof room.exhibit_count === 'number' && (
+                        <span className="tp-room-meta">◈ {room.exhibit_count} {ui(HOME_UI.halls.boards)}</span>
+                      )}
+                      {room.description && <small className="tp-room-group">{room.description}</small>}
+                      <h4>{zoneTitleOf(room.name)}</h4>
+                      <Link to={`/exhibition/${ex.slug}`} className="tp-room-btn">
+                        {ui(HOME_UI.halls.enter)}
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </section>
 
       <section className="hm-grid">
         {/* ── CONTENT ─────────────────────────────── */}
@@ -318,60 +382,6 @@ export function HomePage() {
             </div>
           )}
         </aside>
-      </section>
-
-      {/* ── โซนจัดแสดงและไฮไลต์ (การ์ดห้องของทุกนิทรรศการ) ─────────────── */}
-      <section className="tp-section" id="halls" data-reveal>
-        <header className="tp-section-head">
-          <div>
-            <span className="tp-kicker">▣ {ui(HOME_UI.halls.kicker)}</span>
-            <h2>{ui(HOME_UI.halls.title)}</h2>
-            <p>{ui(HOME_UI.halls.desc)}</p>
-          </div>
-          {hallCount > 0 && (
-            <span className="tp-count">
-              {ui(HOME_UI.halls.total)} <b>{hallCount}</b>
-            </span>
-          )}
-        </header>
-
-        {exhibitions.map((ex) => {
-          const list = roomsBySlug[ex.slug] ?? [];
-          if (list.length === 0) return null;
-          return (
-            <div className="tp-ex" key={ex.id}>
-              <h3 className="tp-ex-title">{ex.title}</h3>
-              <div className="tp-rooms">
-                {list.map((room, i) => (
-                  <article className="tp-room" key={room.id}>
-                    <div className="tp-room-img">
-                      {room.thumbnail_url && (
-                        <img
-                          src={room.thumbnail_url}
-                          alt=""
-                          loading="lazy"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).style.display = 'none';
-                          }}
-                        />
-                      )}
-                      <span className="tp-zone-tag">{ui(HOME_UI.halls.zone)} {String(i + 1).padStart(2, '0')}</span>
-                    </div>
-                    <div className="tp-room-body">
-                      {typeof room.exhibit_count === 'number' && (
-                        <span className="tp-room-meta">◈ {room.exhibit_count} {ui(HOME_UI.halls.boards)}</span>
-                      )}
-                      <h4>{room.name}</h4>
-                      <Link to={`/exhibition/${ex.slug}`} className="tp-room-btn">
-                        {ui(HOME_UI.halls.enter)}
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          );
-        })}
       </section>
 
       {/* ── วาระสำคัญ เทิดพระเกียรติ ─────────────── */}

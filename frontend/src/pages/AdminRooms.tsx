@@ -504,7 +504,7 @@ function DoorEditor({ room, allRooms, doors, doorSel, setDoorSel, patchDoor, add
   const x0 = room.position_x - w / 2;
   const z0 = room.position_z - d / 2;
   const others = allRooms.filter((r) => r.id !== room.id);
-  const styleName = styleOf(room) === 'arched' ? 'โถงซุ้มโค้ง' : styleOf(room) === 'staircase' ? 'โถงบันได' : 'ห้องไม้';
+  const styleName = styleOf(room) === 'gallery' ? 'แกลเลอรีสมัยใหม่' : styleOf(room) === 'arched' ? 'โถงซุ้มโค้ง' : styleOf(room) === 'staircase' ? 'โถงบันได' : 'ห้องไม้';
 
   const move = (cx: number, cy: number) => {
     const svg = svgRef.current!;

@@ -24,39 +24,41 @@ function doorTexture(arrow: string): THREE.CanvasTexture {
   c.height = H;
   const ctx = c.getContext('2d')!;
 
-  // วงกบสีขาว
-  ctx.fillStyle = '#fbf9f4';
+  // บานประตูแกลเลอรีสมัยใหม่: กรอบทองเหลืองเข้ม บานไม้วอลนัทเรียบ มีเส้นทองกลางบานและมือจับยาว
+  ctx.fillStyle = '#2f2118';
   ctx.fillRect(0, 0, W, H);
-  // ช่องแสงเหนือประตู
-  ctx.fillStyle = '#ddc6d0';
-  ctx.fillRect(16, 14, W - 32, 52);
-  ctx.strokeStyle = '#fbf9f4';
-  ctx.lineWidth = 5;
-  for (let i = 1; i < 4; i++) {
+  ctx.strokeStyle = '#d9ad5b';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(6, 6, W - 12, H - 12);
+  const wood = ctx.createLinearGradient(0, 0, W, 0);
+  wood.addColorStop(0, '#5a3426');
+  wood.addColorStop(0.5, '#6b3f2d');
+  wood.addColorStop(1, '#5a3426');
+  ctx.fillStyle = wood;
+  ctx.fillRect(14, 14, W - 28, H - 28);
+  // เสี้ยนไม้แนวตั้ง
+  ctx.strokeStyle = 'rgba(25,12,6,0.28)';
+  ctx.lineWidth = 1.2;
+  for (let x = 20; x < W - 20; x += 9 + ((x * 7) % 5)) {
     ctx.beginPath();
-    ctx.moveTo(16 + ((W - 32) / 4) * i, 14);
-    ctx.lineTo(16 + ((W - 32) / 4) * i, 66);
+    ctx.moveTo(x, 14);
+    ctx.lineTo(x + ((x * 3) % 4) - 2, H - 14);
     ctx.stroke();
   }
-  // บานไม้สัก 2 บาน
-  const wood = ctx.createLinearGradient(0, 80, 0, H);
-  wood.addColorStop(0, '#7a4a26');
-  wood.addColorStop(1, '#5b341a');
-  ctx.fillStyle = wood;
-  ctx.fillRect(16, 80, W - 32, H - 92);
-  ctx.strokeStyle = 'rgba(30,15,5,0.7)';
+  // รอยแบ่งสองบาน + เส้นทอง
+  ctx.strokeStyle = '#d9ad5b';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(W / 2, 80);
-  ctx.lineTo(W / 2, H - 12);
+  ctx.moveTo(W / 2, 14);
+  ctx.lineTo(W / 2, H - 14);
   ctx.stroke();
-  // ลูกฟัก
-  ctx.strokeStyle = 'rgba(243,212,143,0.55)';
-  ctx.lineWidth = 2;
-  for (const x of [28, W / 2 + 12]) {
-    ctx.strokeRect(x, 96, W / 2 - 40, 150);
-    ctx.strokeRect(x, 262, W / 2 - 40, 170);
-  }
+  // มือจับทองยาวสองข้างกลางประตู
+  ctx.fillStyle = '#f3d48f';
+  for (const x of [W / 2 - 22, W / 2 + 16]) ctx.fillRect(x, H * 0.68, 6, 90);
+  // แผงกระจกเล็กบนบาน (ช่องแสง)
+  ctx.fillStyle = 'rgba(243,212,143,0.18)';
+  ctx.fillRect(30, 40, W / 2 - 50, 22);
+  ctx.fillRect(W / 2 + 20, 40, W / 2 - 50, 22);
   // ลูกศรสีทองกลางประตู ให้เห็นชัดว่า "ไปต่อได้"
   ctx.fillStyle = 'rgba(28,14,44,0.75)';
   ctx.beginPath();

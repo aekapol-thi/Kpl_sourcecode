@@ -78,7 +78,7 @@ function doorTexture(arrow: string): THREE.CanvasTexture {
   return tex;
 }
 
-/** ป้ายเหนือประตู: บรรทัดบนบอกทิศ (ไปที่ / ขึ้นชั้น 2) บรรทัดล่างชื่อโซนปลายทาง */
+/** ป้ายเหนือประตู: พื้นม่วงเข้มไล่เฉด กรอบทองสองชั้น · บรรทัดบนบอกทิศ บรรทัดล่างชื่อโซนปลายทาง */
 function signTexture(caption: string, title: string): THREE.CanvasTexture {
   const W = 768;
   const H = 226;
@@ -86,28 +86,43 @@ function signTexture(caption: string, title: string): THREE.CanvasTexture {
   c.width = W;
   c.height = H;
   const ctx = c.getContext('2d')!;
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#6e2a46');
-  bg.addColorStop(1, '#47172b');
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#7a2f4e');
+  bg.addColorStop(1, '#2d0f1f');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = '#d9ad5b';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(8, 8, W - 16, H - 16);
+  ctx.strokeStyle = '#e3b866';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(9, 9, W - 18, H - 18);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(20, 20, W - 40, H - 40);
+  ctx.fillStyle = '#e3b866';
+  const diamond = (x: number, y: number, r: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.lineTo(x + r, y);
+    ctx.lineTo(x, y + r);
+    ctx.lineTo(x - r, y);
+    ctx.closePath();
+    ctx.fill();
+  };
+  for (const [x, y] of [[20, 20], [W - 20, 20], [20, H - 20], [W - 20, H - 20]]) diamond(x, y, 9);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#e3b866';
-  ctx.font = '600 40px "Bai Jamjuree", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif';
-  ctx.fillText(caption, W / 2, 62);
+  ctx.font = '600 36px "Bai Jamjuree", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif';
+  ctx.fillText(caption, W / 2, 60);
+  ctx.fillRect(W / 2 - 150, 92, 120, 2);
+  ctx.fillRect(W / 2 + 30, 92, 120, 2);
+  diamond(W / 2, 93, 8);
 
-  ctx.fillStyle = '#ffffff';
-  let size = 54;
+  ctx.fillStyle = '#fff7e6';
+  let size = 52;
   do {
     ctx.font = `700 ${size}px "Bai Jamjuree", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif`;
     size -= 3;
-  } while (ctx.measureText(title).width > W - 60 && size > 22);
-  ctx.fillText(title, W / 2, 148);
+  } while (ctx.measureText(title).width > W - 90 && size > 22);
+  ctx.fillText(title, W / 2, 154);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -152,7 +167,8 @@ export class ZoneDoorLayer {
           new THREE.PlaneGeometry(DOOR_W, DOOR_H),
           new THREE.MeshStandardMaterial({ map: doorTexture(arrow), roughness: 0.7 })
         );
-        door.position.set(px + b.nx * 0.015, DOOR_H / 2, pz + b.nz * 0.015);
+        // ยื่นออกมาหน้าแผงไม้ผนังช่วงล่าง (wainscot) เพื่อไม่ให้แผงตัดผ่านบานประตู
+        door.position.set(px + b.nx * 0.06, DOOR_H / 2, pz + b.nz * 0.06);
         door.rotation.y = b.rotY;
         door.userData.roomId = to.id;
 
@@ -181,6 +197,33 @@ export class ZoneDoorLayer {
           sign.rotation.y = b.rotY;
           sign.userData.roomId = to.id;
         }
+
+        // วงกบประตู: เสาข้าง + คานบนไม้เข้มขอบทอง, ธรณีทอง, โคมผนังสองข้าง (เรืองแสง)
+        const frameG = new THREE.Group();
+        frameG.position.set(px + b.nx * 0.02, 0, pz + b.nz * 0.02);
+        frameG.rotation.y = b.rotY;
+        const dark = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.45 });
+        const brass = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.3, metalness: 0.85 });
+        const warm = new THREE.MeshBasicMaterial({ color: 0xffe3a8, toneMapped: false });
+        const jamb = 0.14;
+        const put = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => {
+          const mesh = new THREE.Mesh(geo, m);
+          mesh.position.set(x, y, z);
+          frameG.add(mesh);
+        };
+        for (const sx of [-1, 1]) {
+          put(new THREE.BoxGeometry(jamb, DOOR_H + 0.12, 0.09), dark, sx * (DOOR_W / 2 + jamb / 2), (DOOR_H + 0.12) / 2, 0.03);
+          put(new THREE.BoxGeometry(0.02, DOOR_H + 0.12, 0.1), brass, sx * (DOOR_W / 2 + 0.01), (DOOR_H + 0.12) / 2, 0.03);
+          const lx = sx * (DOOR_W / 2 + 0.42);
+          put(new THREE.CylinderGeometry(0.06, 0.06, 0.34, 14), warm, lx, 1.9, 0.08);
+          put(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 14), brass, lx, 2.09, 0.08);
+          put(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 14), brass, lx, 1.71, 0.08);
+        }
+        put(new THREE.BoxGeometry(DOOR_W + jamb * 2, 0.16, 0.1), dark, 0, DOOR_H + 0.06, 0.03);
+        put(new THREE.BoxGeometry(DOOR_W + jamb * 2 + 0.06, 0.025, 0.11), brass, 0, DOOR_H + 0.15, 0.03);
+        put(new THREE.BoxGeometry(DOOR_W + 0.3, 0.025, 0.28), brass, 0, 0.013, 0.12);
+        put(new THREE.BoxGeometry(DOOR_W + 0.1, 0.02, 0.03), warm, 0, DOOR_H + 0.19, 0.06);
+        this.group.add(frameG);
 
         this.group.add(door);
         this.pickable.push(door);

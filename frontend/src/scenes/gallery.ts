@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Room } from '@/types';
+import { addGalleryDecor } from './galleryDecor';
 
 /**
  * ห้องจัดแสดงสไตล์ "แกลเลอรีพิพิธภัณฑ์สมัยใหม่" — ใช้เป็นสไตล์เริ่มต้นของนิทรรศการ
@@ -14,9 +15,26 @@ import type { Room } from '@/types';
 export const GALLERY_HEIGHT = 4.2;
 const FACE = 0.1;
 
-const ACCENT: Record<number, { wall: number; deep: number; line: string }> = {
-  1: { wall: 0x5a2240, deep: 0x3c1229, line: '#e3b866' }, // ชั้น 1: ม่วงกุหลาบเข้ม
-  2: { wall: 0x2c5a4b, deep: 0x17382e, line: '#e3c27a' }, // ชั้น 2: เขียวหยก
+const PALETTES: Record<number, Array<{ wall: number; deep: number; line: string }>> = {
+  // ชั้น 1: โทนม่วงกุหลาบ/ไวน์/ม่วงครามสลับกันไปทีละโซน
+  1: [
+    { wall: 0x5a2240, deep: 0x3c1229, line: '#e3b866' },
+    { wall: 0x4b2a5a, deep: 0x2e1a3a, line: '#e6c27a' },
+    { wall: 0x6a2c34, deep: 0x431a20, line: '#e8bd6b' },
+    { wall: 0x3f2c5e, deep: 0x261a3d, line: '#dfbf7a' },
+  ],
+  // ชั้น 2: โทนเขียวหยก/เขียวน้ำทะเล/เขียวมะกอก/น้ำเงินเข้ม
+  2: [
+    { wall: 0x2c5a4b, deep: 0x17382e, line: '#e3c27a' },
+    { wall: 0x23525f, deep: 0x12333d, line: '#e6c98a' },
+    { wall: 0x41592c, deep: 0x273719, line: '#e3c27a' },
+    { wall: 0x2a4766, deep: 0x172d44, line: '#e6c98a' },
+    { wall: 0x3d4f3a, deep: 0x24301f, line: '#e3c27a' },
+  ],
+};
+const accentFor = (room: Room) => {
+  const list = PALETTES[room.floor_level] ?? PALETTES[1];
+  return list[(room.display_order ?? 0) % list.length];
 };
 
 /** เลขสุ่มแบบกำหนดซ้ำได้ — ห้องเดียวกันหน้าตาเหมือนเดิมทุกครั้ง */
@@ -157,7 +175,7 @@ function friezeTexture(): THREE.CanvasTexture {
   return t;
 }
 
-/** ป้ายชื่อโซน — บรรทัดบน: ชื่อนิทรรศการ/กลุ่ม (room.description) · กลาง: ชื่อโซน · ล่าง: รหัสโซนและชั้น */
+/** ป้ายชื่อโซน — เหรียญรหัสโซนซ้าย · กลุ่ม/นิทรรศการ (ทอง) · ชื่อโซน (ขาวนวล) · ชั้น พื้นเข้มกรอบทองสองชั้น */
 function zoneTitleTexture(room: Room, accentHex: number): THREE.CanvasTexture {
   const accent = '#' + accentHex.toString(16).padStart(6, '0');
   const m = room.name.match(/^(\d+\.\d+)\s*[·・]\s*(.*)$/);
@@ -165,28 +183,81 @@ function zoneTitleTexture(room: Room, accentHex: number): THREE.CanvasTexture {
   const title = m ? m[2] : room.name;
   const group = room.description ?? '';
   const font = (s: number, w = 700) => `${w} ${s}px "Bai Jamjuree", "Noto Sans Thai", Tahoma, sans-serif`;
+  const GOLD = '#e3b866';
   return canvasTexture(1280, 320, (ctx, W, H) => {
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = accent;
-    ctx.fillRect(0, 20, 12, H - 40);
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, accent);
+    bg.addColorStop(1, '#1d0b14');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+    ctx.lineWidth = 2;
+    for (let x = -H; x < W; x += 22) {
+      ctx.beginPath();
+      ctx.moveTo(x, H);
+      ctx.lineTo(x + H, 0);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 5;
+    ctx.strokeRect(14, 14, W - 28, H - 28);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.fillStyle = GOLD;
+    for (const [x, y] of [[28, 28], [W - 28, 28], [28, H - 28], [W - 28, H - 28], [W / 2, 14], [W / 2, H - 14]]) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - 11);
+      ctx.lineTo(x + 11, y);
+      ctx.lineTo(x, y + 11);
+      ctx.lineTo(x - 11, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // เหรียญรหัสโซน (หรือหมายเลขชั้นถ้าไม่มีรหัส)
+    const mx = 170;
+    const my = H / 2;
+    const ring = ctx.createRadialGradient(mx, my, 30, mx, my, 100);
+    ring.addColorStop(0, 'rgba(255,230,170,0.25)');
+    ring.addColorStop(1, 'rgba(255,230,170,0.02)');
+    ctx.fillStyle = ring;
+    ctx.beginPath();
+    ctx.arc(mx, my, 100, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(mx, my, 96, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(mx, my, 84, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#fbe9bd';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = font(code ? 62 : 70, 800);
+    ctx.fillText(code || `F${room.floor_level}`, mx, my - 8);
+    ctx.fillStyle = GOLD;
+    ctx.font = font(22, 600);
+    ctx.fillText(code ? 'ZONE' : 'FLOOR', mx, my + 38);
+    // ข้อความ
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    const maxW = W - 80;
+    const x0 = 330;
+    const maxW = W - x0 - 70;
     const fit = (txt: string, size: number, min: number, weight = 700) => {
       ctx.font = font(size, weight);
       while (ctx.measureText(txt).width > maxW && size > min) ctx.font = font((size -= 3), weight);
       return ctx.measureText(txt).width <= maxW;
     };
-    // บรรทัดบน: กลุ่ม/นิทรรศการ
-    ctx.fillStyle = '#b8863a';
     if (group) {
-      fit(group, 36, 22);
-      ctx.fillText(group, 44, 58);
+      ctx.fillStyle = GOLD;
+      fit(group, 34, 20, 600);
+      ctx.fillText(group, x0, 82);
     }
-    // ชื่อโซน (ตัดเป็นสองบรรทัดที่ช่องว่างกลาง ๆ ถ้ายาว)
-    ctx.fillStyle = accent;
+    ctx.fillStyle = '#fff7e6';
     let lines = [title];
-    if (!fit(title, 84, 50)) {
+    if (!fit(title, 78, 48)) {
       const chars = [...title];
       let cut = -1;
       for (let k = 0; k < chars.length / 2; k++) {
@@ -196,17 +267,16 @@ function zoneTitleTexture(room: Room, accentHex: number): THREE.CanvasTexture {
       }
       if (cut < 0) cut = Math.ceil(chars.length / 2);
       lines = [chars.slice(0, cut).join('').trim(), chars.slice(cut).join('').trim()];
-      let size = 66;
+      let size = 58;
       ctx.font = font(size);
-      while (lines.some((l) => ctx.measureText(l).width > maxW) && size > 34) ctx.font = font((size -= 3));
+      while (lines.some((l) => ctx.measureText(l).width > maxW) && size > 32) ctx.font = font((size -= 3));
     }
-    const lh = lines.length > 1 ? 70 : 0;
-    const y0 = lines.length > 1 ? 140 : 180;
-    lines.forEach((l, i) => ctx.fillText(l, 44, y0 + i * lh));
-    // บรรทัดล่าง: รหัสโซน · ชั้น
-    ctx.fillStyle = '#b8863a';
-    ctx.font = font(30);
-    ctx.fillText(`${code ? `ZONE ${code}  ·  ` : ''}FLOOR ${room.floor_level}`, 44, H - 26);
+    const lh = lines.length > 1 ? 66 : 0;
+    const y0 = lines.length > 1 ? 160 : 190;
+    lines.forEach((l, i) => ctx.fillText(l, x0, y0 + i * lh));
+    ctx.fillStyle = GOLD;
+    ctx.font = font(26, 600);
+    ctx.fillText(`FLOOR ${room.floor_level}`, x0, H - 52);
   });
 }
 
@@ -254,32 +324,53 @@ export function openWalls(room: Room, rooms: Room[]): [boolean, boolean, boolean
   return [has(0, -1), has(-1, 0), has(1, 0), has(0, 1)];
 }
 
-/** ป้ายชื่อโซนแขวนจากเพดาน (สองแผ่นไขว้ มองเห็นได้จากทุกทิศ) — ใช้แทนผนังที่ถูกตัดออก */
+/** ป้ายชื่อโซนแขวนจากเพดาน (สองแผ่นไขว้ มองเห็นได้จากทุกทิศ): กรอบไม้เข้มขอบทองเหลือง แถบไฟใต้ป้าย สลิงยึดฐานทอง */
 function hangingSign(room: Room, accent: number, H: number, cx: number, cz: number): THREE.Group {
   const g = new THREE.Group();
   const w = 4.8;
   const h = w / 4;
   const tex = zoneTitleTexture(room, accent);
-  const frontMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
-  const board = new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.6 });
+  const face = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+  const frame = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.45 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.3, metalness: 0.85 });
+  const led = new THREE.MeshBasicMaterial({ color: 0xffe3a8, toneMapped: false });
+  const cableMat = new THREE.MeshStandardMaterial({ color: 0x15100c, roughness: 0.6 });
   const y = H - 0.95;
   for (const rot of [0, Math.PI / 2]) {
     const pivot = new THREE.Group();
     pivot.rotation.y = rot;
-    // แผ่นป้ายหนา 4 ซม. (ข้อความด้านหน้า +z และด้านหลัง -z หันออกด้านละด้าน อ่านได้ถูกทิศ)
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, h + 0.15, 0.04), board);
-    slab.position.set(0, y, 0);
-    const front = new THREE.Mesh(new THREE.PlaneGeometry(w, h), frontMat);
-    front.position.set(0, y, 0.026);
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), frontMat);
-    back.position.set(0, y, -0.026);
-    back.rotation.y = Math.PI;
-    pivot.add(slab, front, back);
-    // สลิงสองเส้นยึดกับเพดาน
-    for (const sx of [-w / 2 + 0.3, w / 2 - 0.3]) {
-      const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, H - y - h / 2, 6), new THREE.MeshStandardMaterial({ color: 0x2f2118 }));
-      cable.position.set(sx, y + h / 2 + (H - y - h / 2) / 2, 0);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.07), frame);
+    body.position.set(0, y, 0);
+    pivot.add(body);
+    for (const sz of [1, -1]) {
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), face);
+      f.position.set(0, y, sz * 0.037);
+      if (sz < 0) f.rotation.y = Math.PI;
+      pivot.add(f);
+    }
+    const edge = (len: number, ex: number, ey: number, vertical: boolean) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(vertical ? 0.025 : len, vertical ? len : 0.025, 0.085), brass);
+      m.position.set(ex, y + ey, 0);
+      pivot.add(m);
+    };
+    edge(w + 0.16, 0, h / 2 + 0.07, false);
+    edge(w + 0.16, 0, -h / 2 - 0.07, false);
+    edge(h + 0.16, w / 2 + 0.07, 0, true);
+    edge(h + 0.16, -w / 2 - 0.07, 0, true);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, 0.025, 0.05), led);
+    strip.position.set(0, y - h / 2 - 0.1, 0);
+    pivot.add(strip);
+    const len = H - (y + h / 2 + 0.07);
+    for (const sx of [-w / 2 + 0.35, w / 2 - 0.35]) {
+      const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, len, 6), cableMat);
+      cable.position.set(sx, y + h / 2 + 0.07 + len / 2, 0);
       pivot.add(cable);
+      const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.04, 16), brass);
+      canopy.position.set(sx, H - 0.02, 0);
+      pivot.add(canopy);
+      const clamp = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), brass);
+      clamp.position.set(sx, y + h / 2 + 0.09, 0);
+      pivot.add(clamp);
     }
     g.add(pivot);
   }
@@ -549,7 +640,7 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   const d = room.size_height;
   const cx = room.position_x;
   const cz = room.position_z;
-  const acc = ACCENT[room.floor_level] ?? ACCENT[1];
+  const acc = accentFor(room);
   const seed = hashOf(room.slug);
   const root = new THREE.Group();
   root.name = `room-${room.slug}`;
@@ -622,6 +713,9 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
       root.add(p);
     }
   }
+
+  // เฟอร์นิเจอร์/ของตกแต่ง: ม้านั่ง กระถางต้นไม้ โคมระย้า คานฝ้า แผงไม้ผนัง เส้นทองฝังพื้น
+  addGalleryDecor(root, { w, d, cx, cz, H, open, accent: acc.wall, line: parseInt(acc.line.slice(1), 16), seed, skipFurniture: /garden/.test(room.slug) });
 
   // ป้ายชื่อโซนแขวนจากเพดาน (ผนังกั้นระหว่างโซนถูกตัดออก จึงใช้ป้ายแขวนบอกว่าอยู่โซนไหน)
   root.add(hangingSign(room, acc.wall, H, cx, cz));

@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 8;
+exports.RAMBHAI_CONTENT_VERSION = 9;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -36,7 +36,9 @@ exports.LEGACY_SLUGS = [
 exports.RAMBHAI_SLUGS = [exports.EXHIBITION_SLUG];
 const SOURCE = require('./rambhai.data.json').exhibitions;
 const ROOM_W = 18;
-const ROOM_H = 9;
+const ROOM_H = 18;
+const PHOTO_DIR = '/images/exhibits/rambhai/photos';
+const { PHOTOS } = require('./rambhai.photos');
 const FLOOR_GAP = 60;
 const FACE = 0.1; // ผิวด้านในของผนัง (ผนังหนา 0.2 ม.) — ต้องตรงกับ scenes/standeeLayout.ts
 const STANDEE_GAP = 0.38;
@@ -70,8 +72,8 @@ function hero(n, slug, title, docx, extra = {}) {
         category: 'history',
         title,
         description: extra.description ?? description,
-        images: [`${B}/board-${nn}-th.webp`, ...photos],
-        imagesEn: [`${B}/board-${nn}-en.webp`, ...photos],
+        images: [`${B}/board-${nn}-th.webp`],
+        imagesEn: [`${B}/board-${nn}-en.webp`],
         width: 2.25,
         video: extra.video ?? video,
         kind: 'hero',
@@ -124,7 +126,7 @@ function buildExhibitionDef() {
             boards: [
                 {
                     slug: 'intro-portrait',
-                    category: 'photo',
+                    category: 'history',
                     title: t('พระฉายาลักษณ์ สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'Portrait of Queen Rambhai Barni, Queen Consort of King Rama VII', '拉玛七世王后兰芭碧肖像'),
                     description: t('พระฉายาลักษณ์สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 — นิทรรศการนี้จัดขึ้นเพื่อเทิดพระเกียรติในโอกาสครบ 120 ปีแห่งวันพระราชสมภพ (20 ธันวาคม 2567) และครบ 100 ปีแห่งวันสถาปนาพระองค์เป็นสมเด็จพระบรมราชินี (25 กุมภาพันธ์ 2569)', 'Portrait of Queen Rambhai Barni — this exhibition honours the 120th anniversary of her birth (20 December 2024) and the 100th anniversary of her investiture as Queen Consort (25 February 2026).', '兰芭碧王后肖像——本展览纪念王后诞辰120周年（2024年12月20日）及册封王后100周年（2026年2月25日）。'),
                     images: [`${B}/portrait.webp`],
@@ -163,18 +165,27 @@ function buildExhibitionDef() {
             floor: 2,
             name: t('1.2 · พระมิ่งขวัญ', '1.2 · The Cherished Consort', '1.2 · 王室珍爱'),
             group: GROUP1,
-            thumbnail: docxBoards(C, 'zone-2-abhisek-samros')[1]?.images[0] ?? `${B}/board-02-th.webp`,
-            boards: docxBoards(C, 'zone-2-abhisek-samros').map(photoBoard),
+            thumbnail: `${PHOTO_DIR}/c1-13.webp`,
+            boards: [],
         },
         {
             slug: 'zone-1-3-investiture',
             floor: 2,
-            name: t('1.3 · สถาปนาพระบรมราชินี', '1.3 · The Investiture of a Queen Consort', '1.3 · 册封王后'),
+            name: t('1.3 · สถาปนาพระบรมราชินีและเสด็จฯ ต่างแดน', '1.3 · The Investiture and Journeys Abroad', '1.3 · 册封王后与海外之行'),
             group: GROUP1,
             thumbnail: `${B}/board-02-th.webp`,
             boards: [
                 hero(2, 'board-02', t('สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี', 'Queen Rambhai Barni', '兰芭碧王后'), docxBoards(C, 'zone-3-queen-investiture', ['s31-investiture'])),
                 hero(3, 'board-03', t('เสด็จฯ เคียงคู่พระบารมี ณ ต่างแดน', 'Beside the King Abroad', '陪伴国王远赴海外'), docxBoards(C, 'zone-3-queen-investiture', ['s32a-singapore-java-bali', 's32b-indochina', 's32c-usa-canada-japan', 's32d-europe'])),
+            ],
+        },
+        {
+            slug: 'zone-1-4-queen-rama-vii',
+            floor: 1,
+            name: t('1.4 · พระบรมราชินีในรัชกาลที่ 7', '1.4 · Queen Consort of King Rama VII', '1.4 · 拉玛七世王后'),
+            group: GROUP1,
+            thumbnail: `${B}/board-04-th.webp`,
+            boards: [
                 hero(4, 'board-04', t('สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'Queen Rambhai Barni, Queen Consort of King Rama VII', '拉玛七世王后兰芭碧'), docxBoards(C, 'zone-4-queen-of-rama-vii')),
             ],
         },
@@ -225,6 +236,12 @@ function buildExhibitionDef() {
             ],
         },
     ];
+    // ชั้น 1 = แนะนำ + นิทรรศการที่ 1 (5 โซน) · ชั้น 2 = นิทรรศการที่ 2 + สวนดอกไม้ + ส่งท้าย (5 โซน) — ผังตัว L เหมือนกัน
+    const FLOOR1 = ['zone-intro', 'zone-1-1-mom-chao-rambhai', 'zone-1-2-royal-wedding', 'zone-1-3-investiture', 'zone-1-4-queen-rama-vii'];
+    for (const z of zones) {
+        z.floor = FLOOR1.includes(z.slug) ? 1 : 2;
+        z.photos = PHOTOS.filter((p) => p.room === z.slug);
+    }
     // กำหนดตำแหน่งบนผนังของทุกบอร์ดที่ยังไม่ระบุ: ผนังหลัง (0) เรียงเท่า ๆ กัน (บอร์ดใหญ่ 2.25 ม. เว้นช่องไฟให้โปร่ง)
     for (const z of zones) {
         const wide = z.boards.filter((b) => b.wall === undefined);
@@ -250,9 +267,9 @@ function buildExhibitionDef() {
         },
         {
             slug: 'rambhai-100-years-tour',
-            name: t('นิทรรศการที่ 1 · 100 ปี สถาปนาบรมราชินี (3 โซน)', 'Exhibition 1 · 100 Years of the Queen Consort’s Investiture (3 zones)', '展览一 · 百年王后册封（3个展区）'),
+            name: t('นิทรรศการที่ 1 · 100 ปี สถาปนาบรมราชินี (4 โซน)', 'Exhibition 1 · 100 Years of the Queen Consort’s Investiture (4 zones)', '展览一 · 百年王后册封（4个展区）'),
             description: t('เดินตามพระราชประวัติ ตั้งแต่ทรงพระเยาว์ วันอภิเษกสมรส จนถึงพิธีสถาปนาพระบรมราชินี', 'Follow her story from childhood and the royal wedding to the investiture as Queen Consort.', '跟随王后的生平：从童年、王室婚礼到册封王后。'),
-            zoneIndexes: [idx('zone-1-1-mom-chao-rambhai'), idx('zone-1-2-royal-wedding'), idx('zone-1-3-investiture')],
+            zoneIndexes: [idx('zone-1-1-mom-chao-rambhai'), idx('zone-1-2-royal-wedding'), idx('zone-1-3-investiture'), idx('zone-1-4-queen-rama-vii')],
             minutes: 15,
         },
         {
@@ -267,7 +284,7 @@ function buildExhibitionDef() {
         slug: exports.EXHIBITION_SLUG,
         createdAt: '2025-12-30T00:00:00Z',
         title: t('นิทรรศการเสมือนจริง เทิดพระเกียรติ สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'Virtual Exhibition in Honour of Queen Rambhai Barni, Queen Consort of King Rama VII', '颂扬拉玛七世王后兰芭碧虚拟展览'),
-        description: t(`นิทรรศการเสมือนจริง ${n} โซน ${boardCount} ชิ้นงาน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ผ่าน 2 นิทรรศการ “100 ปี สถาปนาบรมราชินี” และ “ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ” พร้อมสวนดอกไม้รำไพพรรณี`, `A virtual exhibition (${n} zones, ${boardCount} exhibits) telling her life, royal works and conduct through “100 Years of the Queen Consort’s Investiture” and “UNESCO Honours Her Royal Works”, with the Rambhai Barni Flower Garden.`, `虚拟展览（${n}个展区、${boardCount}件展品），通过“百年王后册封”与“联合国教科文组织褒扬事迹”两个展览，讲述王后的生平、事迹与风范，并设兰芭碧花园。`),
+        description: t(`นิทรรศการเสมือนจริง 2 ชั้น ${n} โซน ${boardCount} ชิ้นงาน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ผ่าน 2 นิทรรศการ “100 ปี สถาปนาบรมราชินี” และ “ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ” พร้อมสวนดอกไม้รำไพพรรณี`, `A two-floor virtual exhibition (${n} zones, ${boardCount} exhibits) telling her life, royal works and conduct through “100 Years of the Queen Consort’s Investiture” and “UNESCO Honours Her Royal Works”, with the Rambhai Barni Flower Garden.`, `两层虚拟展览（${n}个展区、${boardCount}件展品），通过“百年王后册封”与“联合国教科文组织褒扬事迹”两个展览，讲述王后的生平、事迹与风范，并设兰芭碧花园。`),
         zones,
         tours,
     };
@@ -275,28 +292,31 @@ function buildExhibitionDef() {
 exports.buildExhibitionDef = buildExhibitionDef;
 // ---------------------------------------------------------------------------------------------
 /**
- * ผังอาคารรูปตัว L (ตามแบบ): กริด 3 คอลัมน์ × 4 แถว ช่องล่างซ้าย 2 แถวถูกตัดออก
- *   แถว 0-1 เต็ม 3 ช่อง · แถว 2-3 มีเฉพาะคอลัมน์ 1-2  → สัดส่วนรวม 54 × 36 ม. (3:2)
- * ลำดับเดินชมเป็นงูเลื้อย เริ่มบนขวา: แนะนำ → 1.1 → 1.2 → (ลงแถว 1) 1.3 → 2.1 → 2.2 → 2.3 → สวนดอกไม้ → ส่งท้าย
- * สวนดอกไม้กินพื้นที่ 2 แถว (18 × 18 ม.) ห้องวางชิดกัน ไม่สร้างผนังระหว่างโซน
- * แต่ละช่อง: c = คอลัมน์, r = แถว, rs = จำนวนแถวที่กิน
+ * ผังอาคารรูปตัว L เหมือนกันทั้ง 2 ชั้น: กริด 3 คอลัมน์ × 2 แถว ตัดช่องล่างซ้ายออก = 5 ห้องต่อชั้น (ห้องละ 18 × 18 ม.)
+ *   แถว 0 = คอลัมน์ 0-1-2 · แถว 1 = คอลัมน์ 1-2 → รวม 54 × 36 ม. (3:2)
+ * ชั้น 1 เดินจากมุมบนซ้าย → … → มุมบนขวา (บันไดอยู่ห้องมุมบนขวา)
+ * ชั้น 2 เริ่มที่มุมบนขวา (ตำแหน่งเดียวกับบันได) เดินย้อนเส้นทางเดิมจบที่มุมบนซ้าย
+ * ห้องวางชิดกัน ไม่สร้างผนังระหว่างโซน (ผนังจริงมีเฉพาะขอบนอกของรูป L)
  */
-const SLOTS = [
-    { c: 2, r: 0 }, { c: 1, r: 0 }, { c: 0, r: 0 },
-    { c: 0, r: 1 }, { c: 1, r: 1 }, { c: 2, r: 1 },
-    { c: 2, r: 2 },
-    { c: 1, r: 2, rs: 2 },
-    { c: 2, r: 3 },
-];
-/** ตำแหน่งกึ่งกลางห้องและขนาดของโซนลำดับที่ k */
-function roomPosition(k) {
-    const s = SLOTS[k] ?? { c: k % 3, r: Math.floor(k / 3) };
-    const rs = s.rs ?? 1;
-    return { x: s.c * ROOM_W, z: (s.r + (rs - 1) / 2) * ROOM_H, w: ROOM_W, h: rs * ROOM_H };
+const FLOOR_SLOTS = {
+    1: [{ c: 0, r: 0 }, { c: 1, r: 0 }, { c: 1, r: 1 }, { c: 2, r: 1 }, { c: 2, r: 0 }],
+    2: [{ c: 2, r: 0 }, { c: 2, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 0 }, { c: 0, r: 0 }],
+};
+/** ตำแหน่งกึ่งกลางห้องและขนาดของโซนลำดับที่ k ภายในชั้น */
+function roomPosition(floor, k) {
+    const s = FLOOR_SLOTS[floor]?.[k] ?? { c: k % 3, r: Math.floor(k / 3) };
+    return { x: s.c * ROOM_W, z: (floor - 1) * FLOOR_GAP + s.r * ROOM_H, w: ROOM_W, h: ROOM_H };
 }
-/** ตำแหน่งห้องทั้งหมด (ยังไม่มี id) — ลำดับตามการเดินชม */
+/** ตำแหน่งห้องทั้งหมด (ยังไม่มี id) พร้อมตำแหน่งบอร์ด/ภาพทุกชิ้น — ลำดับตามการเดินชม */
 function layoutRooms(def) {
-    return def.zones.map((z, i) => ({ zone: z, floor: z.floor, ...roomPosition(i), order: i + 1 }));
+    const perFloor = {};
+    const laid = def.zones.map((z, i) => {
+        const k = perFloor[z.floor] ?? 0;
+        perFloor[z.floor] = k + 1;
+        return { zone: z, floor: z.floor, ...roomPosition(z.floor, k), order: i + 1 };
+    });
+    placeAll(laid);
+    return laid;
 }
 /** จุดยืนของบอร์ดบนผนัง (พิกัดโลก) — สูตรเดียวกับ scenes/standeeLayout.ts (wallBasis + wallPoint) */
 function wallPoint(room, wall, t) {
@@ -310,16 +330,127 @@ function wallPoint(room, wall, t) {
         [room.x - t, room.z + hd - g],
     ][wall];
 }
-/** บอร์ดของห้อง พร้อมตำแหน่ง (ผนัง + ระยะตามแนวผนัง) */
+// ผนัง: 0 หลัง(เหนือ) · 1 ซ้าย(ตะวันตก) · 2 ขวา(ตะวันออก) · 3 หน้า(ใต้) — แกนยาวของผนัง (ax, az) และทิศออกนอกห้อง (dx, dz)
+const WALL_AXIS = [{ ax: 1, az: 0, dx: 0, dz: -1 }, { ax: 0, az: -1, dx: -1, dz: 0 }, { ax: 0, az: 1, dx: 1, dz: 0 }, { ax: -1, az: 0, dx: 0, dz: 1 }];
+/** เส้นผนัง → (key ของเส้นในพิกัดโลก, พิกัดตามแนวเส้น u) — ใช้ตรวจว่าสองห้องข้างเคียงใช้เส้นเดียวกันอยู่ */
+function lineOf(room, wall, t) {
+    const a = WALL_AXIS[wall];
+    const lx = room.x + a.dx * (room.w / 2);
+    const lz = room.z + a.dz * (room.h / 2);
+    return wall === 0 || wall === 3 ? { key: `H${lz}`, u: room.x + a.ax * t } : { key: `V${lx}`, u: room.z + a.az * t };
+}
+const hasNeighbour = (laid, room, wall) => {
+    const a = WALL_AXIS[wall];
+    return laid.some((o) => o !== room && o.floor === room.floor && Math.abs(o.x - (room.x + a.dx * ROOM_W)) < 0.5 && Math.abs(o.z - (room.z + a.dz * ROOM_H)) < 0.5);
+};
+const GAP_WALL = 0.55; // ช่องไฟระหว่างภาพแขวนผนัง
+const GAP_STANDEE = 1.3; // ช่องไฟระหว่างภาพตั้งพื้นบนเส้นที่ติดห้องข้างเคียง (ต้องเดินผ่านได้)
+const CORNER = 1.9;
+const PHOTO_H = 1.35; // ความสูงภาพมาตรฐาน (ม.)
+const PHOTO_Y = 1.75; // ความสูงกึ่งกลางภาพแขวนผนัง (ม.)
+/** ความกว้างกรอบของภาพตามสัดส่วนจริง (ภาพต้นฉบับความละเอียดต่ำถูกจำกัดขนาด) */
+function photoWidth(p, h = PHOTO_H) {
+    const aspect = p.w / p.h;
+    const w = Math.min(2.1, Math.max(0.9, h * aspect));
+    return p.low ? Math.min(w, 1.0) : +w.toFixed(2);
+}
+/**
+ * วางบอร์ดหลัก (ผนังหลังตามที่ระบุ) และภาพประกอบทุกภาพของทุกห้อง
+ *  - ภาพวางบนผนังจริงก่อน (กรอบทองแขวนติดผนัง) ถ้าไม่พอวางเป็นภาพตั้งพื้นบนเส้นที่ติดห้องข้างเคียงเว้นช่องให้เดินผ่าน
+ *  - หลบบอร์ดหลัก ประตูขึ้น-ลงชั้น และมุมห้อง; เส้นที่สองห้องใช้ร่วมกันจะถูกจองไว้ไม่ให้ภาพทับกัน
+ */
+function placeAll(laid) {
+    const occupied = new Map(); // key → [[u0, u1], ...]
+    const taken = (key) => (occupied.get(key) ?? occupied.set(key, []).get(key));
+    // 1) บอร์ดที่ระบุตำแหน่งแล้ว (ผนัง + ระยะ) และประตู
+    for (const r of laid) {
+        r.items = r.zone.boards.map((b) => ({ ...b }));
+        for (const b of r.items) {
+            if (b.wall === undefined) continue;
+            const { key, u } = lineOf(r, b.wall, b.offset);
+            taken(key).push([u - (b.width ?? 1.6) / 2 - 0.6, u + (b.width ?? 1.6) / 2 + 0.6]);
+        }
+    }
+    const doors = layoutDoors(laid);
+    for (const d of doors) {
+        const r = laid[d.from];
+        const { key, u } = lineOf(r, d.wall, d.offset);
+        taken(key).push([u - 1.5, u + 1.5]);
+    }
+    // 2) ภาพประกอบ
+    for (const r of laid) {
+        const photos = r.zone.photos ?? [];
+        if (!photos.length) continue;
+        // ห้องที่มีภาพมาก ย่อภาพลงเล็กน้อยให้วางครบ
+        const ph = photos.length > 12 ? 1.1 : PHOTO_H;
+        let rest = photos.map((p) => ({ p, w: photoWidth(p, ph) }));
+        const lines = [1, 2, 3, 0]
+            .map((wall) => ({ wall, real: !hasNeighbour(laid, r, wall) }))
+            .sort((a, b) => Number(b.real) - Number(a.real));
+        for (const { wall, real } of lines) {
+            if (!rest.length) break;
+            const len = wall === 0 || wall === 3 ? r.w : r.h;
+            const gap = real ? GAP_WALL : GAP_STANDEE;
+            const cap = real ? 99 : 6;
+            // ช่วงที่ว่างบนเส้นนี้ (หน่วย t จากกึ่งกลางผนัง)
+            const tOf = (u) => { const a = WALL_AXIS[wall]; return (u - (a.ax !== 0 ? r.x : r.z)) / (a.ax !== 0 ? a.ax : a.az); };
+            const sample = lineOf(r, wall, 0);
+            let free = [[-len / 2 + CORNER, len / 2 - CORNER]];
+            for (const [u0, u1] of taken(sample.key)) {
+                const [a, b] = [tOf(u0), tOf(u1)].sort((x, y) => x - y);
+                free = free.flatMap(([f0, f1]) => (b <= f0 || a >= f1 ? [[f0, f1]] : [[f0, Math.min(f1, a)], [Math.max(f0, b), f1]].filter(([x, y]) => y - x > 0.8)));
+            }
+            let used = 0;
+            for (const [f0, f1] of free) {
+                if (!rest.length || used >= cap) break;
+                const span = f1 - f0;
+                let k = 0;
+                let sum = 0;
+                while (k < rest.length && used + k < cap && sum + rest[k].w + (k + 2) * gap <= span) {
+                    sum += rest[k].w;
+                    k++;
+                }
+                if (!k) continue;
+                const gEff = (span - sum) / (k + 1);
+                let cur = f0 + gEff;
+                for (const it of rest.slice(0, k)) {
+                    const t = +(cur + it.w / 2).toFixed(2);
+                    r.items.push({
+                        slug: `photo-${it.p.id}`,
+                        category: 'photo',
+                        title: it.p.title,
+                        description: it.p.desc,
+                        images: [`${PHOTO_DIR}/${it.p.id}.webp`],
+                        imagesEn: null,
+                        width: it.w,
+                        video: null,
+                        kind: 'picture',
+                        mount: real ? 'wall' : 'standee',
+                        centerY: real ? PHOTO_Y : null,
+                        wall,
+                        offset: t,
+                    });
+                    const { key, u } = lineOf(r, wall, t);
+                    taken(key).push([u - it.w / 2 - 0.5, u + it.w / 2 + 0.5]);
+                    cur += it.w + gEff;
+                }
+                used += k;
+                rest = rest.slice(k);
+            }
+        }
+        if (rest.length) r.unplaced = rest.map((x) => x.p.id);
+    }
+}
+/** บอร์ดและภาพของห้อง พร้อมตำแหน่งบนผนังและพิกัดโลก */
 function layoutBoards(room) {
-    return room.zone.boards.map((b, idx) => {
+    return room.items.map((b, idx) => {
         const [x, z] = wallPoint(room, b.wall, b.offset);
         return { ...b, order: idx + 1, x: +x.toFixed(2), z: +z.toFixed(2) };
     });
 }
 /**
- * ประตูของแต่ละห้อง: โถงเปิดโล่ง จึงมีประตูเฉพาะการ "ขึ้นชั้น 2 / ลงชั้น 1" ระหว่างโซนที่เรียงต่อกันแต่คนละชั้น
- * ชั้นล่างใช้ผนังหน้า (3, ใต้) ชั้นบนใช้ผนังหลัง (0, เหนือ) ซึ่งเป็นผนังขอบนอกที่ไม่ติดโซนอื่น
+ * ประตูขึ้น-ลงชั้น: ห้องสุดท้ายของชั้น 1 กับห้องแรกของชั้น 2 อยู่ตำแหน่งเดียวกันของผัง (มุมบนขวา)
+ * ใช้ผนังขวา (2, ตะวันออก — ผนังนอกของรูป L) กึ่งกลางผนังทั้งสองชั้น
  * คืน [{ from, to, wall, offset }] โดย from/to เป็นดัชนีห้องใน layoutRooms()
  */
 function layoutDoors(laid) {
@@ -329,9 +460,8 @@ function layoutDoors(laid) {
         const b = laid[i];
         if (a.floor === b.floor)
             continue;
-        const down = a.floor < b.floor;
-        out.push({ from: i - 1, to: i, wall: down ? 3 : 0, offset: 0 });
-        out.push({ from: i, to: i - 1, wall: down ? 0 : 3, offset: 0 });
+        out.push({ from: i - 1, to: i, wall: 2, offset: 0 });
+        out.push({ from: i, to: i - 1, wall: 2, offset: 0 });
     }
     return out;
 }
@@ -430,7 +560,8 @@ async function applyRambhaiContent(knex) {
         layout_wall: e.wall,
         layout_offset: e.offset,
         layout_width: e.width,
-        layout_mount: 'standee',
+        layout_mount: e.mount ?? 'standee',
+        layout_height: e.centerY ?? null,
     })));
     exhibits.forEach((e) => {
         addTr('exhibit', e.id, 'title', e.title);
@@ -445,7 +576,7 @@ async function applyRambhaiContent(knex) {
         id: (0, uuid_1.v4)(),
         exhibit_id: e.id,
         position_x: e.x,
-        position_y: e.kind === 'hero' ? 3.5 : 2.85,
+        position_y: e.kind === 'hero' ? 3.5 : e.kind === 'picture' ? 2.7 : 2.85,
         position_z: e.z,
         title: e.title.th,
         description: e.description.th.slice(0, 250),

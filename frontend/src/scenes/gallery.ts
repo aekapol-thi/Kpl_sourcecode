@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Room } from '@/types';
 import { addGalleryDecor } from './galleryDecor';
+import { buildFlora } from './gardenFlora';
 
 /**
  * ห้องจัดแสดงสไตล์ "แกลเลอรีพิพิธภัณฑ์สมัยใหม่" — ใช้เป็นสไตล์เริ่มต้นของนิทรรศการ
@@ -509,80 +510,9 @@ function buildGarden(room: Room, H: number): { group: THREE.Group; tick: (dt: nu
   }
   group.add(pads);
 
-  // ดอกบัวหลวง: กลีบรูปไข่เรียงวง 2 ชั้น
-  const petalGeo = new THREE.SphereGeometry(1, 10, 8);
-  const lotusCenters: [number, number][] = [[0, 0], [1.25, 0.6], [-1.15, 0.85], [0.35, -1.45], [-0.6, -1.35], [1.6, -0.9], [-1.8, -0.2]];
-  const lotusPetals = lotusCenters.length * 16;
-  const lotusMesh = new THREE.InstancedMesh(petalGeo, new THREE.MeshStandardMaterial({ roughness: 0.55, emissive: 0x4a1830, emissiveIntensity: 0.35 }), lotusPetals);
-  const up = new THREE.Vector3(0, 0, 1);
-  let li = 0;
-  lotusCenters.forEach(([x, z], k) => {
-    const scale = k === 0 ? 1.25 : 0.8 + r() * 0.3;
-    for (let ring = 0; ring < 2; ring++) {
-      const n = ring === 0 ? 10 : 6;
-      for (let i = 0; i < n; i++) {
-        const th = (i / n) * Math.PI * 2 + ring * 0.3;
-        const open = ring === 0 ? 0.42 : 0.95;
-        const d = new THREE.Vector3(Math.cos(th) * Math.cos(open), Math.sin(open), Math.sin(th) * Math.cos(open));
-        const len = (ring === 0 ? 0.36 : 0.3) * scale;
-        dummy.position.set(x + d.x * len * 0.9, 0.56 + 0.04 + d.y * len * 0.9, z + d.z * len * 0.9);
-        dummy.quaternion.setFromUnitVectors(up, d);
-        dummy.scale.set(0.11 * scale, 0.024 * scale, len);
-        dummy.updateMatrix();
-        lotusMesh.setMatrixAt(li, dummy.matrix);
-        const tint = new THREE.Color().setHSL(0.94 + r() * 0.03, 0.78 - ring * 0.14, 0.7 + ring * 0.07);
-        lotusMesh.setColorAt(li, tint);
-        li++;
-      }
-    }
-  });
-  lotusMesh.count = li;
-  lotusMesh.instanceColor!.needsUpdate = true;
-  group.add(lotusMesh);
-
-  // กล้วยไม้ก้านโค้งรอบขอบสระ: ก้าน (Tube) + ดอก 5 กลีบ
-  const stemMat = new THREE.MeshStandardMaterial({ color: 0x3c7a4d, roughness: 0.7 });
-  const orchidColors = [0x9a58c9, 0xd9549b, 0x7f66d6, 0xe0709f, 0xb06ad6];
-  const orchidCount = 7;
-  const orchidPetals = new THREE.InstancedMesh(petalGeo, new THREE.MeshStandardMaterial({ roughness: 0.5, emissive: 0x2a0f3a, emissiveIntensity: 0.3 }), orchidCount * 4 * 6);
-  const swayers: { obj: THREE.Object3D; phase: number }[] = [];
-  let oi = 0;
-  for (let k = 0; k < orchidCount; k++) {
-    const a = (k / orchidCount) * Math.PI * 2 + 0.2;
-    const rx = Math.cos(a);
-    const rz = Math.sin(a);
-    const height = 1.5 + r() * 0.7;
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(rx * 2.55, 0.5, rz * 2.55),
-      new THREE.Vector3(rx * 2.75, 0.5 + height * 0.45, rz * 2.75),
-      new THREE.Vector3(rx * 2.35, 0.5 + height * 0.85, rz * 2.35),
-      new THREE.Vector3(rx * 1.9, 0.5 + height, rz * 1.9),
-    ]);
-    const stem = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.022, 6, false), stemMat);
-    group.add(stem);
-    const col = new THREE.Color(orchidColors[k % orchidColors.length]);
-    for (let f = 0; f < 4; f++) {
-      const tpos = curve.getPoint(0.55 + f * 0.15);
-      const outward = new THREE.Vector3(rx, 0.35, rz).normalize();
-      for (let pI = 0; pI < 6; pI++) {
-        const th = (pI / 6) * Math.PI * 2;
-        const lateral = new THREE.Vector3(-rz, 0, rx).multiplyScalar(Math.cos(th)).add(new THREE.Vector3(0, 1, 0).multiplyScalar(Math.sin(th)));
-        const d = outward.clone().multiplyScalar(0.55).add(lateral.multiplyScalar(0.85)).normalize();
-        const len = pI % 3 === 2 ? 0.07 : 0.115;
-        dummy.position.copy(tpos).addScaledVector(d, len * 0.8);
-        dummy.quaternion.setFromUnitVectors(up, d);
-        dummy.scale.set(0.042, 0.012, len);
-        dummy.updateMatrix();
-        orchidPetals.setMatrixAt(oi, dummy.matrix);
-        orchidPetals.setColorAt(oi, col.clone().offsetHSL((r() - 0.5) * 0.03, 0, (pI % 3 === 2 ? 0.1 : 0) + (r() - 0.5) * 0.06));
-        oi++;
-      }
-    }
-    swayers.push({ obj: stem, phase: k * 0.9 });
-  }
-  orchidPetals.count = oi;
-  orchidPetals.instanceColor!.needsUpdate = true;
-  group.add(orchidPetals);
+  // พรรณไม้ที่ตั้งพระนามรำไพพรรณี 6 ชนิด: บัวกลางสระ + ไม้ 5 ชนิดในแปลงหินล้อมสระ (ดู gardenFlora.ts)
+  const flora = buildFlora(r, 5.0, 0.53);
+  group.add(flora.group);
 
   // แสงเรืองกลางสระ + แสงทองรอบฐานบนพื้น
   const glowTex = canvasTexture(256, 256, (ctx, w, h) => {
@@ -618,11 +548,9 @@ function buildGarden(room: Room, H: number): { group: THREE.Group; tick: (dt: nu
   let t = 0;
   const tick = (dt: number) => {
     t += dt;
-    group.children.forEach((ch) => {
-      if (ch === lotusMesh) ch.position.y = Math.sin(t * 0.9) * 0.012;
-    });
-    swayers.forEach((s) => {
-      s.obj.rotation.z = Math.sin(t * 0.8 + s.phase) * 0.012;
+    flora.lily.position.y = Math.sin(t * 0.9) * 0.012;
+    flora.sway.forEach((w) => {
+      w.obj.rotation.z = Math.sin(t * 0.8 + w.phase) * w.amp;
     });
     ripples.forEach((m, i) => {
       const k = (t * 0.28 + i / 3) % 1;

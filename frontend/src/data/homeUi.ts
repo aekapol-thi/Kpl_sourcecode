@@ -39,9 +39,9 @@ export const HOME_UI = {
     kicker: t('ZONES & HIGHLIGHTS', 'ZONES & HIGHLIGHTS', '展区与亮点'),
     title: t('โซนจัดแสดงและไฮไลต์', 'Exhibition zones and highlights', '展区与亮点'),
     desc: t(
-      'นิทรรศการเสมือนจริง 2 นิทรรศการ 9 โซน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7',
-      'A virtual exhibition with two exhibitions in nine zones telling the life, royal works and conduct of Queen Rambhai Barni, Queen Consort of King Rama VII.',
-      '虚拟展览、两个展览、九个展区，讲述拉玛七世王后兰芭碧的生平、事迹与风范。'
+      'นิทรรศการเสมือนจริง 2 ชั้น 2 นิทรรศการ 10 โซน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7',
+      'A two-floor virtual exhibition with two exhibitions in ten zones telling the life, royal works and conduct of Queen Rambhai Barni, Queen Consort of King Rama VII.',
+      '两层虚拟展览、两个展览、十个展区，讲述拉玛七世王后兰芭碧的生平、事迹与风范。'
     ),
     total: t('ห้องจัดแสดงทั้งหมด', 'Halls in total', '展厅总数'),
     zone: t('ZONE', 'ZONE', '展区'),

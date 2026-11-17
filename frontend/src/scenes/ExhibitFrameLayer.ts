@@ -51,6 +51,59 @@ export interface StandeePlacement {
   markerY: number;
 }
 
+/** ป้ายคำบรรยายใต้ภาพ: พื้นเข้ม ขอบทอง ชื่อภาพ (ตัดบรรทัดอัตโนมัติ สูงสุด 2 บรรทัด) */
+function captionTexture(text: string, aspect: number): THREE.CanvasTexture {
+  const W = 768;
+  const H = Math.round(W / aspect);
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#1d1016';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#d4a850';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(6, 6, W - 12, H - 12);
+  ctx.fillStyle = '#fbefd2';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const font = (n: number) => `600 ${n}px "Bai Jamjuree", "Noto Sans Thai", Tahoma, sans-serif`;
+  let size = Math.min(54, H * 0.5);
+  ctx.font = font(size);
+  const lines: string[] = [];
+  const chars = [...text];
+  const fits = (str: string) => ctx.measureText(str).width <= W - 60;
+  // ตัดบรรทัดตามความกว้าง (ภาษาไทยไม่มีช่องว่าง จึงตัดตามตัวอักษร)
+  let cur = '';
+  for (const ch of chars) {
+    if (!fits(cur + ch) && cur) {
+      lines.push(cur);
+      cur = ch;
+    } else cur += ch;
+  }
+  if (cur) lines.push(cur);
+  while (lines.length > 2 && size > 22) {
+    size -= 4;
+    ctx.font = font(size);
+    lines.length = 0;
+    cur = '';
+    for (const ch of chars) {
+      if (!fits(cur + ch) && cur) {
+        lines.push(cur);
+        cur = ch;
+      } else cur += ch;
+    }
+    if (cur) lines.push(cur);
+  }
+  const shown = lines.slice(0, 2);
+  const lh = size * 1.25;
+  shown.forEach((l, i) => ctx.fillText(l, W / 2, H / 2 + (i - (shown.length - 1) / 2) * lh));
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
 interface WallSpec {
   center: THREE.Vector3; // จุดกึ่งกลางผิวผนังด้านใน (y=0)
   axis: THREE.Vector3; // แนวยาวของผนัง (แกน x ของบอร์ดหลังหมุน)
@@ -173,6 +226,20 @@ export class ExhibitFrameLayer {
           frame.castShadow = true;
           picture.position.set(0, cy, 0.064);
           holder.add(frame, picture);
+          // ป้ายคำบรรยายใต้กรอบ + โคมส่องภาพทองเหลืองเหนือกรอบ
+          const pw = Math.min(Math.max(w * 0.9, 0.9), 2.0);
+          const ph = 0.22;
+          const plate = new THREE.Mesh(
+            new THREE.PlaneGeometry(pw, ph),
+            new THREE.MeshBasicMaterial({ map: captionTexture(exhibit.title, pw / ph), toneMapped: false })
+          );
+          plate.position.set(0, cy - h / 2 - 0.2, 0.034);
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(Math.min(w * 0.6, 0.9), 0.03, 0.06), this.goldMat);
+          bar.position.set(0, cy + h / 2 + 0.17, 0.09);
+          const glow = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w * 0.55, 0.85), 0.02), new THREE.MeshBasicMaterial({ color: 0xfff0c8, toneMapped: false }));
+          glow.rotation.x = Math.PI / 2;
+          glow.position.set(0, cy + h / 2 + 0.152, 0.12);
+          holder.add(plate, bar, glow);
         } else {
           // กรอบขาวด้านหลังภาพ
           const frame = new THREE.Mesh(new THREE.BoxGeometry(w + BORDER * 2, h + BORDER * 2, 0.05), this.standeeMat);
@@ -180,7 +247,17 @@ export class ExhibitFrameLayer {
           frame.castShadow = true;
           picture.position.set(0, cy, 0.002);
           holder.add(frame, picture, ...this.makeFeet(w));
-          this.addSpotlight(holder, w, h, cy);
+          if (exhibit.category === 'photo') {
+            // ป้ายคำบรรยายคาดที่ขอบล่างของภาพ (ทั้งสองด้านของภาพตั้งพื้น)
+            const pw = w - 0.1;
+            const mat = new THREE.MeshBasicMaterial({ map: captionTexture(exhibit.title, pw / 0.2), toneMapped: false });
+            const front = new THREE.Mesh(new THREE.PlaneGeometry(pw, 0.2), mat);
+            front.position.set(0, PANEL_BASE + 0.16, 0.012);
+            const rear = new THREE.Mesh(new THREE.PlaneGeometry(pw, 0.2), mat);
+            rear.position.set(0, PANEL_BASE + 0.16, -0.066);
+            rear.rotation.y = Math.PI;
+            holder.add(front, rear);
+          } else this.addSpotlight(holder, w, h, cy);
           // โถงเปิดโล่ง: บอร์ดตั้งพื้นมองเห็นได้ทั้งสองด้าน — ด้านหลังแสดงภาพเดียวกัน (ไม่ใช่แผ่นขาวเปล่า)
           const backPic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }));
           backPic.position.set(0, cy, -0.054);

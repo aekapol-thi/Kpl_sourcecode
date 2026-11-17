@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 6;
+exports.RAMBHAI_CONTENT_VERSION = 7;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -117,7 +117,7 @@ function buildExhibitionDef() {
     const zones = [
         {
             slug: 'zone-intro',
-            floor: 1,
+            floor: 2,
             name: t('แนะนำโครงการ', 'Introduction', '项目介绍'),
             group: t('ยินดีต้อนรับ', 'Welcome', '欢迎'),
             thumbnail: `${B}/portrait.webp`,
@@ -152,7 +152,7 @@ function buildExhibitionDef() {
         },
         {
             slug: 'zone-1-1-mom-chao-rambhai',
-            floor: 1,
+            floor: 2,
             name: t('1.1 · หม่อมเจ้าหญิงรำไพพรรณี', '1.1 · Princess Rambhai Barni', '1.1 · 兰芭碧公主殿下'),
             group: GROUP1,
             thumbnail: `${B}/board-01-th.webp`,
@@ -160,7 +160,7 @@ function buildExhibitionDef() {
         },
         {
             slug: 'zone-1-2-royal-wedding',
-            floor: 1,
+            floor: 2,
             name: t('1.2 · พระมิ่งขวัญ', '1.2 · The Cherished Consort', '1.2 · 王室珍爱'),
             group: GROUP1,
             thumbnail: docxBoards(C, 'zone-2-abhisek-samros')[1]?.images[0] ?? `${B}/board-02-th.webp`,
@@ -168,7 +168,7 @@ function buildExhibitionDef() {
         },
         {
             slug: 'zone-1-3-investiture',
-            floor: 1,
+            floor: 2,
             name: t('1.3 · สถาปนาพระบรมราชินี', '1.3 · The Investiture of a Queen Consort', '1.3 · 册封王后'),
             group: GROUP1,
             thumbnail: `${B}/board-02-th.webp`,
@@ -267,7 +267,7 @@ function buildExhibitionDef() {
         slug: exports.EXHIBITION_SLUG,
         createdAt: '2025-12-30T00:00:00Z',
         title: t('นิทรรศการเสมือนจริง เทิดพระเกียรติ สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'Virtual Exhibition in Honour of Queen Rambhai Barni, Queen Consort of King Rama VII', '颂扬拉玛七世王后兰芭碧虚拟展览'),
-        description: t(`นิทรรศการเสมือนจริง 2 ชั้น ${n} โซน ${boardCount} ชิ้นงาน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ผ่าน 2 นิทรรศการ “100 ปี สถาปนาบรมราชินี” และ “ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ” พร้อมสวนดอกไม้รำไพพรรณี`, `A two-floor virtual exhibition (${n} zones, ${boardCount} exhibits) telling her life, royal works and conduct through “100 Years of the Queen Consort’s Investiture” and “UNESCO Honours Her Royal Works”, with the Rambhai Barni Flower Garden.`, `两层虚拟展览（${n}个展区、${boardCount}件展品），通过“百年王后册封”与“联合国教科文组织褒扬事迹”两个展览，讲述王后的生平、事迹与风范，并设兰芭碧花园。`),
+        description: t(`นิทรรศการเสมือนจริง ${n} โซน ${boardCount} ชิ้นงาน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ผ่าน 2 นิทรรศการ “100 ปี สถาปนาบรมราชินี” และ “ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ” พร้อมสวนดอกไม้รำไพพรรณี`, `A virtual exhibition (${n} zones, ${boardCount} exhibits) telling her life, royal works and conduct through “100 Years of the Queen Consort’s Investiture” and “UNESCO Honours Her Royal Works”, with the Rambhai Barni Flower Garden.`, `虚拟展览（${n}个展区、${boardCount}件展品），通过“百年王后册封”与“联合国教科文组织褒扬事迹”两个展览，讲述王后的生平、事迹与风范，并设兰芭碧花园。`),
         zones,
         tours,
     };
@@ -280,7 +280,7 @@ exports.buildExhibitionDef = buildExhibitionDef;
  * (ห้องบนชั้น 2 อยู่ห่างออกไป FLOOR_GAP ม. ตามแกน z — ผู้ชมข้ามชั้นด้วยประตู "ขึ้นชั้น 2 / ลงชั้น 1")
  */
 function roomPosition(floor, k) {
-    const cols = floor === 1 ? 2 : 3;
+    const cols = 3;
     const row = Math.floor(k / cols);
     const c = k % cols;
     const col = row % 2 === 0 ? c : cols - 1 - c;

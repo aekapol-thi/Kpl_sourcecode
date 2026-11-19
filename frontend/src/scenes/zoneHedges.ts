@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import type { Room } from '@/types';
 import { openWalls } from './gallery';
 import { styleOf } from './interiors';
+import { loadFloraModel } from './gardenFlora';
+
+const MODEL_H = 0.62; // ความสูงรวมของพุ่ม (ม.) — ความลึกประมาณ 0.6 ม.
 
 /**
  * พุ่มดอกไม้กั้นระหว่างโซน (โถงเปิดโล่งไม่มีผนังกั้น): ราวกระถางไม้เตี้ย ขอบทองเหลือง ปลูกพุ่มใบเขียวประดับดอกไม้ในพระนาม
@@ -138,11 +141,38 @@ export function buildZoneHedges(rooms: Room[]): THREE.Group {
   };
 
   const unitBox = new THREE.BoxGeometry(1, 1, 1);
-  group.add(
+  const procedural = [
     inst(unitBox, new THREE.MeshStandardMaterial({ color: 0x4a3326, roughness: 0.6 }), trough.map((m) => ({ m }))),
     inst(unitBox, new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.3, metalness: 0.85 }), trim.map((m) => ({ m }))),
     inst(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }), leaves),
-    inst(new THREE.SphereGeometry(1, 6, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }), blooms)
-  );
+    inst(new THREE.SphereGeometry(1, 6, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }), blooms),
+  ];
+  group.add(...procedural);
+
+  // โมเดล 3 มิติจริง (hedge.glb: แปลงจาก Meshy ย่อเหลือ ~20k หน้า) เมื่อโหลดเสร็จแทนพุ่มที่สร้างจากโค้ด — ต่อเป็นท่อน ๆ ตามแนวกั้น
+  void loadFloraModel('/models/flora/hedge.glb', MODEL_H).then((m) => {
+    if (!m) return;
+    const size = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
+    for (const p of procedural) {
+      group.remove(p);
+      p.geometry.dispose();
+      (p.material as THREE.Material).dispose();
+    }
+    segs.forEach((s, si) => {
+      const len = s.s1 - s.s0;
+      if (len < 0.5) return;
+      const n = Math.max(1, Math.round(len / (size.x * 1.05)));
+      const piece = len / n;
+      for (let i = 0; i < n; i++) {
+        const along = s.s0 + piece * (i + 0.5);
+        const inst = m.clone();
+        inst.scale.set(piece / size.x, 1, 1);
+        // หมุนสลับด้านเพื่อไม่ให้ซ้ำกันเป็นชุดเดียว; แนวแกน z หมุน 90°
+        inst.rotation.y = (s.axis === 'z' ? Math.PI / 2 : 0) + ((si + i) % 2) * Math.PI;
+        inst.position.set(s.axis === 'x' ? along : s.fixed, 0, s.axis === 'x' ? s.fixed : along);
+        group.add(inst);
+      }
+    });
+  });
   return group;
 }

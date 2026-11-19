@@ -7,6 +7,38 @@ import { computeRoomLayout, PANEL_MAX_HEIGHT, resolveDoors, WALL_DEFAULT_Y, WALL
 
 /** ลำแสงสปอตไลต์: สว่างที่ปลายหลอด จางลงไปทางบอร์ด */
 let beamAlpha: THREE.CanvasTexture | null = null;
+/**
+ * เฉดแสงของโคมส่องภาพ: สว่างสุดใต้โคม ไล่จางลงด้านล่างอย่างนุ่ม (กำลังสอง) และจางที่ขอบซ้าย-ขวาแบบโค้ง
+ * (ค่า alpha ล้วน ๆ — สีมาจาก material) ไม่มีขอบแข็ง จึงดูเนียนนวลเหมือนแสงตกกระทบผนัง
+ */
+function pictureLightTexture(): THREE.CanvasTexture {
+  const W = 128;
+  const H = 256;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d')!;
+  const img = ctx.createImageData(W, H);
+  for (let y = 0; y < H; y++) {
+    const v = y / (H - 1); // 0 = ใต้โคม → 1 = ล่างสุด
+    const fall = Math.pow(1 - v, 1.7);
+    for (let x = 0; x < W; x++) {
+      const u = (x / (W - 1)) * 2 - 1; // -1..1
+      // ลำแสงกว้างขึ้นเล็กน้อยเมื่อห่างโคม และจางที่ขอบ
+      const half = 0.78 + 0.22 * v;
+      const side = Math.max(0, 1 - Math.pow(Math.abs(u) / half, 2.2));
+      const a = Math.round(255 * fall * side * side);
+      const i = (y * W + x) * 4;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
+      img.data[i + 3] = a;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function beamAlphaMap(): THREE.CanvasTexture {
   if (beamAlpha) return beamAlpha;
   const c = document.createElement('canvas');
@@ -132,6 +164,16 @@ export class ExhibitFrameLayer {
   private brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.28, metalness: 0.88 });
   private plinthMat = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.34, metalness: 0.12 });
   private ledMat = new THREE.MeshBasicMaterial({ color: 0xffe3a8, toneMapped: false });
+  /** แสงส่องภาพจากโคมเหนือกรอบ: แผ่นไล่เฉดอุ่นแบบ additive ขอบนุ่ม ทอดลงมาบนภาพและป้ายคำบรรยาย (ใช้ร่วมทุกกรอบ) */
+  private washMat = new THREE.MeshBasicMaterial({
+    map: pictureLightTexture(),
+    color: 0xffe6b8,
+    transparent: true,
+    opacity: 0.3,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
+  });
   private raycaster = new THREE.Raycaster();
   /** ภาพที่ยังไม่ได้โหลด — โหลดเมื่อผู้ชมเข้าใกล้ (ประหยัดเน็ตและหน่วยความจำการ์ดจอ) */
   private pending: Array<{ x: number; z: number; start: () => void }> = [];
@@ -251,6 +293,13 @@ export class ExhibitFrameLayer {
           glow.rotation.x = Math.PI / 2;
           glow.position.set(0, cy + h / 2 + 0.152, 0.12);
           holder.add(plate, bar, glow);
+          // แสงจากโคมส่องลงมาที่ภาพและป้ายคำบรรยายของชิ้นนั้น (ตั้งแต่ใต้โคมลงไปถึงใต้ป้าย)
+          const washTop = cy + h / 2 + 0.15;
+          const washBottom = cy - h / 2 - 0.45;
+          const wash = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(w * 1.5, 1.6), washTop - washBottom), this.washMat);
+          wash.position.set(0, (washTop + washBottom) / 2, 0.075);
+          wash.renderOrder = 5;
+          holder.add(wash);
         } else {
           // กรอบขาวด้านหลังภาพ
           const frame = new THREE.Mesh(new THREE.BoxGeometry(w + BORDER * 2, h + BORDER * 2, 0.05), this.brassMat);
@@ -381,7 +430,7 @@ export class ExhibitFrameLayer {
       if (!mesh.isMesh) return;
       mesh.geometry.dispose();
       const mat = mesh.material as THREE.MeshStandardMaterial;
-      if (mat !== this.standeeMat && mat !== this.goldMat && mat !== this.brassMat && mat !== this.plinthMat && (mat as THREE.Material) !== this.ledMat) {
+      if (mat !== this.standeeMat && mat !== this.goldMat && mat !== this.brassMat && mat !== this.plinthMat && (mat as THREE.Material) !== this.ledMat && (mat as THREE.Material) !== this.washMat) {
         mat.map?.dispose();
         mat.dispose();
       }
@@ -405,6 +454,8 @@ export class ExhibitFrameLayer {
     this.brassMat.dispose();
     this.plinthMat.dispose();
     this.ledMat.dispose();
+    this.washMat.map?.dispose();
+    this.washMat.dispose();
     this.group.removeFromParent();
     this.fx.removeFromParent();
   }

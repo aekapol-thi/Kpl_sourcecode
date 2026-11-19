@@ -55,8 +55,8 @@ function uplightTexture(): THREE.CanvasTexture {
     const v = 1 - y / (H - 1); // 0 = บนสุด ... แต่ v นี้ = ระยะจากขอบล่าง (0 ล่าง → 1 บน)
     for (let x = 0; x < W; x++) {
       const u = x / (W - 1); // 0 = ซ้าย
-      const d = Math.hypot(u * 1.05, v * 0.62); // ระยะจากมุมล่างซ้าย (ยืดตามแนวตั้ง ให้แสงขึ้นสูง)
-      const a = Math.pow(Math.max(0, 1 - d / 1.05), 2.3);
+      const d = Math.hypot(u * 1.0, v * 0.5); // ระยะจากมุมล่างซ้าย (ยืดตามแนวตั้ง ให้แสงขึ้นสูงเกือบครึ่งป้าย)
+      const a = Math.pow(Math.max(0, 1 - d / 1.1), 1.7);
       const i = (y * W + x) * 4;
       img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
       img.data[i + 3] = Math.round(255 * a);
@@ -196,9 +196,9 @@ export class ExhibitFrameLayer {
   /** แสงส่องป้ายตั้งพื้นจากโคมซ้าย-ขวาที่ฐาน เฉียงขึ้น (ใช้ร่วมทุกป้าย) */
   private uplightMat = new THREE.MeshBasicMaterial({
     map: uplightTexture(),
-    color: 0xffd9a0,
+    color: 0xffcf8a,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.55,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,

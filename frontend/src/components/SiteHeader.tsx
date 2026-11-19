@@ -10,7 +10,7 @@ export function SiteHeader() {
   return (
     <header className="tp-header">
       <Link to="/" className="tp-brand" aria-label={ui(HOME_UI.nav.home)}>
-        <span className="tp-brand-mark" aria-hidden="true">◆</span>
+        <img className="tp-logo" src="/images/brand/king.png" alt="สถาบันพระปกเกล้า" width="300" height="300" decoding="async" />
         <span className="tp-brand-text">
           <b>QUEEN RAMBHAI BARNI · 120 / 100</b>
           <small>{ui(HOME_UI.brandSub)}</small>

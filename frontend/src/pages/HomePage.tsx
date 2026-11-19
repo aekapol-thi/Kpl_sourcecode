@@ -252,7 +252,7 @@ export function HomePage() {
 
       <header className="tp-header">
         <button type="button" className="tp-brand" onClick={() => scrollTo('top')} aria-label={ui(HOME_UI.nav.home)}>
-          <span className="tp-brand-mark" aria-hidden="true">◆</span>
+          <img className="tp-logo" src="/images/brand/king.png" alt="สถาบันพระปกเกล้า" width="300" height="300" decoding="async" />
           <span className="tp-brand-text">
             <b>QUEEN RAMBHAI BARNI · 120 / 100</b>
             <small>{ui(HOME_UI.brandSub)}</small>
@@ -469,7 +469,10 @@ export function HomePage() {
       <footer className="tp-footer">
         <div className="tp-foot-grid">
           <div>
-            <b className="tp-foot-brand">◆ QUEEN RAMBHAI BARNI · 120 / 100</b>
+            <b className="tp-foot-brand">
+              <img className="tp-logo tp-logo-foot" src="/images/brand/king.png" alt="สถาบันพระปกเกล้า" width="300" height="300" loading="lazy" decoding="async" />
+              QUEEN RAMBHAI BARNI · 120 / 100
+            </b>
             <p>{ui(HOME_UI.footer.about)}</p>
             {visitors?.enabled && (
               <span className="tp-foot-pill">

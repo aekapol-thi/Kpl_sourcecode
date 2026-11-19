@@ -5371,3 +5371,25 @@ kbd {
   .xg-lightbox { padding: 3.2rem 0.5rem 1rem; }
   .xg-nav { top: auto; bottom: 0.6rem; transform: none; }
 }
+
+/* โลโก้สถาบันพระปกเกล้า — แสดงตามไฟล์ต้นฉบับ (ไม่ปรับสี ไม่ครอป ไม่บิดสัดส่วน) */
+.tp-logo {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 3.5rem;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: none;
+}
+.tp-logo-foot {
+  display: inline-block;
+  height: 3.6rem;
+  margin: 0 0.5rem 0 0;
+  vertical-align: middle;
+}
+.tp-foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}

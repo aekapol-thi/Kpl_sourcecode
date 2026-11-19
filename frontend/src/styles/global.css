@@ -5398,11 +5398,14 @@ kbd {
 .hm::before {
   content: '';
   position: fixed;
-  inset: 0;
+  /* เว้นขอบขวา 18px ไม่ให้ภาพชิด/บังแถบเลื่อน (scrollbar) */
+  inset: 0 18px 0 0;
   z-index: -1;
   pointer-events: none;
-  background: url('/images/bg/delicate-white-flora.webp') no-repeat right -3vw top 6vh / clamp(640px, 58vw, 1150px) auto;
-  opacity: 0.92;
+  background: url('/images/bg/delicate-white-flora.webp') no-repeat right 1vw top 6vh / clamp(600px, 54vw, 1080px) auto;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 6vw);
+  mask-image: linear-gradient(to left, transparent 0, #000 6vw);
 }
 .hm .home-pattern {
   display: none;
@@ -5410,7 +5413,7 @@ kbd {
 @media (max-width: 720px) {
   .hm::before {
     background-size: 150vw auto;
-    background-position: right -35vw top 2vh;
-    opacity: 0.55;
+    background-position: right -30vw top 2vh;
+    opacity: 0.3;
   }
 }

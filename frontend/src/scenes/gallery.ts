@@ -176,6 +176,62 @@ function friezeTexture(): THREE.CanvasTexture {
   return t;
 }
 
+/** แบ่งข้อความเป็นคำ (ไทย/จีน/อังกฤษ) ด้วย Intl.Segmenter — ตัดบรรทัดที่รอยต่อคำเท่านั้น ไม่ตัดกลางคำ */
+function wordSegments(txt: string): string[] {
+  const lang = /[\u0E00-\u0E7F]/.test(txt) ? 'th' : /[\u4e00-\u9fff]/.test(txt) ? 'zh' : 'en';
+  const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: string }) => { segment(t: string): Iterable<{ segment: string }> } }).Segmenter;
+  if (!Seg) return lang === 'en' ? txt.split(/(?<=\s)/) : [...txt];
+  const out: string[] = [];
+  for (const { segment } of new Seg(lang, { granularity: 'word' }).segment(txt)) {
+    // ตัวที่ห้ามขึ้นต้นบรรทัด (ๆ ฯ และเครื่องหมายวรรคตอน) ต่อท้ายคำก่อนหน้า
+    if (out.length && /^[ๆฯ,.;:!?)\]、。，！？]/.test(segment)) out[out.length - 1] += segment;
+    else out.push(segment);
+  }
+  return out;
+}
+
+/**
+ * ตัดข้อความเป็นไม่เกิน maxLines บรรทัดให้ "บรรทัดที่ยาวที่สุดสั้นที่สุด" (สมดุลสวยงาม) โดยตัดที่รอยต่อคำ
+ * คืน null ถ้ายังมีบรรทัดกว้างเกิน maxW ที่ฟอนต์ปัจจุบัน
+ */
+function wrapBalanced(ctx: CanvasRenderingContext2D, txt: string, maxW: number, maxLines: number): string[] | null {
+  const seg = wordSegments(txt.trim());
+  const n = seg.length;
+  const width = (i: number, j: number) => ctx.measureText(seg.slice(i, j).join('').trim()).width;
+  // dp[k][i] = ค่า "ความกว้างบรรทัดยาวสุด" ต่ำสุดเมื่อตัดคำ i..n เป็น k บรรทัด
+  const memo = new Map<string, { cost: number; cut: number }>();
+  const best = (i: number, k: number): { cost: number; cut: number } => {
+    const key = i + ':' + k;
+    const hit = memo.get(key);
+    if (hit) return hit;
+    let res: { cost: number; cut: number };
+    if (k === 1) res = { cost: width(i, n), cut: n };
+    else {
+      res = { cost: Infinity, cut: n };
+      for (let j = i + 1; j < n; j++) {
+        const c = Math.max(width(i, j), best(j, k - 1).cost);
+        if (c < res.cost) res = { cost: c, cut: j };
+      }
+      const one = width(i, n); // ใช้บรรทัดน้อยกว่าก็ได้ถ้าพอดี
+      if (one <= res.cost) res = { cost: one, cut: n };
+    }
+    memo.set(key, res);
+    return res;
+  };
+  const top = best(0, Math.min(maxLines, Math.max(1, n)));
+  if (top.cost > maxW) return null;
+  const lines: string[] = [];
+  let i = 0;
+  let k = Math.min(maxLines, Math.max(1, n));
+  while (i < n) {
+    const { cut } = best(i, k);
+    lines.push(seg.slice(i, cut).join('').trim());
+    i = cut;
+    k = Math.max(1, k - 1);
+  }
+  return lines.filter(Boolean);
+}
+
 /** ป้ายชื่อโซน — เหรียญรหัสโซนซ้าย · กลุ่ม/นิทรรศการ (ทอง) · ชื่อโซน (ขาวนวล) · ชั้น พื้นเข้มกรอบทองสองชั้น */
 function zoneTitleTexture(room: Room, accentHex: number): THREE.CanvasTexture {
   const accent = '#' + accentHex.toString(16).padStart(6, '0');
@@ -216,38 +272,56 @@ function zoneTitleTexture(room: Room, accentHex: number): THREE.CanvasTexture {
       x0 = 48 + bw + 50;
     }
     ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
+    ctx.textBaseline = 'middle';
     const maxW = W - x0 - 60;
-    const fit = (txt: string, size: number, min: number, weight = 700) => {
-      ctx.font = font(size, weight);
-      while (ctx.measureText(txt).width > maxW && size > min) ctx.font = font((size -= 3), weight);
-      return ctx.measureText(txt).width <= maxW;
-    };
-    const hasGroup = !!group;
-    if (hasGroup) {
-      ctx.fillStyle = GOLD;
-      fit(group, 38, 24, 600);
-      ctx.fillText(group, x0, 82);
-    }
-    ctx.fillStyle = '#ffffff';
-    let lines = [title];
-    if (!fit(title, 112, 60)) {
-      const chars = [...title];
-      let cut = -1;
-      for (let k = 0; k < chars.length / 2; k++) {
-        for (const i of [Math.floor(chars.length / 2) - k, Math.floor(chars.length / 2) + k]) {
-          if (cut < 0 && i > 3 && i < chars.length - 3 && chars[i] === ' ') cut = i;
+    const availH = H - 96; // พื้นที่แนวตั้งภายในกรอบ
+
+    // กลุ่ม/นิทรรศการ (ตัวเล็กสีทอง): พยายามให้อยู่บรรทัดเดียว ลดขนาดได้ถึง 22px ถ้ายังไม่พอตัดเป็น 2 บรรทัด
+    let groupLines: string[] = [];
+    let gSize = 38;
+    if (group) {
+      outer: for (const lines of [1, 2]) {
+        for (gSize = lines === 1 ? 38 : 30; gSize >= 22; gSize -= 2) {
+          ctx.font = font(gSize, 600);
+          const w = wrapBalanced(ctx, group, maxW, lines);
+          if (w) {
+            groupLines = w;
+            break outer;
+          }
         }
       }
-      if (cut < 0) cut = Math.ceil(chars.length / 2);
-      lines = [chars.slice(0, cut).join('').trim(), chars.slice(cut).join('').trim()];
-      let size = 80;
-      ctx.font = font(size);
-      while (lines.some((l) => ctx.measureText(l).width > maxW) && size > 40) ctx.font = font((size -= 3));
+      if (!groupLines.length) {
+        gSize = 22;
+        ctx.font = font(gSize, 600);
+        groupLines = [group];
+      }
     }
-    const lh = lines.length > 1 ? 84 : 0;
-    const y0 = lines.length > 1 ? (hasGroup ? 170 : 140) : hasGroup ? 232 : 200;
-    lines.forEach((l, i) => ctx.fillText(l, x0, y0 + i * lh));
+    const gH = groupLines.length * gSize * 1.3 + (groupLines.length ? 14 : 0);
+
+    // ชื่อโซน (ตัวใหญ่สีขาว): ใช้ขนาดใหญ่สุดที่พอดี ตัดบรรทัดที่รอยต่อคำให้สมดุล (1–3 บรรทัด)
+    let titleLines: string[] = [title];
+    let tSize = 44;
+    search: for (let size = 112; size >= 44; size -= 4) {
+      for (let n = 1; n <= 3; n++) {
+        ctx.font = font(size);
+        const w = wrapBalanced(ctx, title, maxW, n);
+        if (w && w.length * size * 1.2 + gH <= availH) {
+          titleLines = w;
+          tSize = size;
+          break search;
+        }
+      }
+    }
+    const tLH = tSize * 1.2;
+    const total = gH + titleLines.length * tLH;
+    let y = (H - total) / 2;
+    ctx.fillStyle = GOLD;
+    ctx.font = font(gSize, 600);
+    groupLines.forEach((l, i) => ctx.fillText(l, x0, y + gSize * 0.65 + i * gSize * 1.3));
+    y += gH;
+    ctx.fillStyle = '#ffffff';
+    ctx.font = font(tSize);
+    titleLines.forEach((l, i) => ctx.fillText(l, x0, y + tLH / 2 + i * tLH));
   });
 }
 

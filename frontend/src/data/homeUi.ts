@@ -47,6 +47,9 @@ export const HOME_UI = {
     zone: t('ZONE', 'ZONE', '展区'),
     boards: t('บอร์ด', 'boards', '块展板'),
     enter: t('เข้าชมแบบ 3 มิติ', 'Enter in 3D', '3D参观'),
+    all: t('ทั้งหมด', 'All', '全部'),
+    more: t('ดูภาพเพิ่ม', 'Show more', '显示更多'),
+    close: t('ปิด', 'Close', '关闭'),
   },
   games: {
     kicker: t('LEARN BY PLAYING', 'LEARN BY PLAYING', '寓教于乐'),

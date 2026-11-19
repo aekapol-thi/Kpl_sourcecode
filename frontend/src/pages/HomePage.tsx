@@ -6,9 +6,9 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { GamesMenu } from '@/components/GamesMenu';
 import { SurveyLink } from '@/components/SurveyLink';
 import { HOME_UI, KPI_CONTACT } from '@/data/homeUi';
-import { zoneTag, zoneTitleOf } from '@/utils/zoneCode';
 import { DeveloperCredit } from '@/components/DeveloperCredit';
-import type { ExhibitionSummary, HomeHistory, L3Text, Room } from '@/types';
+import { ExhibitGallery } from '@/components/ExhibitGallery';
+import type { Exhibit, ExhibitionSummary, HomeHistory, L3Text, Room } from '@/types';
 import { DEFAULT_HISTORY } from '@/data/homeHistoryDefault';
 
 const FEATURE_KEYS = ['tour', 'lang'] as const;
@@ -81,6 +81,7 @@ export function HomePage() {
   const [exhibitions, setExhibitions] = useState<ExhibitionSummary[]>([]);
   // ห้องจัดแสดงของแต่ละนิทรรศการ (ใช้ทำการ์ดโซนจัดแสดง)
   const [roomsBySlug, setRoomsBySlug] = useState<Record<string, Room[]>>({});
+  const [exhibitsBySlug, setExhibitsBySlug] = useState<Record<string, Exhibit[]>>({});
   const [error, setError] = useState<string | null>(null);
   const [visitors, setVisitors] = useState<{ enabled: boolean; total: number } | null>(null);
   // เริ่มด้วยข้อความที่ฝังในหน้าเว็บ (แสดงทันที) แล้วใช้ฉบับจากเซิร์ฟเวอร์ถ้า Admin แก้ไขไว้
@@ -136,6 +137,24 @@ export function HomePage() {
       )
     ).then((pairs) => {
       if (!cancelled) setRoomsBySlug(Object.fromEntries(pairs));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [exhibitions, i18n.language]);
+
+  useEffect(() => {
+    if (exhibitions.length === 0) return;
+    let cancelled = false;
+    Promise.all(
+      exhibitions.map((ex) =>
+        api
+          .getExhibitionExhibits(ex.id)
+          .then((list) => [ex.slug, list] as const)
+          .catch(() => [ex.slug, [] as Exhibit[]] as const)
+      )
+    ).then((pairs) => {
+      if (!cancelled) setExhibitsBySlug(Object.fromEntries(pairs));
     });
     return () => {
       cancelled = true;
@@ -351,36 +370,7 @@ export function HomePage() {
           return (
             <div className="tp-ex" key={ex.id}>
               <h3 className="tp-ex-title">{ex.title}</h3>
-              <div className="tp-photogrid">
-                {list.map((room, i) => (
-                  <Link
-                    to={`/exhibition/${ex.slug}`}
-                    className="tp-tile"
-                    key={room.id}
-                    aria-label={`${ui(HOME_UI.halls.zone)} ${zoneTag(room.name, i)} · ${zoneTitleOf(room.name)}`}
-                  >
-                    {room.thumbnail_url && (
-                      <img
-                        src={room.thumbnail_url}
-                        alt=""
-                        loading="lazy"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).style.display = 'none';
-                        }}
-                      />
-                    )}
-                    <span className="tp-tile-shade" aria-hidden="true" />
-                    <span className="tp-zone-tag">{ui(HOME_UI.halls.zone)} {zoneTag(room.name, i)}</span>
-                    <span className="tp-tile-cap">
-                      {room.description && <small>{room.description}</small>}
-                      <strong>{zoneTitleOf(room.name)}</strong>
-                      {typeof room.exhibit_count === 'number' && room.exhibit_count > 0 && (
-                        <em>◈ {room.exhibit_count} {ui(HOME_UI.halls.boards)}</em>
-                      )}
-                    </span>
-                  </Link>
-                ))}
-              </div>
+              <ExhibitGallery rooms={list} exhibits={exhibitsBySlug[ex.slug] ?? []} />
             </div>
           );
         })}
@@ -460,7 +450,19 @@ export function HomePage() {
             </>
           )}
 
-          {pick(history.source) && <p className="hm-source">{pick(history.source)}</p>}
+          {pick(history.source) && (
+            <p className="hm-source">
+              {pick(history.source)
+                .split(/(https?:\/\/\S+)/)
+                .map((part, i) =>
+                  /^https?:\/\//.test(part) ? (
+                    <a key={i} href={part} target="_blank" rel="noopener noreferrer">{part}</a>
+                  ) : (
+                    part
+                  )
+                )}
+            </p>
+          )}
         </section>
       )}
 

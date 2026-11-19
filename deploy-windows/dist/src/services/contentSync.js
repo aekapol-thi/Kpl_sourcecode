@@ -25,7 +25,13 @@ async function renameLegacyDemo(knex) {
             .update({ value: titles[language] });
     }
 }
+/** ส่วนประวัติบนหน้าแรก: ใช้เนื้อหาใหม่ (ประวัติสมเด็จพระนางเจ้ารำไพพรรณี) — ลบข้อความที่บันทึกไว้เดิมครั้งเดียว แล้วใช้ค่าเริ่มต้นใหม่ Admin แก้ต่อได้ */
+async function resetHomeHistory(knex) {
+    if (await knex.schema.hasTable('app_settings'))
+        await knex('app_settings').where({ key: 'home.history' }).del();
+}
 const PACKAGES = [
+    { slug: 'home-history-bio', version: 1, apply: resetHomeHistory },
     { slug: 'legacy-demo-rename', version: 1, apply: renameLegacyDemo },
     { slug: 'rambhai-exhibitions', version: rambhai_1.RAMBHAI_CONTENT_VERSION, apply: rambhai_1.applyRambhaiContent },
 ];

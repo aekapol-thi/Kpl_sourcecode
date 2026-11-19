@@ -321,7 +321,7 @@ function backdrop(url: string, len: number, H: number): THREE.Mesh {
  * ผนังด้านใดของห้องนี้ "เปิดโล่ง" (ไม่สร้างผนัง) = มีโซนอื่นในชั้นเดียวกันต่ออยู่ติดกันด้านนั้น
  * ลำดับ: 0 หลัง(เหนือ) · 1 ซ้าย(ตะวันตก) · 2 ขวา(ตะวันออก) · 3 หน้า(ใต้) — เหลือผนังเฉพาะขอบนอกของชั้น
  */
-export function openWalls(room: Room, rooms: Room[]): [boolean, boolean, boolean, boolean] {
+export function neighbourRooms(room: Room, rooms: Room[]): [Room | null, Room | null, Room | null, Room | null] {
   const touches = (o: Room, dx: number, dz: number) => {
     if (o.id === room.id || o.floor_level !== room.floor_level) return false;
     const ex = (room.size_width + o.size_width) / 2;
@@ -331,61 +331,45 @@ export function openWalls(room: Room, rooms: Room[]): [boolean, boolean, boolean
     // ห้องที่อยู่ติดกัน: ห่างกันเท่าครึ่งขนาดรวมตามแกนหนึ่ง และซ้อนทับกันตามอีกแกน
     return dx !== 0 ? Math.abs(rx - dx * ex) < 0.6 && Math.abs(rz) < ez - 0.5 : Math.abs(rz - dz * ez) < 0.6 && Math.abs(rx) < ex - 0.5;
   };
-  const has = (dx: number, dz: number) => rooms.some((o) => touches(o, dx, dz));
-  return [has(0, -1), has(-1, 0), has(1, 0), has(0, 1)];
+  const at = (dx: number, dz: number) => rooms.find((o) => touches(o, dx, dz)) ?? null;
+  return [at(0, -1), at(-1, 0), at(1, 0), at(0, 1)];
 }
 
-/** ป้ายชื่อโซนแขวนจากเพดาน (สองแผ่นไขว้ มองเห็นได้จากทุกทิศ): กรอบไม้เข้มขอบทองเหลือง แถบไฟใต้ป้าย สลิงยึดฐานทอง */
-function hangingSign(room: Room, accent: number, H: number, cx: number, cz: number): THREE.Group {
+export function openWalls(room: Room, rooms: Room[]): [boolean, boolean, boolean, boolean] {
+  const n = neighbourRooms(room, rooms);
+  return [!!n[0], !!n[1], !!n[2], !!n[3]];
+}
+
+/**
+ * ป้ายชื่อโซนเหนือประตูโค้ง: แผ่นป้ายกรอบไม้เข้มขอบทองเหลืองติดผนังเหนือยอดโค้ง แสดงชื่อ "โซนที่อยู่อีกฝั่งของประตู"
+ * (พิกัดในกรอบผนัง: +z คือด้านในห้อง) — มองเห็นจากทั้งสองห้องที่ประตูเชื่อมกัน
+ */
+function doorSign(dest: Room, accent: number): THREE.Group {
   const g = new THREE.Group();
-  const w = 2.2; // เดิม 6 ม. → 3.2 ม. ยังใหญ่ไป
+  const w = 2.2;
   const h = w / 4;
-  const tex = zoneTitleTexture(room, accent);
-  const face = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+  const y = 3.86; // ยอดโค้งสูง 3.4 + กรอบ 0.16 → แผ่นป้ายอยู่เหนือกรอบ ใต้เพดาน (4.2)
+  const z0 = FACE + 0.09;
   const frame = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.45 });
-  const brass = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.3, metalness: 0.85 });
+  const face = new THREE.MeshBasicMaterial({ map: zoneTitleTexture(dest, accent), toneMapped: false });
   const led = new THREE.MeshBasicMaterial({ color: 0xffe3a8, toneMapped: false });
-  const cableMat = new THREE.MeshStandardMaterial({ color: 0x15100c, roughness: 0.6 });
-  const y = H - 0.55;
-  for (const rot of [0]) {
-    const pivot = new THREE.Group();
-    pivot.rotation.y = rot;
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.07), frame);
-    body.position.set(0, y, 0);
-    pivot.add(body);
-    for (const sz of [1, -1]) {
-      const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), face);
-      f.position.set(0, y, sz * 0.037);
-      if (sz < 0) f.rotation.y = Math.PI;
-      pivot.add(f);
-    }
-    const edge = (len: number, ex: number, ey: number, vertical: boolean) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(vertical ? 0.025 : len, vertical ? len : 0.025, 0.085), brass);
-      m.position.set(ex, y + ey, 0);
-      pivot.add(m);
-    };
-    edge(w + 0.16, 0, h / 2 + 0.07, false);
-    edge(w + 0.16, 0, -h / 2 - 0.07, false);
-    edge(h + 0.16, w / 2 + 0.07, 0, true);
-    edge(h + 0.16, -w / 2 - 0.07, 0, true);
-    const strip = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, 0.025, 0.05), led);
-    strip.position.set(0, y - h / 2 - 0.1, 0);
-    pivot.add(strip);
-    const len = H - (y + h / 2 + 0.07);
-    for (const sx of [-w / 2 + 0.35, w / 2 - 0.35]) {
-      const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, len, 6), cableMat);
-      cable.position.set(sx, y + h / 2 + 0.07 + len / 2, 0);
-      pivot.add(cable);
-      const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.04, 16), brass);
-      canopy.position.set(sx, H - 0.02, 0);
-      pivot.add(canopy);
-      const clamp = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), brass);
-      clamp.position.set(sx, y + h / 2 + 0.09, 0);
-      pivot.add(clamp);
-    }
-    g.add(pivot);
-  }
-  g.position.set(cx, 0, cz);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.05), frame);
+  body.position.set(0, y, z0 + 0.025);
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), face);
+  pic.position.set(0, y, z0 + 0.052);
+  g.add(body, pic);
+  const edge = (len: number, ex: number, ey: number, vertical: boolean) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(vertical ? 0.025 : len, vertical ? len : 0.025, 0.06), brassTrim);
+    m.position.set(ex, y + ey, z0 + 0.03);
+    g.add(m);
+  };
+  edge(w + 0.16, 0, h / 2 + 0.07, false);
+  edge(w + 0.16, 0, -h / 2 - 0.07, false);
+  edge(h + 0.16, w / 2 + 0.07, 0, true);
+  edge(h + 0.16, -w / 2 - 0.07, 0, true);
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, 0.02, 0.02), led);
+  strip.position.set(0, y - h / 2 - 0.1, z0 + 0.03);
+  g.add(strip);
   return g;
 }
 
@@ -608,6 +592,7 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   root.add(rug);
 
   // ผนังสี่ด้าน (0 หลัง · 1 ซ้าย · 2 ขวา · 3 หน้า) — ผนังหลังเป็นสีเน้น
+  const neighbours = neighbourRooms(room, rooms);
   const open = openWalls(room, rooms);
   const walls = [
     { x: cx, z: cz - d / 2, len: w, rot: 0 },
@@ -629,6 +614,8 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
       slab.receiveShadow = true;
       g.add(slab); // z: 0 → 0.1 (ฝั่งในห้อง)
       g.add(archTrim(darkWood, brassTrim));
+      const dest = neighbours[wi];
+      if (dest) g.add(doorSign(dest, accentFor(dest).wall)); // ป้ายชื่อโซนปลายทางเหนือประตูโค้ง
     } else {
       g.add(box(L, H, 0.2, 0, H / 2, 0, wallMat));
     }
@@ -678,8 +665,7 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   // เฟอร์นิเจอร์/ของตกแต่ง: ม้านั่ง กระถางต้นไม้ โคมระย้า คานฝ้า แผงไม้ผนัง เส้นทองฝังพื้น
   addGalleryDecor(root, { w, d, cx, cz, H, open, accent: acc.wall, line: parseInt(acc.line.slice(1), 16), seed, skipFurniture: /garden/.test(room.slug) });
 
-  // ป้ายชื่อโซนแขวนจากเพดาน (ผนังกั้นระหว่างโซนถูกตัดออก จึงใช้ป้ายแขวนบอกว่าอยู่โซนไหน)
-  root.add(hangingSign(room, acc.wall, H, cx, cz));
+  // ป้ายชื่อโซนอยู่เหนือประตูโค้งแต่ละบาน (ดู doorSign) — ไม่แขวนกลางห้อง
 
   // แสงในห้อง: ไฟอุ่นชุดเล็กของฉาก (SceneManager) ย้ายตามผู้ชม — ไม่ใส่ไฟรายห้องเพื่อลดภาระการ์ดจอ
 

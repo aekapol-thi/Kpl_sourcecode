@@ -258,7 +258,15 @@ export class FirstPersonControls {
     this.velocity.lerp(this.direction.multiplyScalar(speed), Math.min(1, DAMPING * dt));
 
     const delta = this.velocity.clone().multiplyScalar(dt);
-    if (delta.lengthSq() > 1e-9 && !this.blocked(delta)) {
+    // ชนผนัง/บอร์ดตรง ๆ: ไถลไปตามแกนที่ยังโล่ง (เดินเลียบผนังได้ ไม่ติดแน่นอยู่กับที่)
+    if (delta.lengthSq() > 1e-9 && this.blocked(delta)) {
+      const okX = Math.abs(delta.x) > 1e-6 && !this.blocked(new THREE.Vector3(delta.x, 0, 0));
+      const okZ = Math.abs(delta.z) > 1e-6 && !this.blocked(new THREE.Vector3(0, 0, delta.z));
+      if (okX && (!okZ || Math.abs(delta.x) >= Math.abs(delta.z))) delta.z = 0;
+      else if (okZ) delta.x = 0;
+      else delta.set(0, 0, 0);
+    }
+    if (delta.lengthSq() > 1e-9) {
       const p = this.camera.position;
       // ลองเดินเต็มทาง ถ้าไม่ได้ลองไถลไปตามแกน x หรือ z (เดินเลียบราว/ขอบบันไดได้)
       if (this.canStep(p.x + delta.x, p.z + delta.z)) {

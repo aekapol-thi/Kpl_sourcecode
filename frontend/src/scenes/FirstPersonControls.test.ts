@@ -50,6 +50,37 @@ describe('FirstPersonControls', () => {
     expect(camera.position.x).toBeCloseTo(6);
   });
 
+  describe('พุ่มดอกไม้กั้น (กล่องกั้น) เว้นช่องกลางกว้าง 3.2 ม.', () => {
+    const wall = (x0: number, x1: number) => new THREE.Box3(new THREE.Vector3(x0, 0, -0.25), new THREE.Vector3(x1, 3, 0.25));
+    beforeEach(() => {
+      controls.barriers = [wall(-4.9, -1.6), wall(1.6, 4.9)];
+      controls.bounds = new THREE.Box3(new THREE.Vector3(-5, 0, -9), new THREE.Vector3(5, 4, 9));
+    });
+    const walkForward = (x: number, seconds: number) => {
+      controls.teleport(new THREE.Vector3(x, 0, 4)); // หันหน้าไป -z (yaw 0)
+      controls.setTouchMove(0, -1);
+      for (let i = 0; i < seconds * 60; i++) controls.update(1 / 60);
+      controls.setTouchMove(0, 0);
+      return camera.position.z;
+    };
+
+    it('เดินผ่านช่องกลางได้', () => {
+      expect(walkForward(0, 5)).toBeLessThan(-3);
+    });
+
+    it('เดินทะลุพุ่มไม่ได้', () => {
+      expect(walkForward(3.2, 5)).toBeGreaterThan(0.5);
+      expect(walkForward(-3.2, 5)).toBeGreaterThan(0.5);
+    });
+
+    it('เดินเฉียงเข้าพุ่มแล้วไถลไปจนถึงช่องและผ่านได้', () => {
+      controls.teleport(new THREE.Vector3(3.2, 0, 4));
+      controls.setTouchMove(-0.6, -1); // เดินหน้า + เบี่ยงซ้าย
+      for (let i = 0; i < 60 * 9; i++) controls.update(1 / 60);
+      expect(camera.position.z).toBeLessThan(-1);
+    });
+  });
+
   it('ไม่ให้เดินออกนอกขอบเขตที่กำหนด', () => {
     controls.bounds = new THREE.Box3(
       new THREE.Vector3(-5, 0, -5),

@@ -10,6 +10,7 @@ import { ConnectionLayer, portalConnections, type Connection } from './Connectio
 import { styleOf } from './interiors';
 import { buildRoomInterior } from './interiors';
 import { buildJourneyPath } from './journeyPath';
+import { buildZoneHedges } from './zoneHedges';
 import type { Exhibit, Hotspot, Quality, Room } from '@/types';
 
 export interface SceneCallbacks {
@@ -195,6 +196,9 @@ export class SceneManager {
     const journey = buildJourneyPath(rooms);
     group.add(journey.group);
     this.ticks.push(journey.tick);
+
+    // พุ่มดอกไม้กั้นระหว่างโซน (เว้นช่องกลางให้เดินผ่าน; ชนด้วยกล่องกั้น เดินไถลเลียบได้)
+    group.add(buildZoneHedges(rooms));
 
     this.scene.add(group);
     this.controls.colliders = [group];

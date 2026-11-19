@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 12;
+exports.RAMBHAI_CONTENT_VERSION = 13;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -377,6 +377,15 @@ function placeAll(laid) {
         const r = laid[d.from];
         const { key, u } = lineOf(r, d.wall, d.offset);
         taken(key).push([u - 1.5, u + 1.5]);
+    }
+    // ช่องทางเดินกลางแนวพุ่มดอกไม้กั้นระหว่างโซน (กว้าง 3.2 ม. — ดู scenes/zoneHedges.ts): ไม่วางภาพทับ เว้นขอบอีกข้างละ 0.5 ม.
+    for (const r of laid) {
+        for (const wall of [0, 1, 2, 3]) {
+            if (!hasNeighbour(laid, r, wall))
+                continue;
+            const { key, u } = lineOf(r, wall, 0);
+            taken(key).push([u - 2.1, u + 2.1]);
+        }
     }
     // 2) ภาพประกอบ — ลองขนาดภาพจากใหญ่ไปเล็กจนวางครบทุกภาพในห้องนั้น
     const cloneTaken = () => new Map([...occupied].map(([k, v]) => [k, v.map((x) => [...x])]));

@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { Room } from '@/types';
 import { addGalleryDecor, ARCH_W } from './galleryDecor';
+import { buildFloorStairs, hasStairsUp } from './floorStairs';
+import { wrapBalanced } from './textWrap';
 import { buildFlora } from './gardenFlora';
 
 /**
@@ -174,62 +176,6 @@ function friezeTexture(): THREE.CanvasTexture {
   });
   t.wrapS = THREE.RepeatWrapping;
   return t;
-}
-
-/** แบ่งข้อความเป็นคำ (ไทย/จีน/อังกฤษ) ด้วย Intl.Segmenter — ตัดบรรทัดที่รอยต่อคำเท่านั้น ไม่ตัดกลางคำ */
-function wordSegments(txt: string): string[] {
-  const lang = /[\u0E00-\u0E7F]/.test(txt) ? 'th' : /[\u4e00-\u9fff]/.test(txt) ? 'zh' : 'en';
-  const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: string }) => { segment(t: string): Iterable<{ segment: string }> } }).Segmenter;
-  if (!Seg) return lang === 'en' ? txt.split(/(?<=\s)/) : [...txt];
-  const out: string[] = [];
-  for (const { segment } of new Seg(lang, { granularity: 'word' }).segment(txt)) {
-    // ตัวที่ห้ามขึ้นต้นบรรทัด (ๆ ฯ และเครื่องหมายวรรคตอน) ต่อท้ายคำก่อนหน้า
-    if (out.length && /^[ๆฯ,.;:!?)\]、。，！？]/.test(segment)) out[out.length - 1] += segment;
-    else out.push(segment);
-  }
-  return out;
-}
-
-/**
- * ตัดข้อความเป็นไม่เกิน maxLines บรรทัดให้ "บรรทัดที่ยาวที่สุดสั้นที่สุด" (สมดุลสวยงาม) โดยตัดที่รอยต่อคำ
- * คืน null ถ้ายังมีบรรทัดกว้างเกิน maxW ที่ฟอนต์ปัจจุบัน
- */
-function wrapBalanced(ctx: CanvasRenderingContext2D, txt: string, maxW: number, maxLines: number): string[] | null {
-  const seg = wordSegments(txt.trim());
-  const n = seg.length;
-  const width = (i: number, j: number) => ctx.measureText(seg.slice(i, j).join('').trim()).width;
-  // dp[k][i] = ค่า "ความกว้างบรรทัดยาวสุด" ต่ำสุดเมื่อตัดคำ i..n เป็น k บรรทัด
-  const memo = new Map<string, { cost: number; cut: number }>();
-  const best = (i: number, k: number): { cost: number; cut: number } => {
-    const key = i + ':' + k;
-    const hit = memo.get(key);
-    if (hit) return hit;
-    let res: { cost: number; cut: number };
-    if (k === 1) res = { cost: width(i, n), cut: n };
-    else {
-      res = { cost: Infinity, cut: n };
-      for (let j = i + 1; j < n; j++) {
-        const c = Math.max(width(i, j), best(j, k - 1).cost);
-        if (c < res.cost) res = { cost: c, cut: j };
-      }
-      const one = width(i, n); // ใช้บรรทัดน้อยกว่าก็ได้ถ้าพอดี
-      if (one <= res.cost) res = { cost: one, cut: n };
-    }
-    memo.set(key, res);
-    return res;
-  };
-  const top = best(0, Math.min(maxLines, Math.max(1, n)));
-  if (top.cost > maxW) return null;
-  const lines: string[] = [];
-  let i = 0;
-  let k = Math.min(maxLines, Math.max(1, n));
-  while (i < n) {
-    const { cut } = best(i, k);
-    lines.push(seg.slice(i, cut).join('').trim());
-    i = cut;
-    k = Math.max(1, k - 1);
-  }
-  return lines.filter(Boolean);
 }
 
 /** ป้ายชื่อโซน — เหรียญรหัสโซนซ้าย · กลุ่ม/นิทรรศการ (ทอง) · ชื่อโซน (ขาวนวล) · ชั้น พื้นเข้มกรอบทองสองชั้น */
@@ -737,7 +683,12 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   }
 
   // เฟอร์นิเจอร์/ของตกแต่ง: ม้านั่ง กระถางต้นไม้ โคมระย้า คานฝ้า แผงไม้ผนัง เส้นทองฝังพื้น
-  addGalleryDecor(root, { w, d, cx, cz, H, open, accent: acc.wall, line: parseInt(acc.line.slice(1), 16), seed, skipFurniture: /garden/.test(room.slug) });
+  const stairsUp = hasStairsUp(room, rooms);
+  if (stairsUp) {
+    const toFloor = Math.max(...(room.doors ?? []).map((dd) => rooms.find((r) => r.id === dd.to_room_id)?.floor_level ?? room.floor_level));
+    root.add(buildFloorStairs(room, toFloor));
+  }
+  addGalleryDecor(root, { stairs: stairsUp, w, d, cx, cz, H, open, accent: acc.wall, line: parseInt(acc.line.slice(1), 16), seed, skipFurniture: /garden/.test(room.slug) });
 
   // ป้ายชื่อโซนอยู่เหนือประตูโค้งแต่ละบาน (ดู doorSign) — ไม่แขวนกลางห้อง
 

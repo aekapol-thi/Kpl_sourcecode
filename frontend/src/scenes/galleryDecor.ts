@@ -81,6 +81,8 @@ interface Opts {
   accent: number;
   line: number;
   seed: number;
+  /** ห้องที่มีบันไดขึ้นชิดผนังตะวันออก: เว้นม้านั่งฝั่งตะวันออกและกระถางมุมตะวันออกเฉียงเหนือ */
+  stairs?: boolean;
   /** ห้องพิเศษ (สวน) ไม่ใส่เฟอร์นิเจอร์กลางห้อง */
   skipFurniture: boolean;
 }
@@ -149,6 +151,7 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
     [1, 1],
   ];
   corners.forEach(([sx, sz], i) => {
+    if (o.stairs && sx === 1 && sz === -1) return;
     const p = planter(1 + ((seed + i) % 3) * 0.12);
     p.position.set(cx + sx * (w / 2 - 0.65), 0, cz + sz * (d / 2 - 0.65));
     p.rotation.y = (seed + i) * 0.9;
@@ -169,6 +172,7 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
   // ม้านั่งนุ่มสองตัว หันหน้าเข้าผนังหลัง (นั่งชมบอร์ด) — วางห่างทางเดินกลางห้อง
   const cushion = accent;
   for (const sx of [-1, 1]) {
+    if (o.stairs && sx === 1) continue;
     const b = bench(2.2, cushion);
     b.position.set(cx + sx * w * 0.24, 0, cz + d * 0.2);
     root.add(b);

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Exhibit, Room } from '@/types';
 import { GALLERY_HEIGHT } from './gallery';
 import { styleOf } from './interiors';
+import { wrapBalanced } from './textWrap';
 import { computeRoomLayout, PANEL_MAX_HEIGHT, resolveDoors, WALL_DEFAULT_Y, WALL_PANEL_HEIGHT } from './standeeLayout';
 
 /** ลำแสงสปอตไลต์: สว่างที่ปลายหลอด จางลงไปทางบอร์ด */
@@ -69,33 +70,19 @@ function captionTexture(text: string, aspect: number): THREE.CanvasTexture {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const font = (n: number) => `600 ${n}px "Bai Jamjuree", "Noto Sans Thai", Tahoma, sans-serif`;
+  // ตัดบรรทัดที่รอยต่อคำ (ไม่ตัดกลางคำ) สมดุล 1–2 บรรทัด ใช้ตัวอักษรใหญ่สุดที่พอดีกับป้าย
+  const maxW = W - 60;
   let size = Math.min(54, H * 0.5);
-  ctx.font = font(size);
-  const lines: string[] = [];
-  const chars = [...text];
-  const fits = (str: string) => ctx.measureText(str).width <= W - 60;
-  // ตัดบรรทัดตามความกว้าง (ภาษาไทยไม่มีช่องว่าง จึงตัดตามตัวอักษร)
-  let cur = '';
-  for (const ch of chars) {
-    if (!fits(cur + ch) && cur) {
-      lines.push(cur);
-      cur = ch;
-    } else cur += ch;
-  }
-  if (cur) lines.push(cur);
-  while (lines.length > 2 && size > 22) {
-    size -= 4;
+  let lines: string[] = [text];
+  for (; size >= 20; size -= 2) {
     ctx.font = font(size);
-    lines.length = 0;
-    cur = '';
-    for (const ch of chars) {
-      if (!fits(cur + ch) && cur) {
-        lines.push(cur);
-        cur = ch;
-      } else cur += ch;
+    const w = wrapBalanced(ctx, text, maxW, 2);
+    if (w && w.length * size * 1.25 <= H - 14) {
+      lines = w;
+      break;
     }
-    if (cur) lines.push(cur);
   }
+  ctx.font = font(size);
   const shown = lines.slice(0, 2);
   const lh = size * 1.25;
   shown.forEach((l, i) => ctx.fillText(l, W / 2, H / 2 + (i - (shown.length - 1) / 2) * lh));

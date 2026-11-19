@@ -4,6 +4,7 @@ import type { Connection } from './ConnectionLayer';
 import { resolveDoors, wallBasis } from './standeeLayout';
 import { wallOpenings } from './interiors';
 import { findSlot } from './wallSlots';
+import { hasStairsUp, stairLayout } from './floorStairs';
 
 export interface DoorLabels {
   /** ข้อความบรรทัดบน เช่น "ไปที่" / "ขึ้นชั้น 2" */
@@ -158,6 +159,21 @@ export class ZoneDoorLayer {
         const to = rooms.find((r) => r.id === def.to_room_id);
         const b = walls[def.wall];
         if (!to || !b) return;
+        // ห้องที่มีบันไดขึ้น (floorStairs.ts): ประตูอยู่บนชานพักของบันได — ไม่สร้างประตูระดับพื้น มีแต่จุดเชื่อมบนชานพัก
+        if (to.floor_level > room.floor_level && hasStairsUp(room, rooms)) {
+          const st = stairLayout(room);
+          connections.push({
+            id: `door-${room.id}-${to.id}-${k}`,
+            kind: 'door',
+            x: st.x1 - 1.0,
+            z: st.doorZ,
+            y: st.top + 2.3,
+            floorY: st.top,
+            fromRoomId: room.id,
+            toRoomId: to.id,
+          });
+          return;
+        }
         const arrow = to.floor_level > room.floor_level ? '↑' : to.floor_level < room.floor_level ? '↓' : '→';
         // จุดบนผิวผนังด้านใน ตามตำแหน่งตามแนวผนัง
         const px = b.cx + b.ax * def.offset;

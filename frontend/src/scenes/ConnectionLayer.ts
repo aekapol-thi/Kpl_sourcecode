@@ -14,6 +14,8 @@ export interface Connection {
   z: number;
   /** ความสูงของลูกศรลอย */
   y: number;
+  /** ระดับพื้นที่ยืน (วงแหวนวางที่ระดับนี้) — ชานพักบันได; ไม่ระบุ = พื้นห้อง */
+  floorY?: number;
   fromRoomId: string;
   toRoomId: string;
   /** ซุ้มทางเดิน: กรอบสำหรับคลิกในฉาก */
@@ -103,7 +105,7 @@ export class ConnectionLayer {
         })
       );
       ring.rotation.x = -Math.PI / 2;
-      ring.position.set(c.x, 0.03, c.z);
+      ring.position.set(c.x, (c.floorY ?? 0) + 0.03, c.z);
       ring.visible = false;
 
       this.group.add(sprite, ring);
@@ -135,7 +137,8 @@ export class ConnectionLayer {
       sprite.visible = visible;
       ring.visible = visible;
       if (!visible) continue;
-      const near = d <= TRIGGER_DIST;
+      // จุดบนชานพักบันได: ต้องขึ้นไปยืนบนชานพักจริงถึงจะกดเข้าประตูได้ (ยืนข้างล่างใกล้ ๆ ไม่นับ)
+      const near = d <= TRIGGER_DIST && (c.floorY === undefined || camera.position.y > c.floorY + 1.2);
       const pulse = 1 + Math.sin(this.clock * 3) * 0.07;
       (sprite.material as THREE.SpriteMaterial).opacity = fade * (near ? 1 : 0.8);
       sprite.position.y = c.y + Math.sin(this.clock * 2.4) * 0.07;

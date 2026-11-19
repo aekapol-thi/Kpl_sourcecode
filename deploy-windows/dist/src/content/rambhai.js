@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 13;
+exports.RAMBHAI_CONTENT_VERSION = 14;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -504,6 +504,7 @@ function layoutBoards(room) {
  * ใช้ผนังขวา (2, ตะวันออก — ผนังนอกของรูป L) กึ่งกลางผนังทั้งสองชั้น
  * คืน [{ from, to, wall, offset }] โดย from/to เป็นดัชนีห้องใน layoutRooms()
  */
+const STAIR_DOOR_OFFSET = -3.5; // ประตูบนชานพักบันได (ผนังตะวันออก, ห่างกึ่งกลางผนัง 3.5 ม. ไปทางเหนือ) — ตรงกับ scenes/floorStairs.ts
 function layoutDoors(laid) {
     const out = [];
     for (let i = 1; i < laid.length; i++) {
@@ -511,8 +512,8 @@ function layoutDoors(laid) {
         const b = laid[i];
         if (a.floor === b.floor)
             continue;
-        out.push({ from: i - 1, to: i, wall: 2, offset: 0 });
-        out.push({ from: i, to: i - 1, wall: 2, offset: 0 });
+        out.push({ from: i - 1, to: i, wall: 2, offset: STAIR_DOOR_OFFSET });
+        out.push({ from: i, to: i - 1, wall: 2, offset: STAIR_DOOR_OFFSET });
     }
     return out;
 }

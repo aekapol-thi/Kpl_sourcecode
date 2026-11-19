@@ -41,7 +41,7 @@ function poolMap(): THREE.CanvasTexture {
 const PANEL_HEIGHT = 2.3; // ความสูงบอร์ดมาตรฐาน (แบบ roll-up/X-stand ในภาพตัวอย่าง)
 const PANEL_BASE = 0.2; // บอร์ดยกจากพื้นบนขาตั้ง
 const STANDEE_GAP = 0.38; // ระยะจากผนังถึงบอร์ด (ชิดผนัง — ปลายขาตั้งแตะผนังพอดี)
-const BORDER = 0.05;
+const BORDER = 0.035;
 const MARKER_Y = 2.7; // จุด hotspot ลอยเหนือบอร์ด (ต่ำกว่าป้ายชื่อห้อง)
 
 export interface StandeePlacement {
@@ -140,6 +140,10 @@ export class ExhibitFrameLayer {
   private placements = new Map<string, StandeePlacement>();
   private standeeMat = new THREE.MeshStandardMaterial({ color: 0xf7f5f0, roughness: 0.5 });
   private goldMat = new THREE.MeshStandardMaterial({ color: 0x8a6a2b, roughness: 0.4, metalness: 0.45 });
+  /** ชุดวัสดุบอร์ดตั้งพื้นแบบพรีเมียม: กรอบทองเหลืองบาง · ฐานไม้วอลนัทเข้มคาดทองเหลือง · แถบไฟอุ่นขอบฐาน */
+  private brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.28, metalness: 0.88 });
+  private plinthMat = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.34, metalness: 0.12 });
+  private ledMat = new THREE.MeshBasicMaterial({ color: 0xffe3a8, toneMapped: false });
   private raycaster = new THREE.Raycaster();
   /** ภาพที่ยังไม่ได้โหลด — โหลดเมื่อผู้ชมเข้าใกล้ (ประหยัดเน็ตและหน่วยความจำการ์ดจอ) */
   private pending: Array<{ x: number; z: number; start: () => void }> = [];
@@ -247,11 +251,11 @@ export class ExhibitFrameLayer {
           holder.add(plate, bar, glow);
         } else {
           // กรอบขาวด้านหลังภาพ
-          const frame = new THREE.Mesh(new THREE.BoxGeometry(w + BORDER * 2, h + BORDER * 2, 0.05), this.standeeMat);
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(w + BORDER * 2, h + BORDER * 2, 0.05), this.brassMat);
           frame.position.set(0, cy, -0.026);
           frame.castShadow = true;
           picture.position.set(0, cy, 0.002);
-          holder.add(frame, picture, ...this.makeFeet(w));
+          holder.add(frame, picture, ...this.makeBase(w));
           if (exhibit.category === 'photo') {
             // ป้ายคำบรรยายคาดที่ขอบล่างของภาพ (ทั้งสองด้านของภาพตั้งพื้น)
             const pw = w - 0.1;
@@ -333,22 +337,28 @@ export class ExhibitFrameLayer {
     this.fx.add(g);
   }
 
-  /** ขาตั้งทรงสามเหลี่ยมสองข้างแบบในภาพตัวอย่าง */
-  private makeFeet(panelWidth: number): THREE.Mesh[] {
-    const shape = new THREE.Shape();
-    shape.moveTo(-0.32, 0);
-    shape.lineTo(0.32, 0);
-    shape.lineTo(0.03, 0.55);
-    shape.lineTo(-0.03, 0.55);
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.07, bevelEnabled: false });
-    geo.rotateY(Math.PI / 2); // ให้ฐานสามเหลี่ยมยื่นไปหน้า-หลังบอร์ด
-    return [-1, 1].map((side) => {
-      const foot = new THREE.Mesh(geo, this.standeeMat);
-      foot.position.set(side * (panelWidth / 2 - 0.12) - 0.035, 0, -0.02);
-      foot.castShadow = true;
-      return foot;
-    });
+  /**
+   * ฐานบอร์ดแบบพรีเมียม: แท่นไม้วอลนัทเข้มยาวกว่าบอร์ดเล็กน้อย + ขอบบนทองเหลือง + ปลอกทองเหลืองคาบขอบล่างบอร์ด
+   * + แถบไฟอุ่นเรืองที่ขอบหน้าแท่น (แทนขาสามเหลี่ยมสีขาวเดิม) — บอร์ดวางอยู่ที่ y = PANEL_BASE
+   */
+  private makeBase(panelWidth: number): THREE.Mesh[] {
+    const W = panelWidth + 0.34;
+    const D = 0.44;
+    const plinthH = PANEL_BASE - 0.06;
+    const box = (mat: THREE.Material, w: number, h: number, d: number, y: number, z: number) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(0, y, z);
+      return m;
+    };
+    const plinth = box(this.plinthMat, W, plinthH, D, plinthH / 2, 0.02);
+    plinth.castShadow = true;
+    return [
+      plinth,
+      box(this.brassMat, W + 0.016, 0.012, D + 0.016, plinthH + 0.006, 0.02), // ขอบบนทองเหลือง
+      box(this.brassMat, panelWidth + 0.1, 0.06, 0.085, plinthH + 0.036, -0.012), // ปลอกคาบขอบล่างบอร์ด
+      box(this.ledMat, W - 0.1, 0.01, 0.008, plinthH * 0.55, 0.02 + D / 2 + 0.002), // แถบไฟหน้าแท่น
+      box(this.ledMat, W - 0.1, 0.01, 0.008, plinthH * 0.55, 0.02 - D / 2 - 0.002), // แถบไฟหลังแท่น
+    ];
   }
 
   placementFor(exhibitId: string): StandeePlacement | undefined {
@@ -369,7 +379,7 @@ export class ExhibitFrameLayer {
       if (!mesh.isMesh) return;
       mesh.geometry.dispose();
       const mat = mesh.material as THREE.MeshStandardMaterial;
-      if (mat !== this.standeeMat && mat !== this.goldMat) {
+      if (mat !== this.standeeMat && mat !== this.goldMat && mat !== this.brassMat && mat !== this.plinthMat && (mat as THREE.Material) !== this.ledMat) {
         mat.map?.dispose();
         mat.dispose();
       }
@@ -390,6 +400,9 @@ export class ExhibitFrameLayer {
     this.clear();
     this.standeeMat.dispose();
     this.goldMat.dispose();
+    this.brassMat.dispose();
+    this.plinthMat.dispose();
+    this.ledMat.dispose();
     this.group.removeFromParent();
     this.fx.removeFromParent();
   }

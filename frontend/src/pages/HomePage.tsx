@@ -465,18 +465,6 @@ export function HomePage() {
         </section>
       )}
 
-      {/* ── เกมประวัติศาสตร์ ─────────────── */}
-      <section className="tp-solo" id="games" data-reveal>
-        <article className="tp-panel tp-games">
-          <span className="tp-kicker">🏆 {ui(HOME_UI.games.kicker)}</span>
-          <h2>{ui(HOME_UI.games.title)}</h2>
-          <p>{ui(HOME_UI.games.desc)}</p>
-          <div className="tp-game-btns">
-            <Link to="/game" className="tp-game-btn">🎴 {ui(HOME_UI.games.match)}</Link>
-            <Link to="/quiz" className="tp-game-btn">❓ {ui(HOME_UI.games.quiz)}</Link>
-          </div>
-        </article>
-      </section>
 
       <footer className="tp-footer">
         <div className="tp-foot-grid">

@@ -313,15 +313,14 @@ export function HomePage() {
 
         {/* ── AR / เข้าชมนิทรรศการ ──────────────────── */}
         <aside className="hm-card hm-ar hm-rise" style={{ animationDelay: '0.18s' }}>
-          <div className="hm-ar-orb" aria-hidden="true">
-            <span className="hm-ring hm-ring-1" />
-            <span className="hm-ring hm-ring-2" />
-            <span className="hm-ring hm-ring-3" />
-            <svg viewBox="0 0 64 64" className="hm-cube">
-              <path d="M32 6 L56 19 V45 L32 58 L8 45 V19 Z" />
-              <path d="M8 19 L32 32 L56 19 M32 32 V58" />
-            </svg>
-          </div>
+          <img
+            className="hm-ar-art"
+            src="/images/brand/exhibition-booth.webp"
+            alt={ui(HOME_UI.halls.title)}
+            width="1312"
+            height="1199"
+            decoding="async"
+          />
           <span className="hm-badge">{t('home.ar.badge')}</span>
           <h2>{t('home.ar.title')}</h2>
           <p>{t('home.ar.desc')}</p>

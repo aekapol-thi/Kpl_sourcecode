@@ -169,7 +169,7 @@ export class ExhibitFrameLayer {
     map: pictureLightTexture(),
     color: 0xffe6b8,
     transparent: true,
-    opacity: 0.3,
+    opacity: 0.16,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     toneMapped: false,

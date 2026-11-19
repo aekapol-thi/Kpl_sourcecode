@@ -236,7 +236,8 @@ export class FirstPersonControls {
     if (!this.enabled) return;
 
     // มองรอบด้วยปุ่ม / หมุนอัตโนมัติ
-    const spin = this.lookInput.x + (this.autoRotate ? -0.25 : 0);
+    // Q / E หมุนซ้าย / ขวา (เดินไปทางที่หันอยู่ได้โดยไม่ต้องลากเมาส์)
+    const spin = this.lookInput.x + (this.autoRotate ? -0.25 : 0) + Number(this.keys.has('KeyQ')) - Number(this.keys.has('KeyE'));
     if (spin || this.lookInput.y) this.applyLook(-spin * 1.4 * dt, -this.lookInput.y * 1.0 * dt);
 
     const forward =

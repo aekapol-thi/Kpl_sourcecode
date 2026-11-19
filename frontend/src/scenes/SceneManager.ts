@@ -344,7 +344,8 @@ export class SceneManager {
     if (/garden/.test(room.slug)) {
       return { spot: new THREE.Vector3(x - w / 2 + 1.9, 0, z + 0.4), look: new THREE.Vector3(x + 1.5, 1.7, z - 0.4) };
     }
-    return { spot: new THREE.Vector3(x, 0, z - d / 8), look: new THREE.Vector3(x, 1.65, z - d / 2) };
+    // ยืนค่อนไปทางหน้าห้อง (ห่างผนังหลังราว 7 ม.) เดินเข้าหาบอร์ดได้ไกลขึ้น ไม่ติดผนังตั้งแต่ก้าวแรก
+    return { spot: new THREE.Vector3(x, 0, z + d / 3.5), look: new THREE.Vector3(x, 1.65, z - d / 2) };
   }
 
   /** ไฟสามดวง: สองดวงอยู่กลางห้องที่ผู้ชมอยู่ (หลังคา) อีกดวงตามตัวผู้ชม */

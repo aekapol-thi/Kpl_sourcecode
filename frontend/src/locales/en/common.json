@@ -72,7 +72,7 @@
     "interact": "Interact",
     "sprint": "Sprint",
     "moveHint": "Use W A S D or the arrow keys to walk",
-    "lookHint": "Click and drag to look around",
+    "lookHint": "Click and drag, or press Q / E to turn left / right",
     "interactHint": "Click a glowing marker to open an exhibit",
     "touchHint": "Swipe to look, tap to interact",
     "floor": "Floor",

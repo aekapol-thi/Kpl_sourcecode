@@ -72,7 +72,7 @@
     "interact": "互动",
     "sprint": "疾走",
     "moveHint": "使用 W A S D 或方向键行走",
-    "lookHint": "按住并拖动鼠标环视四周",
+    "lookHint": "按住并拖动鼠标，或按 Q / E 向左 / 向右转",
     "interactHint": "点击发光标记查看展品详情",
     "touchHint": "滑动查看，点击互动",
     "floor": "楼层",

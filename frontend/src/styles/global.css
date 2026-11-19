@@ -5393,3 +5393,24 @@ kbd {
   align-items: center;
   gap: 0.4rem;
 }
+
+/* ───────── พื้นหลังเว็บไซต์: ภาพดอกไม้ลายเส้น (Delicate White Flora) — ช่อดอกไม้มุมขวาบน + เส้นพลิ้วด้านล่าง ───────── */
+.hm::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/images/bg/delicate-white-flora.webp') no-repeat right -3vw top 6vh / clamp(640px, 58vw, 1150px) auto;
+  opacity: 0.92;
+}
+.hm .home-pattern {
+  display: none;
+}
+@media (max-width: 720px) {
+  .hm::before {
+    background-size: 150vw auto;
+    background-position: right -35vw top 2vh;
+    opacity: 0.55;
+  }
+}

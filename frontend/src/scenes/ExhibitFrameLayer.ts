@@ -40,6 +40,7 @@ function poolMap(): THREE.CanvasTexture {
 
 const PANEL_HEIGHT = 2.3; // ความสูงบอร์ดมาตรฐาน (แบบ roll-up/X-stand ในภาพตัวอย่าง)
 const PANEL_BASE = 0.2; // บอร์ดยกจากพื้นบนขาตั้ง
+const BOARD_GAP = 1.5; // ระยะจากผนังถึงบอร์ดใหญ่ — ด้านหลังบอร์ดเหลือทางเดินราว 1.2 ม.
 const STANDEE_GAP = 0.38; // ระยะจากผนังถึงบอร์ด (ชิดผนัง — ปลายขาตั้งแตะผนังพอดี)
 const BORDER = 0.035;
 const MARKER_Y = 2.7; // จุด hotspot ลอยเหนือบอร์ด (ต่ำกว่าป้ายชื่อห้อง)
@@ -179,7 +180,9 @@ export class ExhibitFrameLayer {
         if (!slot) continue;
         const wall = walls[slot.wall];
         const onWall = slot.mount === 'wall';
-        const base = wall.center.clone().addScaledVector(wall.axis, slot.t).addScaledVector(wall.normal, onWall ? 0.03 : STANDEE_GAP);
+        // บอร์ดตั้งพื้น (บอร์ดใหญ่) ตั้งห่างผนังพอให้เดินอ้อมไปดูด้านหลังได้ — ภาพประกอบบนเส้นกั้นโซนและป้ายในสวนอยู่ชิดแนวเดิม
+        const freeStanding = !onWall && ex.category !== 'photo' && !/garden/.test(room.slug);
+        const base = wall.center.clone().addScaledVector(wall.axis, slot.t).addScaledVector(wall.normal, onWall ? 0.03 : freeStanding ? BOARD_GAP : STANDEE_GAP);
         this.addStandee(ex, base, wall, slot.maxWidth, slot.fixedWidth, onWall, slot.centerY);
       }
     }
@@ -269,7 +272,7 @@ export class ExhibitFrameLayer {
           } else this.addSpotlight(holder, w, h, cy);
           // โถงเปิดโล่ง: บอร์ดตั้งพื้นมองเห็นได้ทั้งสองด้าน — ด้านหลังแสดงภาพเดียวกัน (ไม่ใช่แผ่นขาวเปล่า)
           const backPic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }));
-          backPic.position.set(0, cy, -0.054);
+          backPic.position.set(0, cy, -0.064); // ห่างหลังกรอบพอไม่ให้ภาพกะพริบทับกัน
           backPic.rotation.y = Math.PI;
           backPic.userData.exhibitId = exhibit.id;
           holder.add(backPic);

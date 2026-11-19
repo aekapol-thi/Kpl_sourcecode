@@ -25,7 +25,8 @@ export function ExhibitGallery({ rooms, exhibits }: Props) {
   const items = useMemo(
     () =>
       exhibits
-        .filter((e) => e.image_urls?.length && roomIndex.has(e.room_id))
+        // ไม่แสดงบอร์ดนิทรรศการแนวตั้ง (โปสเตอร์ข้อความยาว 10 แผ่น) ในแกลเลอรี — แสดงเฉพาะภาพถ่ายและภาพประกอบ
+        .filter((e) => e.image_urls?.length && roomIndex.has(e.room_id) && !/^board-\d+/.test(e.slug))
         .sort((a, b) => (roomIndex.get(a.room_id)!.i - roomIndex.get(b.room_id)!.i) || a.display_order - b.display_order),
     [exhibits, roomIndex]
   );

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { GAME_UI } from '@/data/matchGame';
 import { QUIZ_UI } from '@/data/quizGame';
-import { GAME_URL } from '@/components/GameLink';
 import type { L3Text } from '@/types';
 
 const t = (th: string, en: string, zh: string): L3Text => ({ th, en, zh });
@@ -30,12 +29,6 @@ const ITEMS: Item[] = [
     to: '/quiz',
     icon: '❓',
     title: QUIZ_UI.title,
-  },
-  {
-    key: 'puzzle',
-    href: GAME_URL,
-    icon: '🧩',
-    title: t('เกมส์ไขปริศนาทางประวัติศาสตร์', 'Historical puzzle game', '历史解谜游戏'),
   },
 ];
 

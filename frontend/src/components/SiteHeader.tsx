@@ -20,7 +20,6 @@ export function SiteHeader() {
         <NavLink to="/" end className={cls}>{ui(HOME_UI.nav.home)}</NavLink>
         <NavLink to="/museum" className={cls}>{ui(HOME_UI.nav.museum)}</NavLink>
         <NavLink to="/news" className={cls}>{ui(HOME_UI.nav.news)}</NavLink>
-        <Link to="/?go=milestones" className="tp-nav-item">{ui(HOME_UI.nav.milestones)}</Link>
       </nav>
       <div className="tp-actions">
         <LanguageSwitcher />

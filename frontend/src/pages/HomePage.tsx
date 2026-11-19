@@ -263,7 +263,6 @@ export function HomePage() {
           <button type="button" className="tp-nav-item is-on" onClick={() => scrollTo('top')}>{ui(HOME_UI.nav.home)}</button>
           <Link to="/museum" className="tp-nav-item">{ui(HOME_UI.nav.museum)}</Link>
           <Link to="/news" className="tp-nav-item">{ui(HOME_UI.nav.news)}</Link>
-          <button type="button" className="tp-nav-item" onClick={() => scrollTo('milestones')}>{ui(HOME_UI.nav.milestones)}</button>
         </nav>
 
         <div className="tp-actions">

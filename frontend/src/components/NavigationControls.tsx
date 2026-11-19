@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { setQuality } from '@/store/exhibitionSlice';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { GameLink } from './GameLink';
 import type { Quality } from '@/types';
 
 interface Props {
@@ -67,10 +66,6 @@ export function NavigationControls({ fps, onToggleFullscreen, isFullscreen }: Pr
           <div className="setting-row">
             <span>{t('language')}</span>
             <LanguageSwitcher />
-          </div>
-
-          <div className="setting-row">
-            <GameLink withLabel />
           </div>
 
           <p className="fps-readout">FPS: {fps}</p>

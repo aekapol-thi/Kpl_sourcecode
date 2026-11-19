@@ -338,7 +338,7 @@ export function openWalls(room: Room, rooms: Room[]): [boolean, boolean, boolean
 /** ป้ายชื่อโซนแขวนจากเพดาน (สองแผ่นไขว้ มองเห็นได้จากทุกทิศ): กรอบไม้เข้มขอบทองเหลือง แถบไฟใต้ป้าย สลิงยึดฐานทอง */
 function hangingSign(room: Room, accent: number, H: number, cx: number, cz: number): THREE.Group {
   const g = new THREE.Group();
-  const w = 3.2; // เดิม 6 ม. ใหญ่เกินไปและบังป้ายอื่น
+  const w = 2.2; // เดิม 6 ม. → 3.2 ม. ยังใหญ่ไป
   const h = w / 4;
   const tex = zoneTitleTexture(room, accent);
   const face = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
@@ -346,7 +346,7 @@ function hangingSign(room: Room, accent: number, H: number, cx: number, cz: numb
   const brass = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.3, metalness: 0.85 });
   const led = new THREE.MeshBasicMaterial({ color: 0xffe3a8, toneMapped: false });
   const cableMat = new THREE.MeshStandardMaterial({ color: 0x15100c, roughness: 0.6 });
-  const y = H - 0.7;
+  const y = H - 0.55;
   for (const rot of [0]) {
     const pivot = new THREE.Group();
     pivot.rotation.y = rot;

@@ -259,61 +259,7 @@ export function HomePage() {
 
       <div id="top" />
 
-      {/* ── โซนจัดแสดงและไฮไลต์ (การ์ดห้องของทุกนิทรรศการ) ─────────────── */}
-      <section className="tp-section" id="halls" data-reveal>
-        <header className="tp-section-head">
-          <div>
-            <span className="tp-kicker">▣ {ui(HOME_UI.halls.kicker)}</span>
-            <h2>{ui(HOME_UI.halls.title)}</h2>
-            <p>{ui(HOME_UI.halls.desc)}</p>
-          </div>
-          {hallCount > 0 && (
-            <span className="tp-count">
-              {ui(HOME_UI.halls.total)} <b>{hallCount}</b>
-            </span>
-          )}
-        </header>
-
-        {exhibitions.map((ex) => {
-          const list = roomsBySlug[ex.slug] ?? [];
-          if (list.length === 0) return null;
-          return (
-            <div className="tp-ex" key={ex.id}>
-              <h3 className="tp-ex-title">{ex.title}</h3>
-              <div className="tp-rooms">
-                {list.map((room, i) => (
-                  <article className="tp-room" key={room.id}>
-                    <div className="tp-room-img">
-                      {room.thumbnail_url && (
-                        <img
-                          src={room.thumbnail_url}
-                          alt=""
-                          loading="lazy"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).style.display = 'none';
-                          }}
-                        />
-                      )}
-                      <span className="tp-zone-tag">{ui(HOME_UI.halls.zone)} {zoneTag(room.name, i)}</span>
-                    </div>
-                    <div className="tp-room-body">
-                      {typeof room.exhibit_count === 'number' && (
-                        <span className="tp-room-meta">◈ {room.exhibit_count} {ui(HOME_UI.halls.boards)}</span>
-                      )}
-                      {room.description && <small className="tp-room-group">{room.description}</small>}
-                      <h4>{zoneTitleOf(room.name)}</h4>
-                      <Link to={`/exhibition/${ex.slug}`} className="tp-room-btn">
-                        {ui(HOME_UI.halls.enter)}
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </section>
-
+      {/* ── หัวหน้าเว็บ: แนะนำนิทรรศการ + ปุ่มเริ่มเข้าชม (อยู่บนสุด) ─────────────── */}
       <section className="hm-grid">
         {/* ── CONTENT ─────────────────────────────── */}
         <article className="hm-card hm-content hm-rise" style={{ animationDelay: '0.05s' }}>
@@ -382,6 +328,61 @@ export function HomePage() {
             </div>
           )}
         </aside>
+      </section>
+
+      {/* ── โซนจัดแสดงและไฮไลต์ (การ์ดห้องของทุกนิทรรศการ) ─────────────── */}
+      <section className="tp-section" id="halls" data-reveal>
+        <header className="tp-section-head">
+          <div>
+            <span className="tp-kicker">▣ {ui(HOME_UI.halls.kicker)}</span>
+            <h2>{ui(HOME_UI.halls.title)}</h2>
+            <p>{ui(HOME_UI.halls.desc)}</p>
+          </div>
+          {hallCount > 0 && (
+            <span className="tp-count">
+              {ui(HOME_UI.halls.total)} <b>{hallCount}</b>
+            </span>
+          )}
+        </header>
+
+        {exhibitions.map((ex) => {
+          const list = roomsBySlug[ex.slug] ?? [];
+          if (list.length === 0) return null;
+          return (
+            <div className="tp-ex" key={ex.id}>
+              <h3 className="tp-ex-title">{ex.title}</h3>
+              <div className="tp-rooms">
+                {list.map((room, i) => (
+                  <article className="tp-room" key={room.id}>
+                    <div className="tp-room-img">
+                      {room.thumbnail_url && (
+                        <img
+                          src={room.thumbnail_url}
+                          alt=""
+                          loading="lazy"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).style.display = 'none';
+                          }}
+                        />
+                      )}
+                      <span className="tp-zone-tag">{ui(HOME_UI.halls.zone)} {zoneTag(room.name, i)}</span>
+                    </div>
+                    <div className="tp-room-body">
+                      {typeof room.exhibit_count === 'number' && (
+                        <span className="tp-room-meta">◈ {room.exhibit_count} {ui(HOME_UI.halls.boards)}</span>
+                      )}
+                      {room.description && <small className="tp-room-group">{room.description}</small>}
+                      <h4>{zoneTitleOf(room.name)}</h4>
+                      <Link to={`/exhibition/${ex.slug}`} className="tp-room-btn">
+                        {ui(HOME_UI.halls.enter)}
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </section>
 
       {/* ── วาระสำคัญ เทิดพระเกียรติ ─────────────── */}

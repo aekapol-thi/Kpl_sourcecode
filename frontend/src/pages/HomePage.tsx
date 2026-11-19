@@ -351,33 +351,34 @@ export function HomePage() {
           return (
             <div className="tp-ex" key={ex.id}>
               <h3 className="tp-ex-title">{ex.title}</h3>
-              <div className="tp-rooms">
+              <div className="tp-photogrid">
                 {list.map((room, i) => (
-                  <article className="tp-room" key={room.id}>
-                    <div className="tp-room-img">
-                      {room.thumbnail_url && (
-                        <img
-                          src={room.thumbnail_url}
-                          alt=""
-                          loading="lazy"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).style.display = 'none';
-                          }}
-                        />
+                  <Link
+                    to={`/exhibition/${ex.slug}`}
+                    className="tp-tile"
+                    key={room.id}
+                    aria-label={`${ui(HOME_UI.halls.zone)} ${zoneTag(room.name, i)} · ${zoneTitleOf(room.name)}`}
+                  >
+                    {room.thumbnail_url && (
+                      <img
+                        src={room.thumbnail_url}
+                        alt=""
+                        loading="lazy"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                    )}
+                    <span className="tp-tile-shade" aria-hidden="true" />
+                    <span className="tp-zone-tag">{ui(HOME_UI.halls.zone)} {zoneTag(room.name, i)}</span>
+                    <span className="tp-tile-cap">
+                      {room.description && <small>{room.description}</small>}
+                      <strong>{zoneTitleOf(room.name)}</strong>
+                      {typeof room.exhibit_count === 'number' && room.exhibit_count > 0 && (
+                        <em>◈ {room.exhibit_count} {ui(HOME_UI.halls.boards)}</em>
                       )}
-                      <span className="tp-zone-tag">{ui(HOME_UI.halls.zone)} {zoneTag(room.name, i)}</span>
-                    </div>
-                    <div className="tp-room-body">
-                      {typeof room.exhibit_count === 'number' && (
-                        <span className="tp-room-meta">◈ {room.exhibit_count} {ui(HOME_UI.halls.boards)}</span>
-                      )}
-                      {room.description && <small className="tp-room-group">{room.description}</small>}
-                      <h4>{zoneTitleOf(room.name)}</h4>
-                      <Link to={`/exhibition/${ex.slug}`} className="tp-room-btn">
-                        {ui(HOME_UI.halls.enter)}
-                      </Link>
-                    </div>
-                  </article>
+                    </span>
+                  </Link>
                 ))}
               </div>
             </div>

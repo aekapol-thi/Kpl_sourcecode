@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 11;
+exports.RAMBHAI_CONTENT_VERSION = 12;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -157,7 +157,7 @@ function buildExhibitionDef() {
             floor: 2,
             name: t('1.1 · หม่อมเจ้าหญิงรำไพพรรณี', '1.1 · Princess Rambhai Barni', '1.1 · 兰芭碧公主殿下'),
             group: GROUP1,
-            thumbnail: `${B}/board-01-th.webp`,
+            thumbnail: `${PHOTO_DIR}/c1-01.webp`,
             boards: [hero(1, 'board-01', t('หม่อมเจ้าหญิงรำไพพรรณี สวัสดิวัตน์', 'Her Serene Highness Princess Rambhai Barni Svastivatana', '兰芭碧·斯瓦斯迪瓦塔纳公主殿下'), docxBoards(C, 'zone-1-mom-chao-rambhai'))],
         },
         {
@@ -173,7 +173,7 @@ function buildExhibitionDef() {
             floor: 2,
             name: t('1.3 · สถาปนาพระบรมราชินีและเสด็จฯ ต่างแดน', '1.3 · The Investiture and Journeys Abroad', '1.3 · 册封王后与海外之行'),
             group: GROUP1,
-            thumbnail: `${B}/board-02-th.webp`,
+            thumbnail: `${PHOTO_DIR}/c1-21.webp`,
             boards: [
                 hero(2, 'board-02', t('สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี', 'Queen Rambhai Barni', '兰芭碧王后'), docxBoards(C, 'zone-3-queen-investiture', ['s31-investiture'])),
                 hero(3, 'board-03', t('เสด็จฯ เคียงคู่พระบารมี ณ ต่างแดน', 'Beside the King Abroad', '陪伴国王远赴海外'), docxBoards(C, 'zone-3-queen-investiture', ['s32a-singapore-java-bali', 's32b-indochina', 's32c-usa-canada-japan', 's32d-europe'])),
@@ -184,7 +184,7 @@ function buildExhibitionDef() {
             floor: 1,
             name: t('1.4 · พระบรมราชินีในรัชกาลที่ 7', '1.4 · Queen Consort of King Rama VII', '1.4 · 拉玛七世王后'),
             group: GROUP1,
-            thumbnail: `${B}/board-04-th.webp`,
+            thumbnail: `${PHOTO_DIR}/c1-40.webp`,
             boards: [
                 hero(4, 'board-04', t('สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'Queen Rambhai Barni, Queen Consort of King Rama VII', '拉玛七世王后兰芭碧'), docxBoards(C, 'zone-4-queen-of-rama-vii')),
             ],
@@ -194,7 +194,7 @@ function buildExhibitionDef() {
             floor: 2,
             name: t('2.1 · ยูเนสโกประกาศยกย่อง · พระราชกรณียกิจด้านการศึกษา', '2.1 · UNESCO’s Proclamation · Royal Works in Education', '2.1 · 教科文组织褒扬 · 教育事迹'),
             group: GROUP2,
-            thumbnail: `${B}/board-05-th.webp`,
+            thumbnail: `${PHOTO_DIR}/c2-05.webp`,
             boards: [
                 hero(5, 'board-05', t('ยูเนสโกประกาศยกย่อง สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'UNESCO Honours Queen Rambhai Barni', '联合国教科文组织褒扬兰芭碧王后'), docxBoards(U, 'zone-1-unesco-proclamation')),
                 hero(6, 'board-06', t('พระราชกรณียกิจด้านการศึกษา', 'Royal Works in Education', '教育事迹'), docxBoards(U, 'zone-2-education')),
@@ -205,7 +205,7 @@ function buildExhibitionDef() {
             floor: 2,
             name: t('2.2 · พระราชกรณียกิจด้านการพัฒนาสังคม', '2.2 · Royal Works in Social Development', '2.2 · 社会发展事迹'),
             group: GROUP2,
-            thumbnail: `${B}/board-07-th.webp`,
+            thumbnail: `${PHOTO_DIR}/c2-13.webp`,
             boards: [hero(7, 'board-07', t('พระราชกรณียกิจด้านการพัฒนาสังคม', 'Royal Works in Social Development', '社会发展事迹'), docxBoards(U, 'zone-3-social-development'))],
         },
         {
@@ -213,7 +213,7 @@ function buildExhibitionDef() {
             floor: 2,
             name: t('2.3 · พระราชกรณียกิจด้านสนับสนุนความเสมอภาคทางเพศ', '2.3 · Royal Works Supporting Gender Equality', '2.3 · 促进性别平等事迹'),
             group: GROUP2,
-            thumbnail: `${B}/board-08-th.webp`,
+            thumbnail: `${PHOTO_DIR}/c2-16.webp`,
             boards: [hero(8, 'board-08', t('พระราชกรณียกิจด้านสนับสนุนความเสมอภาคทางเพศ', 'Royal Works Supporting Gender Equality', '促进性别平等事迹'), docxBoards(U, 'zone-4-gender-equality'))],
         },
         {

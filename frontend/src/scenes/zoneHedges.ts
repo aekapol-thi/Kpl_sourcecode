@@ -4,7 +4,7 @@ import { openWalls } from './gallery';
 import { styleOf } from './interiors';
 import { loadFloraModel } from './gardenFlora';
 
-const MODEL_H = 0.62; // à¸„à¸§à¸²à¸¡à¸ªà¸¹à¸‡à¸£à¸§à¸¡à¸‚à¸­à¸‡à¸žà¸¸à¹ˆà¸¡ (à¸¡.) â€” à¸„à¸§à¸²à¸¡à¸¥à¸¶à¸à¸›à¸£à¸°à¸¡à¸²à¸“ 0.6 à¸¡.
+const MODEL_H = 0.5; // à¸„à¸§à¸²à¸¡à¸ªà¸¹à¸‡à¸£à¸§à¸¡à¸‚à¸­à¸‡à¸žà¸¸à¹ˆà¸¡ (à¸¡.) â€” à¸„à¸§à¸²à¸¡à¸¥à¸¶à¸à¸›à¸£à¸°à¸¡à¸²à¸“ 0.6 à¸¡.
 
 /**
  * à¸žà¸¸à¹ˆà¸¡à¸”à¸­à¸à¹„à¸¡à¹‰à¸à¸±à¹‰à¸™à¸£à¸°à¸«à¸§à¹ˆà¸²à¸‡à¹‚à¸‹à¸™ (à¹‚à¸–à¸‡à¹€à¸›à¸´à¸”à¹‚à¸¥à¹ˆà¸‡à¹„à¸¡à¹ˆà¸¡à¸µà¸œà¸™à¸±à¸‡à¸à¸±à¹‰à¸™): à¸£à¸²à¸§à¸à¸£à¸°à¸–à¸²à¸‡à¹„à¸¡à¹‰à¹€à¸•à¸µà¹‰à¸¢ à¸‚à¸­à¸šà¸—à¸­à¸‡à¹€à¸«à¸¥à¸·à¸­à¸‡ à¸›à¸¥à¸¹à¸à¸žà¸¸à¹ˆà¸¡à¹ƒà¸šà¹€à¸‚à¸µà¸¢à¸§à¸›à¸£à¸°à¸”à¸±à¸šà¸”à¸­à¸à¹„à¸¡à¹‰à¹ƒà¸™à¸žà¸£à¸°à¸™à¸²à¸¡
@@ -153,7 +153,8 @@ export function buildZoneHedges(rooms: Room[]): THREE.Group {
   void loadFloraModel('/models/flora/hedge-v2.glb', MODEL_H).then((m) => {
     if (!m) return;
     const size = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
-    for (const p of procedural) {
+    // เก็บราวกระถางไม้ + ขอบทองเหลืองไว้เป็นฐาน (procedural[0..1]) เอาเฉพาะพุ่มใบ/ดอกที่สร้างจากโค้ดออก
+    for (const p of procedural.slice(2)) {
       group.remove(p);
       p.geometry.dispose();
       (p.material as THREE.Material).dispose();
@@ -169,7 +170,7 @@ export function buildZoneHedges(rooms: Room[]): THREE.Group {
         inst.scale.set(piece / size.x, 1, 1);
         // à¸«à¸¡à¸¸à¸™à¸ªà¸¥à¸±à¸šà¸”à¹‰à¸²à¸™à¹€à¸žà¸·à¹ˆà¸­à¹„à¸¡à¹ˆà¹ƒà¸«à¹‰à¸‹à¹‰à¸³à¸à¸±à¸™à¹€à¸›à¹‡à¸™à¸Šà¸¸à¸”à¹€à¸”à¸µà¸¢à¸§; à¹à¸™à¸§à¹à¸à¸™ z à¸«à¸¡à¸¸à¸™ 90Â°
         inst.rotation.y = (s.axis === 'z' ? Math.PI / 2 : 0) + ((si + i) % 2) * Math.PI;
-        inst.position.set(s.axis === 'x' ? along : s.fixed, 0, s.axis === 'x' ? s.fixed : along);
+        inst.position.set(s.axis === 'x' ? along : s.fixed, TROUGH_H - 0.02, s.axis === 'x' ? s.fixed : along); // วางบนกระถาง
         group.add(inst);
       }
     });

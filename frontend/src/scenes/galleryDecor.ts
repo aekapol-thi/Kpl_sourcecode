@@ -68,6 +68,9 @@ function pendant(H: number): THREE.Group {
   return g;
 }
 
+/** ความกว้างช่องประตูโค้งกลางผนังที่ติดโซนข้างเคียง (ม.) */
+export const ARCH_W = 2.6;
+
 interface Opts {
   w: number;
   d: number;
@@ -118,28 +121,34 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
     { x: cx, z: cz + d / 2, len: w, rot: Math.PI },
   ];
   walls.forEach((wl, i) => {
-    if (open[i]) return;
     const g = new THREE.Group();
     g.position.set(wl.x, 0, wl.z);
     g.rotation.y = wl.rot;
-    add(g, new THREE.Mesh(new THREE.BoxGeometry(wl.len - 0.1, 0.95, 0.025), wainMat), 0, 0.6, 0.115);
-    add(g, new THREE.Mesh(new THREE.BoxGeometry(wl.len - 0.06, 0.05, 0.05), railMat), 0, 1.1, 0.125);
-    // กรอบแผงตั้ง ทุก ๆ 1.6 ม.
-    for (let x = -wl.len / 2 + 1.6; x < wl.len / 2 - 0.5; x += 1.6) {
-      add(g, new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.9, 0.03), railMat), x, 0.6, 0.125);
+    // ผนังที่มีประตูโค้ง (ติดโซนอื่น): แผงไม้แยกสองท่อนซ้าย-ขวา เว้นช่องประตูกลางผนัง
+    const spans: Array<[number, number]> = open[i]
+      ? [[-wl.len / 2 + 0.05, -ARCH_W / 2 - 0.22], [ARCH_W / 2 + 0.22, wl.len / 2 - 0.05]]
+      : [[-wl.len / 2 + 0.05, wl.len / 2 - 0.05]];
+    for (const [a, b] of spans) {
+      const len = b - a;
+      const mid = (a + b) / 2;
+      add(g, new THREE.Mesh(new THREE.BoxGeometry(len, 0.95, 0.025), wainMat), mid, 0.6, 0.115);
+      add(g, new THREE.Mesh(new THREE.BoxGeometry(len + 0.04, 0.05, 0.05), railMat), mid, 1.1, 0.125);
+      // กรอบแผงตั้ง ทุก ๆ 1.6 ม.
+      for (let x = a + 1.6; x < b - 0.3; x += 1.6) {
+        add(g, new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.9, 0.03), railMat), x, 0.6, 0.125);
+      }
     }
     root.add(g);
   });
 
-  // กระถางต้นไม้ที่มุมห้อง (เฉพาะมุมที่มีผนังจริงอย่างน้อยหนึ่งด้าน)
-  const corners: Array<[number, number, number, number]> = [
-    [-1, -1, 0, 1], // หลัง-ซ้าย: ผนังหลัง(0) ซ้าย(1)
-    [1, -1, 0, 2],
-    [-1, 1, 3, 1],
-    [1, 1, 3, 2],
+  // กระถางต้นไม้ที่มุมห้องทั้งสี่ (ผนังครบทุกด้านแล้ว)
+  const corners: Array<[number, number]> = [
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, 1],
   ];
-  corners.forEach(([sx, sz, wa, wb], i) => {
-    if (open[wa] && open[wb]) return;
+  corners.forEach(([sx, sz], i) => {
     const p = planter(1 + ((seed + i) % 3) * 0.12);
     p.position.set(cx + sx * (w / 2 - 0.65), 0, cz + sz * (d / 2 - 0.65));
     p.rotation.y = (seed + i) * 0.9;

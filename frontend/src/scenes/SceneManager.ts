@@ -11,6 +11,8 @@ import { styleOf } from './interiors';
 import { buildRoomInterior } from './interiors';
 import { buildJourneyPath } from './journeyPath';
 import { buildZoneHedges } from './zoneHedges';
+
+const ZONE_HEDGES = false;
 import type { Exhibit, Hotspot, Quality, Room } from '@/types';
 
 export interface SceneCallbacks {
@@ -198,7 +200,8 @@ export class SceneManager {
     this.ticks.push(journey.tick);
 
     // พุ่มดอกไม้กั้นระหว่างโซน (เว้นช่องกลางให้เดินผ่าน; ชนด้วยกล่องกั้น เดินไถลเลียบได้)
-    group.add(buildZoneHedges(rooms));
+    // ตอนนี้โซนกั้นด้วยผนัง + ประตูโค้งแทน (gallery.ts) จึงปิดพุ่มกั้นไว้ — เปิดกลับได้ด้วย ZONE_HEDGES = true
+    if (ZONE_HEDGES) group.add(buildZoneHedges(rooms));
 
     this.scene.add(group);
     this.controls.colliders = [group];

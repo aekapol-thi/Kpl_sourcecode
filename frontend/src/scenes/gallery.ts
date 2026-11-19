@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Room } from '@/types';
-import { addGalleryDecor } from './galleryDecor';
+import { addGalleryDecor, ARCH_W } from './galleryDecor';
 import { buildFlora } from './gardenFlora';
 
 /**
@@ -255,6 +255,46 @@ function box(w: number, h: number, d: number, x: number, y: number, z: number, m
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
   m.position.set(x, y, z);
   return m;
+}
+
+const ARCH_STRAIGHT = 2.1; // ความสูงช่วงตรงของประตูโค้ง (ก่อนถึงส่วนโค้ง) — ยอดโค้งสูง ≈ 2.1 + ARCH_W/2 = 3.4 ม.
+const brassTrim = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.3, metalness: 0.85 });
+
+/** เส้นรูปประตูโค้ง (ครึ่งวงกลมบนช่วงตรง) กว้าง 2·hw ฐานที่ y = 0 — pad ขยายออกรอบสำหรับกรอบประตู */
+function archPath<T extends THREE.Path>(p: T, hw: number, pad = 0): T {
+  const r = hw + pad;
+  p.moveTo(-r, 0);
+  p.lineTo(r, 0);
+  p.lineTo(r, ARCH_STRAIGHT);
+  p.absarc(0, ARCH_STRAIGHT, r, 0, Math.PI, false);
+  p.lineTo(-r, 0);
+  return p;
+}
+
+/** ผนังตัน L × H หนา depth เจาะประตูโค้งกลางผนัง (เดินผ่านได้) — ยื่นไปทาง +z จากเส้นกลางผนัง */
+function archWallGeometry(L: number, H: number, depth: number): THREE.ExtrudeGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(-L / 2, 0);
+  s.lineTo(L / 2, 0);
+  s.lineTo(L / 2, H);
+  s.lineTo(-L / 2, H);
+  s.lineTo(-L / 2, 0);
+  s.holes.push(archPath(new THREE.Path(), ARCH_W / 2));
+  return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 28 });
+}
+
+/** กรอบประตูโค้ง: วงไม้เข้มกว้าง 0.16 ม. + เส้นทองเหลืองบางด้านใน ยื่นจากหน้าผนังฝั่งในห้อง */
+function archTrim(wood: THREE.Material, brass: THREE.Material): THREE.Group {
+  const g = new THREE.Group();
+  const ring = (pad: number, depth: number, mat: THREE.Material) => {
+    const s = archPath(new THREE.Shape(), ARCH_W / 2, pad);
+    s.holes.push(archPath(new THREE.Path(), ARCH_W / 2));
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 28 }), mat);
+    m.position.z = FACE;
+    return m;
+  };
+  g.add(ring(0.16, 0.05, wood), ring(0.04, 0.075, brass));
+  return g;
 }
 
 /** ภาพพื้นหลังผนังที่ Admin เลือก (เต็มผนัง) — โหลดเสร็จแล้วค่อยแสดง */
@@ -577,19 +617,36 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   ];
   const frieze = friezeTexture();
   walls.forEach((wl, wi) => {
-    if (open[wi]) return; // โถงเปิดโล่ง: ไม่สร้างผนังด้านที่ต่อกับโซนอื่น
+    // ผนังทุกด้านสร้างครบ — ด้านที่ติดโซนอื่น (open[wi]) เจาะประตูโค้งกลางผนังให้เดินไปโซนข้างเคียง
+    // ผนังร่วมของสองโซนสร้างคนละครึ่งความหนา (0.1 ม.) ฝั่งของตัวเอง ไม่ซ้อนทับกัน
     const g = new THREE.Group();
     g.position.set(wl.x, 0, wl.z);
     g.rotation.y = wl.rot;
     const L = wl.len;
-    g.add(box(L, H, 0.2, 0, H / 2, 0, wi === 0 ? accentMat : ivory));
+    const wallMat = wi === 0 ? accentMat : ivory;
+    if (open[wi]) {
+      const slab = new THREE.Mesh(archWallGeometry(L, H, 0.1), wallMat);
+      slab.receiveShadow = true;
+      g.add(slab); // z: 0 → 0.1 (ฝั่งในห้อง)
+      g.add(archTrim(darkWood, brassTrim));
+    } else {
+      g.add(box(L, H, 0.2, 0, H / 2, 0, wallMat));
+    }
 
     const backUrl = room.wall_images?.[String(wi)];
     if (backUrl) g.add(backdrop(backUrl, L, H));
 
-    // บัวเชิงผนังไม้เข้ม
-    g.add(box(L, 0.14, 0.05, 0, 0.07, FACE + 0.025, darkWood));
-    g.add(box(L, 0.03, 0.07, 0, 0.155, FACE + 0.035, darkWood));
+    // บัวเชิงผนังไม้เข้ม (ตัดช่วงประตูโค้งออก)
+    const skirt = (len: number, h: number, dp: number, y: number, z: number) => {
+      if (!open[wi]) {
+        g.add(box(len, h, dp, 0, y, z, darkWood));
+        return;
+      }
+      const seg = (len - ARCH_W) / 2;
+      for (const s of [-1, 1]) g.add(box(seg, h, dp, s * (ARCH_W / 2 + seg / 2), y, z, darkWood));
+    };
+    skirt(L, 0.14, 0.05, 0.07, FACE + 0.025);
+    skirt(L, 0.03, 0.07, 0.155, FACE + 0.035);
     // แถบลายไทยใต้ฝ้า + เส้นไฟทอง + บัวฝ้า
     const fz = new THREE.MeshStandardMaterial({ map: frieze.clone(), roughness: 0.7 });
     (fz.map as THREE.Texture).repeat.set(L / 1.6, 1);
@@ -629,7 +686,7 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   // เอฟเฟกต์เฉพาะโซน: ห้องต้อนรับ (ป้ายใหญ่ + กลีบดอกไม้ลอย) และสวนดอกไม้ (สระบัว กล้วยไม้ กลีบดอกไม้)
   const ticks: Array<(dt: number) => void> = [];
   if (/zone-intro/.test(room.slug)) {
-    if (!open[0]) root.add(introPlate(room, H));
+    if (!open[0]) root.add(introPlate(room, H)); // ผนังหลังที่ไม่มีประตูโค้งเท่านั้น
     const p = petalField(w, d, H, 70, cx, cz);
     root.add(p.points);
     ticks.push(p.tick);

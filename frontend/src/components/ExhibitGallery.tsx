@@ -12,12 +12,11 @@ interface Props {
 const PAGE = 16;
 
 /**
- * แกลเลอรีภาพนิทรรศการ (หน้าแรก): ช่องภาพขนาดเท่ากันทุกช่อง · กรองตามโซน · ไม่มีลิงก์ —
+ * แกลเลอรีภาพนิทรรศการ (หน้าแรก): ช่องภาพขนาดเท่ากันทุกช่อง · ไม่มีลิงก์ —
  * คลิกภาพเพื่อเปิดดูภาพขนาดใหญ่พร้อมคำบรรยาย (ก่อนหน้า/ถัดไป และปุ่ม Esc/ลูกศรบนคีย์บอร์ด)
  */
 export function ExhibitGallery({ rooms, exhibits }: Props) {
   const { ui } = useLang();
-  const [zone, setZone] = useState<string>('all');
   const [shown, setShown] = useState(PAGE);
   const [open, setOpen] = useState<number | null>(null);
 
@@ -30,10 +29,8 @@ export function ExhibitGallery({ rooms, exhibits }: Props) {
         .sort((a, b) => (roomIndex.get(a.room_id)!.i - roomIndex.get(b.room_id)!.i) || a.display_order - b.display_order),
     [exhibits, roomIndex]
   );
-  const list = useMemo(() => (zone === 'all' ? items : items.filter((e) => e.room_id === zone)), [items, zone]);
+  const list = items;
   const visible = list.slice(0, shown);
-
-  useEffect(() => setShown(PAGE), [zone]);
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + list.length) % list.length)), [list.length]);
@@ -59,21 +56,6 @@ export function ExhibitGallery({ rooms, exhibits }: Props) {
 
   return (
     <>
-      <div className="xg-chips" role="tablist">
-        <button type="button" role="tab" aria-selected={zone === 'all'} className={zone === 'all' ? 'is-on' : ''} onClick={() => setZone('all')}>
-          {ui(HOME_UI.halls.all)} <b>{items.length}</b>
-        </button>
-        {rooms.map((r, i) => {
-          const n = items.filter((e) => e.room_id === r.id).length;
-          if (!n) return null;
-          return (
-            <button key={r.id} type="button" role="tab" aria-selected={zone === r.id} className={zone === r.id ? 'is-on' : ''} onClick={() => setZone(r.id)} title={zoneTitleOf(r.name)}>
-              {zoneTag(r.name, i)} <b>{n}</b>
-            </button>
-          );
-        })}
-      </div>
-
       <div className="xg-grid">
         {visible.map((e, k) => (
           <button type="button" className="xg-tile" key={e.id} onClick={() => setOpen(k)} aria-label={e.title}>

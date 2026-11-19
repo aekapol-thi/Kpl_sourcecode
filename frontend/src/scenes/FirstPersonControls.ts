@@ -215,7 +215,9 @@ export class FirstPersonControls {
     dir.normalize();
     this.raycaster.set(this.camera.position, dir);
     this.raycaster.far = 0.6;
-    return this.raycaster.intersectObjects(this.colliders, true).length > 0;
+    // ชนเฉพาะผิวของ Mesh จริง — กลีบดอกไม้ลอย (Points) / ป้าย Sprite เป็นแค่เอฟเฟกต์ ไม่ใช่สิ่งกีดขวาง
+    // (Raycaster ตรวจ Points ด้วยรัศมี 1 ม. จึงเคยทำให้เดินติดอากาศเปล่าในห้องต้อนรับกับสวน)
+    return this.raycaster.intersectObjects(this.colliders, true).some((h) => (h.object as THREE.Mesh).isMesh === true && (h.object as THREE.Object3D).visible);
   }
 
   update(dt: number) {

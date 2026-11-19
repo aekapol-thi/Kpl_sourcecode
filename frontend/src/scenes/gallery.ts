@@ -378,6 +378,7 @@ function petalField(w: number, d: number, H: number, count: number, cx: number, 
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const points = new THREE.Points(geo, new THREE.PointsMaterial({ map: tex, size: 0.3, transparent: true, depthWrite: false, sizeAttenuation: true, toneMapped: false, opacity: 0.9 }));
+  points.raycast = () => {}; // เอฟเฟกต์ล้วน ๆ ไม่ให้ตรวจการชน
   points.frustumCulled = false;
   let t = 0;
   const tick = (dt: number) => {

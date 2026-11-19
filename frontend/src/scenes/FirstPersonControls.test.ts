@@ -81,6 +81,22 @@ describe('FirstPersonControls', () => {
     });
   });
 
+  it('กลีบดอกไม้ลอย (Points) ไม่ขวางทางเดิน แต่ผนัง (Mesh) ขวาง', () => {
+    const petals = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 1.65, -2, 0.3, 1.6, -3], 3)));
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(10, 4, 0.2), new THREE.MeshBasicMaterial());
+    wall.position.set(0, 2, -6);
+    const scene = new THREE.Group();
+    scene.add(petals, wall);
+    scene.updateMatrixWorld(true);
+    controls.colliders = [scene];
+    controls.bounds = new THREE.Box3(new THREE.Vector3(-9, 0, -9), new THREE.Vector3(9, 4, 9));
+    controls.teleport(new THREE.Vector3(0, 0, 0));
+    controls.setTouchMove(0, -1);
+    for (let i = 0; i < 60 * 6; i++) controls.update(1 / 60);
+    expect(camera.position.z).toBeLessThan(-4); // ผ่านกลีบไปได้
+    expect(camera.position.z).toBeGreaterThan(-6); // แต่หยุดที่ผนัง
+  });
+
   it('ไม่ให้เดินออกนอกขอบเขตที่กำหนด', () => {
     controls.bounds = new THREE.Box3(
       new THREE.Vector3(-5, 0, -5),

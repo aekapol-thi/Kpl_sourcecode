@@ -39,6 +39,35 @@ function pictureLightTexture(): THREE.CanvasTexture {
   return t;
 }
 
+/**
+ * แสงส่องเฉียงขึ้นจากโคมที่มุมล่างซ้ายของป้าย: สว่างสุดที่มุมล่างซ้าย ไล่จางไปทางขวาและขึ้นบนแบบนุ่ม (alpha ล้วน)
+ * ใช้ซ้ำสำหรับโคมขวาด้วยการกลับด้านแกน x
+ */
+function uplightTexture(): THREE.CanvasTexture {
+  const W = 128;
+  const H = 256;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d')!;
+  const img = ctx.createImageData(W, H);
+  for (let y = 0; y < H; y++) {
+    const v = 1 - y / (H - 1); // 0 = บนสุด ... แต่ v นี้ = ระยะจากขอบล่าง (0 ล่าง → 1 บน)
+    for (let x = 0; x < W; x++) {
+      const u = x / (W - 1); // 0 = ซ้าย
+      const d = Math.hypot(u * 1.05, v * 0.62); // ระยะจากมุมล่างซ้าย (ยืดตามแนวตั้ง ให้แสงขึ้นสูง)
+      const a = Math.pow(Math.max(0, 1 - d / 1.05), 2.3);
+      const i = (y * W + x) * 4;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
+      img.data[i + 3] = Math.round(255 * a);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function beamAlphaMap(): THREE.CanvasTexture {
   if (beamAlpha) return beamAlpha;
   const c = document.createElement('canvas');
@@ -164,6 +193,17 @@ export class ExhibitFrameLayer {
   private brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.28, metalness: 0.88 });
   private plinthMat = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.34, metalness: 0.12 });
   private ledMat = new THREE.MeshBasicMaterial({ color: 0xffe3a8, toneMapped: false });
+  /** แสงส่องป้ายตั้งพื้นจากโคมซ้าย-ขวาที่ฐาน เฉียงขึ้น (ใช้ร่วมทุกป้าย) */
+  private uplightMat = new THREE.MeshBasicMaterial({
+    map: uplightTexture(),
+    color: 0xffd9a0,
+    transparent: true,
+    opacity: 0.34,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    toneMapped: false,
+  });
   /** แสงส่องภาพจากโคมเหนือกรอบ: แผ่นไล่เฉดอุ่นแบบ additive ขอบนุ่ม ทอดลงมาบนภาพและป้ายคำบรรยาย (ใช้ร่วมทุกกรอบ) */
   private washMat = new THREE.MeshBasicMaterial({
     map: pictureLightTexture(),
@@ -306,7 +346,7 @@ export class ExhibitFrameLayer {
           frame.position.set(0, cy, -0.026);
           frame.castShadow = true;
           picture.position.set(0, cy, 0.002);
-          holder.add(frame, picture, ...this.makeBase(w));
+          holder.add(frame, picture, ...this.makeBase(w), ...this.makeUplights(w, h, cy));
           if (exhibit.category === 'photo') {
             // ป้ายคำบรรยายคาดที่ขอบล่างของภาพ (ทั้งสองด้านของภาพตั้งพื้น)
             const pw = w - 0.1;
@@ -423,6 +463,37 @@ export class ExhibitFrameLayer {
     return (hit?.object.userData.exhibitId as string | undefined) ?? null;
   }
 
+  /**
+   * โคมส่องป้ายตั้งพื้น: โคมทองเหลืองเล็กที่ฐานซ้าย-ขวา ทั้งหน้าและหลังป้าย ส่องเฉียงขึ้น
+   * พร้อมแผ่นแสงนวล (additive ไล่เฉดจากมุมล่าง) บนผิวป้ายทั้งสองด้าน
+   */
+  private makeUplights(panelWidth: number, h: number, cy: number): THREE.Mesh[] {
+    const out: THREE.Mesh[] = [];
+    const plinthTop = PANEL_BASE - 0.06;
+    for (const side of [1, -1]) {
+      // side: +1 หน้าป้าย (+z) · -1 หลังป้าย (-z)
+      for (const sx of [-1, 1]) {
+        const x = sx * (panelWidth / 2 - 0.1);
+        const z = side * 0.17 - (side < 0 ? 0.03 : 0);
+        const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.1, 12), this.brassMat);
+        lamp.position.set(x, plinthTop + 0.05, z);
+        lamp.rotation.x = side * -0.35; // เอียงหันเข้าหาป้าย
+        const lens = new THREE.Mesh(new THREE.CircleGeometry(0.034, 14), this.ledMat);
+        lens.position.set(x, plinthTop + 0.103, z - side * 0.018);
+        lens.rotation.x = -Math.PI / 2 + side * -0.35;
+        out.push(lamp, lens);
+        // แสงบนผิวป้าย: โคมซ้ายสว่างที่มุมล่างซ้าย โคมขวากลับด้าน (เมื่อมองจากด้านนั้น)
+        const wash = new THREE.Mesh(new THREE.PlaneGeometry(panelWidth, h), this.uplightMat);
+        wash.position.set(0, cy, side > 0 ? 0.012 : -0.076);
+        wash.rotation.y = side > 0 ? 0 : Math.PI;
+        wash.scale.x = (sx < 0 ? 1 : -1) * (side > 0 ? 1 : -1);
+        wash.renderOrder = 5;
+        out.push(wash);
+      }
+    }
+    return out;
+  }
+
   clear() {
     this.pending = [];
     this.group.traverse((obj) => {
@@ -430,7 +501,7 @@ export class ExhibitFrameLayer {
       if (!mesh.isMesh) return;
       mesh.geometry.dispose();
       const mat = mesh.material as THREE.MeshStandardMaterial;
-      if (mat !== this.standeeMat && mat !== this.goldMat && mat !== this.brassMat && mat !== this.plinthMat && (mat as THREE.Material) !== this.ledMat && (mat as THREE.Material) !== this.washMat) {
+      if (mat !== this.standeeMat && mat !== this.goldMat && mat !== this.brassMat && mat !== this.plinthMat && (mat as THREE.Material) !== this.ledMat && (mat as THREE.Material) !== this.washMat && (mat as THREE.Material) !== this.uplightMat) {
         mat.map?.dispose();
         mat.dispose();
       }
@@ -454,6 +525,8 @@ export class ExhibitFrameLayer {
     this.brassMat.dispose();
     this.plinthMat.dispose();
     this.ledMat.dispose();
+    this.uplightMat.map?.dispose();
+    this.uplightMat.dispose();
     this.washMat.map?.dispose();
     this.washMat.dispose();
     this.group.removeFromParent();

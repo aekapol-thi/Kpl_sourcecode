@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Exhibit, Room } from '@/types';
 import { GALLERY_HEIGHT } from './gallery';
+import { styleOf } from './interiors';
 import { computeRoomLayout, PANEL_MAX_HEIGHT, resolveDoors, WALL_DEFAULT_Y, WALL_PANEL_HEIGHT } from './standeeLayout';
 
 /** ลำแสงสปอตไลต์: สว่างที่ปลายหลอด จางลงไปทางบอร์ด */
@@ -40,7 +41,6 @@ function poolMap(): THREE.CanvasTexture {
 
 const PANEL_HEIGHT = 2.3; // ความสูงบอร์ดมาตรฐาน (แบบ roll-up/X-stand ในภาพตัวอย่าง)
 const PANEL_BASE = 0.2; // บอร์ดยกจากพื้นบนขาตั้ง
-const BOARD_GAP = 1.5; // ระยะจากผนังถึงบอร์ดใหญ่ — ด้านหลังบอร์ดเหลือทางเดินราว 1.2 ม.
 const STANDEE_GAP = 0.38; // ระยะจากผนังถึงบอร์ด (ชิดผนัง — ปลายขาตั้งแตะผนังพอดี)
 const BORDER = 0.035;
 const MARKER_Y = 2.7; // จุด hotspot ลอยเหนือบอร์ด (ต่ำกว่าป้ายชื่อห้อง)
@@ -175,14 +175,26 @@ export class ExhibitFrameLayer {
 
       const list = byRoom.get(room.id) ?? [];
       const layout = computeRoomLayout(room, list, resolveDoors(rooms, room));
+      // บอร์ดตั้งพื้น (บอร์ดใหญ่) ในโซนแกลเลอรี: วางกลางโซน หันหน้าเข้าหาทางเข้า เดินอ้อมดูได้ทั้งสองด้าน (หลายแผ่นเรียงข้างกัน)
+      // ภาพประกอบบนเส้นกั้นโซนและป้ายในสวนอยู่ตำแหน่งเดิมตามแนวผนัง
+      const isFree = (ex: Exhibit) => {
+        const s = layout.get(ex.id);
+        return !!s && s.mount !== 'wall' && ex.category !== 'photo' && !/garden/.test(room.slug) && styleOf(room) === 'gallery';
+      };
+      const freeList = list.filter(isFree);
       for (const ex of list) {
         const slot = layout.get(ex.id);
         if (!slot) continue;
-        const wall = walls[slot.wall];
         const onWall = slot.mount === 'wall';
-        // บอร์ดตั้งพื้น (บอร์ดใหญ่) ตั้งห่างผนังพอให้เดินอ้อมไปดูด้านหลังได้ — ภาพประกอบบนเส้นกั้นโซนและป้ายในสวนอยู่ชิดแนวเดิม
-        const freeStanding = !onWall && ex.category !== 'photo' && !/garden/.test(room.slug);
-        const base = wall.center.clone().addScaledVector(wall.axis, slot.t).addScaledVector(wall.normal, onWall ? 0.03 : freeStanding ? BOARD_GAP : STANDEE_GAP);
+        if (isFree(ex)) {
+          const i = freeList.indexOf(ex);
+          const wall = walls[0]; // หันหน้าไปทางใต้ (+z) เหมือนบอร์ดผนังหลัง
+          const base = new THREE.Vector3(room.position_x + (i - (freeList.length - 1) / 2) * 3.4, 0, room.position_z - 0.4);
+          this.addStandee(ex, base, wall, slot.maxWidth, slot.fixedWidth, false, slot.centerY);
+          continue;
+        }
+        const wall = walls[slot.wall];
+        const base = wall.center.clone().addScaledVector(wall.axis, slot.t).addScaledVector(wall.normal, onWall ? 0.03 : STANDEE_GAP);
         this.addStandee(ex, base, wall, slot.maxWidth, slot.fixedWidth, onWall, slot.centerY);
       }
     }

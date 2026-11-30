@@ -47,9 +47,26 @@ function FloorSvg({ rooms, w, h, pad, currentRoomId, player, numberOf, onPick, l
   if (!tf) return <svg width={w} height={h} />;
   return (
     <svg className="fp-svg" width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img">
+      <defs>
+        {/* ไล่สีห้องแบบฟองสบู่: ครีมทองนวล · ห้องปัจจุบันชมพู-ม่วง */}
+        <linearGradient id="fpRoomFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fffaf0" />
+          <stop offset="1" stopColor="#f1e2c4" />
+        </linearGradient>
+        <linearGradient id="fpRoomHover" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff1e0" />
+          <stop offset="1" stopColor="#f6c9a0" />
+        </linearGradient>
+        <linearGradient id="fpRoomCur" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f7a8cf" />
+          <stop offset="1" stopColor="#a35bd6" />
+        </linearGradient>
+      </defs>
       {rooms.map((room) => {
-        const rw = room.size_width * tf.scale;
-        const rh = room.size_height * tf.scale;
+        // เว้นช่องไฟระหว่างห้องเล็กน้อย ให้แต่ละห้องเป็นก้อนโค้งมนแยกกัน
+        const gap = labels ? 2.5 : 1;
+        const rw = room.size_width * tf.scale - gap * 2;
+        const rh = room.size_height * tf.scale - gap * 2;
         const cx = tf.toX(room.position_x);
         const cy = tf.toY(room.position_z);
         const cur = room.id === currentRoomId;
@@ -61,7 +78,7 @@ function FloorSvg({ rooms, w, h, pad, currentRoomId, player, numberOf, onPick, l
             style={onPick ? { cursor: 'pointer' } : undefined}
           >
             <title>{room.name}</title>
-            <rect x={cx - rw / 2} y={cy - rh / 2} width={rw} height={rh} rx={labels ? 4 : 2} />
+            <rect x={cx - rw / 2} y={cy - rh / 2} width={rw} height={rh} rx={labels ? 12 : 4} />
             {labels && (
               <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central">
                 {numberOf(room)}
@@ -75,6 +92,7 @@ function FloorSvg({ rooms, w, h, pad, currentRoomId, player, numberOf, onPick, l
           className="fp-player"
           transform={`translate(${tf.toX(player.x)}, ${tf.toY(player.z)}) rotate(${(-player.yaw * 180) / Math.PI})`}
         >
+          {labels && <circle className="fp-pulse" r={9} />}
           <circle r={labels ? 7 : 5} />
           <polygon points={labels ? '0,-11 4.5,-3 -4.5,-3' : '0,-8 3.5,-2 -3.5,-2'} />
         </g>

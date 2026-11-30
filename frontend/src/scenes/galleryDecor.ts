@@ -9,9 +9,7 @@ import { loadFloraModel } from './gardenFlora';
 
 const mat = (color: number, roughness = 0.7, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
 
-const WOOD = mat(0x4a3326, 0.55);
 const BRASS = mat(0xd2a24c, 0.3, 0.8);
-const LEATHER = (c: number) => mat(c, 0.6);
 const LEAF = [mat(0x2f6b3a, 0.8), mat(0x3d7f45, 0.8), mat(0x25572f, 0.8)];
 const POT = mat(0xe9dfc9, 0.5);
 const SOIL = mat(0x2b1d14, 1);
@@ -21,19 +19,6 @@ function add(parent: THREE.Object3D, m: THREE.Mesh, x: number, y: number, z: num
   m.position.set(x, y, z);
   parent.add(m);
   return m;
-}
-
-/** ม้านั่งนุ่ม: เบาะหนังบนฐานไม้ + ขาทองเหลือง (ยาว len ม.) */
-function bench(len: number, cushion: number): THREE.Group {
-  const g = new THREE.Group();
-  add(g, new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, 0.5), WOOD), 0, 0.4, 0);
-  add(g, new THREE.Mesh(new THREE.BoxGeometry(len - 0.06, 0.1, 0.44), LEATHER(cushion)), 0, 0.485, 0);
-  for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) {
-      add(g, new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.02, 0.4, 10), BRASS), sx * (len / 2 - 0.12), 0.2, sz * 0.18);
-    }
-  }
-  return g;
 }
 
 /** กระถางต้นไม้ใบยาวแบบต้นหมากเหลือง/เฟิร์น */
@@ -88,7 +73,7 @@ interface Opts {
 }
 
 export function addGalleryDecor(root: THREE.Group, o: Opts) {
-  const { w, d, cx, cz, H, open, accent, line, seed } = o;
+  const { w, d, cx, cz, H, open, line, seed } = o;
   const brass = new THREE.MeshStandardMaterial({ color: line, roughness: 0.35, metalness: 0.7 });
 
   // เส้นทองเหลืองฝังพื้นเป็นกรอบสี่เหลี่ยมในห้อง
@@ -169,14 +154,7 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
 
   if (o.skipFurniture) return;
 
-  // ม้านั่งนุ่มสองตัว หันหน้าเข้าผนังหลัง (นั่งชมบอร์ด) — วางห่างทางเดินกลางห้อง
-  const cushion = accent;
-  for (const sx of [-1, 1]) {
-    if (o.stairs && sx === 1) continue;
-    const b = bench(2.2, cushion);
-    b.position.set(cx + sx * w * 0.24, 0, cz + d * 0.2);
-    root.add(b);
-  }
+  // (เอาม้านั่งออกตามที่ขอ — ห้องโล่ง เดินชมได้สะดวก)
 
   // โคมระย้า 2 ดวงสองข้างป้ายแขวน
   for (const sx of [-1, 1]) {

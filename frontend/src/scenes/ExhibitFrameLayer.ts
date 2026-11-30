@@ -2,11 +2,10 @@ import * as THREE from 'three';
 import type { Exhibit, Room } from '@/types';
 import { GALLERY_HEIGHT } from './gallery';
 import { styleOf } from './interiors';
+import { softBeamMaterial } from './lightFx';
 import { wrapBalanced } from './textWrap';
 import { computeRoomLayout, PANEL_MAX_HEIGHT, resolveDoors, WALL_DEFAULT_Y, WALL_PANEL_HEIGHT } from './standeeLayout';
 
-/** ลำแสงสปอตไลต์: สว่างที่ปลายหลอด จางลงไปทางบอร์ด */
-let beamAlpha: THREE.CanvasTexture | null = null;
 /**
  * เฉดแสงของโคมส่องภาพ: สว่างสุดใต้โคม ไล่จางลงด้านล่างอย่างนุ่ม (กำลังสอง) และจางที่ขอบซ้าย-ขวาแบบโค้ง
  * (ค่า alpha ล้วน ๆ — สีมาจาก material) ไม่มีขอบแข็ง จึงดูเนียนนวลเหมือนแสงตกกระทบผนัง
@@ -68,21 +67,6 @@ function uplightTexture(): THREE.CanvasTexture {
   return t;
 }
 
-function beamAlphaMap(): THREE.CanvasTexture {
-  if (beamAlpha) return beamAlpha;
-  const c = document.createElement('canvas');
-  c.width = 8;
-  c.height = 128;
-  const ctx = c.getContext('2d')!;
-  const g = ctx.createLinearGradient(0, 0, 0, 128);
-  g.addColorStop(0, '#ffffff');
-  g.addColorStop(0.6, '#555555');
-  g.addColorStop(1, '#161616');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 8, 128);
-  beamAlpha = new THREE.CanvasTexture(c);
-  return beamAlpha;
-}
 /** แอ่งแสงอุ่นบนพื้นหน้าบอร์ด */
 let poolTex: THREE.CanvasTexture | null = null;
 function poolMap(): THREE.CanvasTexture {
@@ -410,13 +394,13 @@ export class ExhibitFrameLayer {
     const len = axis.length();
     const radius = Math.max(w, h) * 0.6;
     const beam = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.07, radius, len, 32, 1, true),
-      new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, alphaMap: beamAlphaMap(), toneMapped: false })
+      new THREE.CylinderGeometry(0.07, radius, len, 48, 1, true),
+      softBeamMaterial(0xffe6b8, 0.11) // ลำแสงนุ่ม ขอบไม่แข็ง (ดู lightFx.ts)
     );
     beam.position.copy(dst).addScaledVector(axis, 0.5);
     beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.clone().normalize());
     beam.renderOrder = 3;
-    const lamp = new THREE.Mesh(new THREE.CircleGeometry(0.17, 20), new THREE.MeshBasicMaterial({ color: 0xfff3d6, toneMapped: false }));
+    const lamp = new THREE.Mesh(new THREE.CircleGeometry(0.17, 20), new THREE.MeshBasicMaterial({ color: 0xffe4b5, toneMapped: false }));
     lamp.rotation.x = Math.PI / 2;
     lamp.position.copy(src).setY(GALLERY_HEIGHT - 0.012);
     const pool = new THREE.Mesh(

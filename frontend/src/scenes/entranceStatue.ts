@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Room } from '@/types';
 import { loadFloraModel } from './gardenFlora';
+import { softBeamMaterial } from './lightFx';
 
 /**
  * แท่นแสดงพระบรมฉายาลักษณ์เสมือน 3 มิติ กลางโซนทางเข้า (ห้องต้อนรับ):
@@ -78,20 +79,7 @@ function marbleTexture(): THREE.CanvasTexture {
   return t;
 }
 
-/** ลำแสงนวลจากเพดานลงมาที่หุ่น (กรวยเปิด ไล่ความโปร่งจากบนลงล่าง) */
-function beamTexture(): THREE.CanvasTexture {
-  const c = document.createElement('canvas');
-  c.width = 4;
-  c.height = 128;
-  const ctx = c.getContext('2d')!;
-  const g = ctx.createLinearGradient(0, 0, 0, 128);
-  g.addColorStop(0, 'rgba(255,255,255,0.0)');
-  g.addColorStop(0.15, 'rgba(255,255,255,0.9)');
-  g.addColorStop(1, 'rgba(255,255,255,0.0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 4, 128);
-  return new THREE.CanvasTexture(c);
-}
+
 
 /** ตำแหน่งแท่น (พิกัดโลก) — ใช้ร่วมกับการจัดบอร์ดตั้งพื้นของห้องต้อนรับให้เว้นที่ตรงกลาง */
 export function statueSpot(room: Room): { x: number; z: number } {
@@ -191,8 +179,8 @@ export function buildEntranceStatue(room: Room): THREE.Group {
 
   // ลำแสงนวลจากเพดานส่องลงมาที่หุ่น
   const beam = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.12, 0.75, 3.0, 32, 1, true),
-    new THREE.MeshBasicMaterial({ map: beamTexture(), color: 0xffe7bd, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })
+    new THREE.CylinderGeometry(0.14, 0.85, 3.0, 48, 1, true),
+    softBeamMaterial(0xffe7bd, 0.16)
   );
   beam.position.y = 4.2 - 1.5;
   beam.raycast = () => {};
@@ -201,7 +189,7 @@ export function buildEntranceStatue(room: Room): THREE.Group {
   // วงแสงนวลบนพื้นรอบแท่น
   const glow = new THREE.Mesh(
     new THREE.PlaneGeometry(3.2, 3.2),
-    new THREE.MeshBasicMaterial({ map: floorGlowTexture(), transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
+    new THREE.MeshBasicMaterial({ map: floorGlowTexture(), transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
   );
   glow.rotation.x = -Math.PI / 2;
   glow.position.y = 0.015;

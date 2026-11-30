@@ -81,6 +81,53 @@ function marbleTexture(): THREE.CanvasTexture {
 
 
 
+/**
+ * ดอกไม้สีสดโรยเพิ่มทั่วแปลงรอบแท่น (InstancedMesh ชุดเดียว เบามาก): ดอกห้ากลีบแบน ๆ หันขึ้นฟ้า
+ * กระจายในวงแหวนสี่เหลี่ยมระหว่างฐานแท่นกับเชือกกั้น
+ */
+function bloomCarpet(): THREE.InstancedMesh {
+  const COLORS = [0xff3d8b, 0xff6fae, 0xe0218a, 0xffd23f, 0xff8c2a, 0xb04bff, 0xffffff, 0xff5a5f];
+  // ดอกห้ากลีบ: วงกลมหยักเป็นกลีบ วางแบน
+  const shape = new THREE.Shape();
+  for (let i = 0; i <= 60; i++) {
+    const a = (i / 60) * Math.PI * 2;
+    const r = 0.6 + 0.4 * Math.pow(Math.abs(Math.cos(a * 2.5)), 0.6);
+    const px = Math.cos(a) * r;
+    const py = Math.sin(a) * r;
+    if (i === 0) shape.moveTo(px, py);
+    else shape.lineTo(px, py);
+  }
+  const geo = new THREE.ShapeGeometry(shape, 1);
+  geo.rotateX(-Math.PI / 2);
+  const mat = new THREE.MeshStandardMaterial({ roughness: 0.55, side: THREE.DoubleSide, emissive: 0x220a10 });
+  const N = 900;
+  const mesh = new THREE.InstancedMesh(geo, mat, N);
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const m4 = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const e = new THREE.Euler();
+  const col = new THREE.Color();
+  let n = 0;
+  while (n < N) {
+    const x = (rnd() * 2 - 1) * 1.12;
+    const z = (rnd() * 2 - 1) * 1.12;
+    if (Math.max(Math.abs(x), Math.abs(z)) < 0.7) continue; // เว้นตัวแท่น
+    const s = 0.035 + rnd() * 0.035;
+    e.set((rnd() - 0.5) * 0.7, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.7);
+    q.setFromEuler(e);
+    m4.compose(new THREE.Vector3(x, 0.22 + rnd() * 0.24, z), q, new THREE.Vector3(s, s, s));
+    mesh.setMatrixAt(n, m4);
+    col.set(COLORS[Math.floor(rnd() * COLORS.length)]);
+    mesh.setColorAt(n, col);
+    n++;
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  mesh.raycast = () => {};
+  return mesh;
+}
+
 /** ตำแหน่งแท่น (พิกัดโลก) — ใช้ร่วมกับการจัดบอร์ดตั้งพื้นของห้องต้อนรับให้เว้นที่ตรงกลาง */
 export function statueSpot(room: Room): { x: number; z: number } {
   return { x: room.position_x, z: room.position_z - 0.2 };
@@ -202,13 +249,32 @@ export function buildEntranceStatue(room: Room): THREE.Group {
   g.add(guard);
 
   // หุ่นครึ่งพระองค์ (โหลดแบบไม่บล็อกฉาก)
+  g.add(bloomCarpet());
+
   // แปลงดอกไม้รอบฐานแท่น (ภายในเชือกกั้น) — โมเดลพุ่มดอกไม้ชุดเดียวกับพุ่มกั้นโซน สี่ด้าน
   void loadFloraModel('/models/flora/hedge-v2.glb', 0.42).then((m) => {
     if (!m) return;
     const size = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
     const len = 1.85;
+    // สำเนาสีสดขึ้น: เพิ่มความอิ่มสีและความสว่างของสีจุดยอด (ไม่กระทบพุ่มชุดอื่นที่ใช้โมเดลเดียวกัน)
+    const vivid = m.clone();
+    const hsl = { h: 0, s: 0, l: 0 };
+    const c = new THREE.Color();
+    vivid.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry = mesh.geometry.clone();
+      const col = mesh.geometry.getAttribute('color');
+      if (!col) return;
+      for (let k = 0; k < col.count; k++) {
+        c.setRGB(col.getX(k), col.getY(k), col.getZ(k)).getHSL(hsl);
+        c.setHSL(hsl.h, Math.min(1, hsl.s * 1.55), Math.min(0.85, hsl.l * 1.18));
+        col.setXYZ(k, c.r, c.g, c.b);
+      }
+      col.needsUpdate = true;
+    });
     for (let i = 0; i < 4; i++) {
-      const bed = m.clone();
+      const bed = vivid.clone();
       const a = (i * Math.PI) / 2; // 0 หน้า · π/2 ขวา · π หลัง · 3π/2 ซ้าย
       bed.scale.set(len / size.x, 1, 1);
       bed.rotation.y = a;

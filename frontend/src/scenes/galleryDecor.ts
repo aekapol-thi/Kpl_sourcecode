@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { loadFloraModel } from './gardenFlora';
 
 /**
- * เฟอร์นิเจอร์และของตกแต่งห้องแกลเลอรี: ม้านั่งนุ่ม, กระถางต้นไม้มุมห้อง, โคมระย้า,
- * คานฝ้าไม้, แผงไม้ผนังช่วงล่าง, เส้นทองฝังพื้น — ทั้งหมดสร้างจากรูปทรงพื้นฐาน ไม่ใช้ไฟล์ภาพ
+ * ของตกแต่งห้องแกลเลอรี: กระถางต้นไม้มุมห้อง, แผงไม้ผนังช่วงล่าง, เส้นทองฝังพื้น
+ * (เอาม้านั่ง คานฝ้าไม้ และโคมระย้าออกแล้ว ตามที่ขอ) — สร้างจากรูปทรงพื้นฐาน ไม่ใช้ไฟล์ภาพ
  * (ไม่วางตรงกลางห้องที่เป็นทางเดินหลัก และเว้นแนวผนังที่ติดบอร์ด)
  */
 
@@ -13,7 +13,6 @@ const BRASS = mat(0xd2a24c, 0.3, 0.8);
 const LEAF = [mat(0x2f6b3a, 0.8), mat(0x3d7f45, 0.8), mat(0x25572f, 0.8)];
 const POT = mat(0xe9dfc9, 0.5);
 const SOIL = mat(0x2b1d14, 1);
-const LAMP = new THREE.MeshBasicMaterial({ color: 0xffe9bf, toneMapped: false });
 
 function add(parent: THREE.Object3D, m: THREE.Mesh, x: number, y: number, z: number) {
   m.position.set(x, y, z);
@@ -42,17 +41,6 @@ function planter(scale = 1): THREE.Group {
   return g;
 }
 
-/** โคมระย้าทรงกระบอกกลม: สายแขวน + ฝาทอง + ตัวโคมเรืองแสง */
-function pendant(H: number): THREE.Group {
-  const g = new THREE.Group();
-  const drop = 1.1;
-  add(g, new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, drop, 6), mat(0x222222)), 0, H - drop / 2, 0);
-  add(g, new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 24), BRASS), 0, H - drop, 0);
-  add(g, new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.22, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe9bf, toneMapped: false, side: THREE.DoubleSide })), 0, H - drop - 0.12, 0);
-  add(g, new THREE.Mesh(new THREE.CircleGeometry(0.19, 24), LAMP), 0, H - drop - 0.235, 0).rotation.x = Math.PI / 2;
-  return g;
-}
-
 /** ความกว้างช่องประตูโค้งกลางผนังที่ติดโซนข้างเคียง (ม.) */
 export const ARCH_W = 2.6;
 
@@ -73,7 +61,7 @@ interface Opts {
 }
 
 export function addGalleryDecor(root: THREE.Group, o: Opts) {
-  const { w, d, cx, cz, H, open, line, seed } = o;
+  const { w, d, cx, cz, open, line, seed } = o;
   const brass = new THREE.MeshStandardMaterial({ color: line, roughness: 0.35, metalness: 0.7 });
 
   // เส้นทองเหลืองฝังพื้นเป็นกรอบสี่เหลี่ยมในห้อง
@@ -151,10 +139,5 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
 
   // (เอาม้านั่งออกตามที่ขอ — ห้องโล่ง เดินชมได้สะดวก)
 
-  // โคมระย้า 2 ดวงสองข้างป้ายแขวน
-  for (const sx of [-1, 1]) {
-    const p = pendant(H);
-    p.position.set(cx + sx * w * 0.4, 0, cz + d * 0.02);
-    root.add(p);
-  }
+  // (เอาโคมระย้าที่ห้อยจากเพดานออกตามที่ขอ)
 }

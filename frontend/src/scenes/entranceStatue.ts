@@ -202,6 +202,33 @@ export function buildEntranceStatue(room: Room): THREE.Group {
   g.add(guard);
 
   // หุ่นครึ่งพระองค์ (โหลดแบบไม่บล็อกฉาก)
+  // แปลงดอกไม้รอบฐานแท่น (ภายในเชือกกั้น) — โมเดลพุ่มดอกไม้ชุดเดียวกับพุ่มกั้นโซน สี่ด้าน
+  void loadFloraModel('/models/flora/hedge-v2.glb', 0.42).then((m) => {
+    if (!m) return;
+    const size = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
+    const len = 1.85;
+    for (let i = 0; i < 4; i++) {
+      const bed = m.clone();
+      const a = (i * Math.PI) / 2; // 0 หน้า · π/2 ขวา · π หลัง · 3π/2 ซ้าย
+      bed.scale.set(len / size.x, 1, 1);
+      bed.rotation.y = a;
+      bed.position.set(Math.sin(a) * 0.9, 0, Math.cos(a) * 0.9);
+      bed.traverse((o) => ((o as THREE.Mesh).isMesh ? ((o as THREE.Mesh).raycast = () => {}) : null));
+      g.add(bed);
+    }
+  });
+  // กล้วยไม้ม่วงสองช่อ มุมหน้าบนแท่น ขนาบหุ่น
+  void loadFloraModel('/models/flora/orchid.glb', 0.4).then((m) => {
+    if (!m) return;
+    for (const sx of [-1, 1]) {
+      const o = m.clone();
+      o.position.set(sx * 0.33, PED_H, 0.28);
+      o.rotation.y = sx * 0.6;
+      o.traverse((c) => ((c as THREE.Mesh).isMesh ? ((c as THREE.Mesh).raycast = () => {}) : null));
+      g.add(o);
+    }
+  });
+
   void loadFloraModel(STATUE_URL, BUST_H).then((m) => {
     if (!m) return;
     const bust = m.clone();

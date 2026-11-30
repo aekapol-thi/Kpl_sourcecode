@@ -1,0 +1,442 @@
+/* =====================================================================
+ * หน้าเข้าสู่ระบบ Admin Portal
+ *  ซ้าย: พระบรมฉายาลักษณ์ในกรอบทองทรงซุ้มโค้ง + ลายพระหัตถ์ทอง + ชื่องาน
+ *  ขวา: ฟอร์มเข้าสู่ระบบ   · จอแคบ (≤860px): ภาพย่อเป็นแถบหัวด้านบน
+ * ===================================================================== */
+.al {
+  --al-plum: #3b1232;
+  --al-plum-2: #5c1d4c;
+  --al-gold: #e2b860;
+  --al-gold-2: #f6dda0;
+  --al-brand: #c93d73;
+  --al-ink: #2e2638;
+  --al-muted: #7d7689;
+  --al-line: #e6e1ea;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  height: 100%;
+  min-height: 100vh;
+  overflow-y: auto;
+  background: #fbf9fc;
+  color: var(--al-ink);
+}
+
+/* ---------- ฝั่งภาพ ---------- */
+.al-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1.4rem;
+  padding: 3rem 2rem;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, rgba(226, 184, 96, 0.22), transparent 70%),
+    radial-gradient(ellipse at 100% 100%, rgba(201, 61, 115, 0.35), transparent 55%),
+    linear-gradient(160deg, var(--al-plum-2), var(--al-plum) 70%);
+}
+/* ลายไทยจาง ๆ ด้านหลัง */
+.al-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/images/decor/thai-pattern.svg') center / 220px repeat;
+  opacity: 0.06;
+  pointer-events: none;
+}
+/* ขอบทองด้านใน */
+.al-art::after {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(226, 184, 96, 0.35);
+  border-radius: 18px;
+  pointer-events: none;
+}
+.al-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(246, 221, 160, 0.28), transparent 65%);
+  filter: blur(10px);
+  animation: al-breathe 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.al-portrait {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: min(250px, 30vh);
+  aspect-ratio: 1 / 1.45;
+  padding: 7px;
+  border-radius: 999px 999px 18px 18px; /* ทรงซุ้มโค้ง เหมือนประตูโค้งในนิทรรศการ */
+  background: linear-gradient(160deg, var(--al-gold-2), var(--al-gold) 45%, #9a6d22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  animation: al-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.al-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 999px 999px 13px 13px;
+}
+/* ลายพระหัตถ์: ใช้ภาพเป็นหน้ากาก แล้วเติมทองไล่เฉด */
+.al-sign {
+  position: relative;
+  z-index: 1;
+  width: min(260px, 70%);
+  aspect-ratio: 1296 / 668;
+  background: linear-gradient(100deg, #b8852c, var(--al-gold-2) 45%, var(--al-gold) 60%, #a6741f);
+  -webkit-mask: url('/models/statue/signature.png') center / contain no-repeat;
+  mask: url('/models/statue/signature.png') center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+  margin-top: -0.4rem;
+  animation: al-rise 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.al-art-text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.2rem;
+  text-align: center;
+  animation: al-rise 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.al-art-text small {
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  color: var(--al-gold-2);
+}
+.al-art-text strong {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.35;
+  background: linear-gradient(180deg, #fff7e2, var(--al-gold-2) 60%, var(--al-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.al-art-text span {
+  font-size: 1.05rem;
+  color: #f3e6ee;
+}
+.al-art-text em {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(226, 184, 96, 0.35);
+  font-style: normal;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- ฝั่งฟอร์ม ---------- */
+.al-panel {
+  display: grid;
+  place-items: center;
+  padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+}
+.al-form {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 1rem;
+  animation: al-fade 0.6s 0.1s ease both;
+}
+.al-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+.al-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #e0659a, var(--al-brand) 55%, #8e2453);
+  box-shadow: 0 8px 20px rgba(201, 61, 115, 0.35);
+}
+.al-head h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--al-ink);
+}
+.al-head p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--al-muted);
+}
+.al-form h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--al-ink);
+}
+.al-sub {
+  margin: -0.6rem 0 0.4rem;
+  color: var(--al-muted);
+  font-size: 0.92rem;
+}
+.al-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #f5c2c0;
+  background: #fff1f0;
+  color: #b42318;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  animation: al-shake 0.35s ease;
+}
+.al-error svg {
+  flex: none;
+  margin-top: 0.15rem;
+}
+.al-field {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--al-ink);
+}
+.al-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.al-input > svg {
+  position: absolute;
+  left: 0.85rem;
+  color: #a39cae;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+.al-input input {
+  width: 100%;
+  height: 48px;
+  padding: 0 2.9rem 0 2.6rem;
+  border: 1px solid var(--al-line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--al-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.al-input input::placeholder {
+  color: #b9b3c2;
+}
+.al-input input:focus {
+  outline: none;
+  border-color: var(--al-brand);
+  box-shadow: 0 0 0 4px rgba(201, 61, 115, 0.12);
+}
+.al-input:focus-within > svg {
+  color: var(--al-brand);
+}
+.al-eye {
+  position: absolute;
+  right: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8f889b;
+  cursor: pointer;
+}
+.al-eye:hover {
+  background: #f4f1f6;
+  color: var(--al-ink);
+}
+.al-eye:focus-visible {
+  outline: 2px solid var(--al-brand);
+}
+.al-caps {
+  color: #b54708;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+.al-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 50px;
+  margin-top: 0.4rem;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  background: linear-gradient(135deg, #e0659a, var(--al-brand) 50%, #9b2a5c);
+  box-shadow: 0 10px 24px rgba(201, 61, 115, 0.32);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+.al-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(201, 61, 115, 0.4);
+  filter: brightness(1.05);
+}
+.al-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+.al-submit:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+.al-submit:focus-visible {
+  outline: 3px solid rgba(201, 61, 115, 0.35);
+  outline-offset: 2px;
+}
+.al-spin {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: al-turn 0.8s linear infinite;
+}
+.al-note {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0.4rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: #f6f2f8;
+  color: var(--al-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.al-note svg {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--al-brand);
+}
+.al-back {
+  justify-self: center;
+  margin-top: 0.4rem;
+  color: var(--al-muted);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.al-back:hover {
+  color: var(--al-brand);
+}
+
+@keyframes al-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes al-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes al-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+@keyframes al-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+@keyframes al-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- จอแคบ: ภาพย่อเป็นแถบหัว ---------- */
+@media (max-width: 860px) {
+  .al {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .al-art {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    place-content: center start;
+    gap: 0.4rem 1.1rem;
+    padding: 1.6rem 1.4rem;
+  }
+  .al-art::after {
+    inset: 10px;
+    border-radius: 12px;
+  }
+  .al-portrait {
+    grid-row: span 2;
+    width: 84px;
+  }
+  .al-sign {
+    width: 130px;
+    margin: 0;
+  }
+  .al-art-text {
+    text-align: left;
+  }
+  .al-art-text strong {
+    font-size: min(1.15rem, 4.3vw);
+    white-space: nowrap; /* ไม่ตัดพระนามกลางคำ */
+  }
+  .al-art-text span {
+    font-size: 0.85rem;
+  }
+  .al-art-text em,
+  .al-art-text small,
+  .al-glow {
+    display: none;
+  }
+  .al-panel {
+    align-items: start;
+    padding-top: 1.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al *,
+  .al *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

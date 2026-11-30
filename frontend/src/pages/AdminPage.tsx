@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   adminApi,
@@ -22,6 +22,7 @@ import { ChangePasswordModal, ForcePasswordChange, UsersPanel, canManageUsers } 
 import { NewsPanel } from './AdminNews';
 import '@/styles/admin.css';
 import '@/styles/admin-vuexy.css';
+import '@/styles/admin-login.css';
 
 /**
  * Admin Portal (/admin) — สำหรับผู้ดูแลระบบ (Superadmin ที่สร้างตอนติดตั้ง)
@@ -384,9 +385,15 @@ export function AdminPage() {
 }
 
 // ---------------------------------------------------------------------------
+/**
+ * หน้าเข้าสู่ระบบ: ซ้าย = พระบรมฉายาลักษณ์ในกรอบทอง + ลายพระหัตถ์ทอง + ชื่องาน · ขวา = ฟอร์ม
+ * (จอแคบ: ภาพย่อเป็นแถบหัวด้านบน ฟอร์มอยู่ใต้)
+ */
 function LoginView({ onLogin }: { onLogin: (u: AdminUser) => void }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
+  const [capsOn, setCapsOn] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -402,40 +409,119 @@ function LoginView({ onLogin }: { onLogin: (u: AdminUser) => void }) {
       setBusy(false);
     }
   };
+  const caps = (e: ReactKeyboardEvent<HTMLInputElement>) => setCapsOn(e.getModifierState?.('CapsLock') ?? false);
 
   return (
-    <main className="admin admin-center">
-      <form className="admin-login" onSubmit={submit}>
-        <div className="admin-login-head">
-          <span className="admin-brand-mark" aria-hidden="true">
-            ✦
-          </span>
-          <h1>Admin Portal</h1>
-          <p>นิทรรศการเสมือนจริง สมเด็จพระนางเจ้ารำไพพรรณี และสถาบันพระปกเกล้า</p>
+    <main className="al">
+      <section className="al-art" aria-hidden="true">
+        <div className="al-glow" />
+        <figure className="al-portrait">
+          <img src="/images/exhibits/rambhai/boards/portrait.webp" alt="" />
+        </figure>
+        <div className="al-sign" />
+        <div className="al-art-text">
+          <small>เทิดพระเกียรติ</small>
+          <strong>สมเด็จพระนางเจ้ารำไพพรรณี</strong>
+          <span>พระบรมราชินี ในรัชกาลที่ 7</span>
+          <em>120 ปี พระราชสมภพ · 100 ปี สถาปนาพระบรมราชินี</em>
         </div>
-        {error && <div className="admin-alert admin-alert-error">{error}</div>}
-        <label className="admin-field">
-          <span>อีเมลผู้ดูแลระบบ</span>
-          <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        </label>
-        <label className="admin-field">
-          <span>รหัสผ่าน</span>
-          <input
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </label>
-        <button type="submit" className="admin-btn admin-btn-primary admin-btn-block" disabled={busy}>
-          {busy ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}
-        </button>
-        <p className="admin-hint">ใช้บัญชี Superadmin ที่สร้างไว้ตอนติดตั้งระบบ</p>
-        <Link to="/" className="admin-back">
-          ← กลับหน้าเว็บไซต์
-        </Link>
-      </form>
+      </section>
+
+      <section className="al-panel">
+        <form className="al-form" onSubmit={submit}>
+          <div className="al-head">
+            <span className="al-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M12 2.5 14.2 9.8 21.5 12 14.2 14.2 12 21.5 9.8 14.2 2.5 12 9.8 9.8Z" fill="currentColor" />
+              </svg>
+            </span>
+            <div>
+              <h1>Admin Portal</h1>
+              <p>ระบบจัดการนิทรรศการเสมือนจริง</p>
+            </div>
+          </div>
+
+          <h2>ยินดีต้อนรับ</h2>
+          <p className="al-sub">เข้าสู่ระบบด้วยบัญชีเจ้าหน้าที่ที่ได้รับจากผู้ดูแลระบบ</p>
+
+          {error && (
+            <div className="al-error" role="alert">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M12 3 1.5 21h21L12 3Zm0 6v5m0 3.5v.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>{error}</span>
+            </div>
+          )}
+
+          <label className="al-field">
+            <span>อีเมล</span>
+            <div className="al-input">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+              </svg>
+              <input
+                type="email"
+                autoComplete="username"
+                placeholder="name@example.go.th"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoFocus
+              />
+            </div>
+          </label>
+
+          <label className="al-field">
+            <span>รหัสผ่าน</span>
+            <div className="al-input">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+              </svg>
+              <input
+                type={showPw ? 'text' : 'password'}
+                autoComplete="current-password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                onKeyUp={caps}
+                onKeyDown={caps}
+                onBlur={() => setCapsOn(false)}
+                required
+              />
+              <button type="button" className="al-eye" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'} aria-pressed={showPw}>
+                {showPw ? (
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.5.8-1.6 2.3-3.2 3.6M6.4 7.6C4.6 8.9 3.3 10.7 2.5 12c1 1.5 4.5 6 9.5 6 1.4 0 2.7-.3 3.8-.9M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M2.5 12C3.5 10.5 7 6 12 6s8.5 4.5 9.5 6c-1 1.5-4.5 6-9.5 6s-8.5-4.5-9.5-6Z" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                  </svg>
+                )}
+              </button>
+            </div>
+            {capsOn && <small className="al-caps">Caps Lock เปิดอยู่</small>}
+          </label>
+
+          <button type="submit" className="al-submit" disabled={busy}>
+            {busy ? <span className="al-spin" aria-hidden="true" /> : null}
+            {busy ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}
+          </button>
+
+          <p className="al-note">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6L12 2.5Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+            </svg>
+            ใส่รหัสผ่านผิด 5 ครั้งติดกัน บัญชีจะถูกล็อก 15 นาที — ลืมรหัสผ่านให้ติดต่อผู้ดูแลระบบ
+          </p>
+
+          <Link to="/" className="al-back">
+            ← กลับหน้าเว็บไซต์
+          </Link>
+        </form>
+      </section>
     </main>
   );
 }

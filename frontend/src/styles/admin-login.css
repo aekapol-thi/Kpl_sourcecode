@@ -153,15 +153,13 @@
   gap: 0.8rem;
   margin-bottom: 1.2rem;
 }
-.al-mark {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  color: #fff;
-  background: linear-gradient(135deg, #e0659a, var(--al-brand) 55%, #8e2453);
-  box-shadow: 0 8px 20px rgba(201, 61, 115, 0.35);
+/* ตราสถาบันพระปกเกล้า (ภาพเดียวกับหัวเว็บไซต์) */
+.al-logo {
+  flex: none;
+  width: auto;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(20, 70, 40, 0.18));
 }
 .al-head h1 {
   margin: 0;

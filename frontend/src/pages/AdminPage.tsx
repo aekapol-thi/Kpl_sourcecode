@@ -430,11 +430,7 @@ function LoginView({ onLogin }: { onLogin: (u: AdminUser) => void }) {
       <section className="al-panel">
         <form className="al-form" onSubmit={submit}>
           <div className="al-head">
-            <span className="al-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <path d="M12 2.5 14.2 9.8 21.5 12 14.2 14.2 12 21.5 9.8 14.2 2.5 12 9.8 9.8Z" fill="currentColor" />
-              </svg>
-            </span>
+            <img className="al-logo" src="/images/brand/king.png" alt="ตราสถาบันพระปกเกล้า" width="300" height="300" decoding="async" />
             <div>
               <h1>Admin Portal</h1>
               <p>ระบบจัดการนิทรรศการเสมือนจริง</p>

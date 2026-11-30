@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '@/store';
 import type { Room } from '@/types';
@@ -132,6 +132,14 @@ export function Minimap({ onTeleport, cameraPosition, onOpenPlan, onClose }: Pro
   const [viewFloor, setViewFloor] = useState(currentFloor);
   useEffect(() => setViewFloor(currentFloor), [currentFloor]);
 
+  // เอาเมาส์ออกจากแผนผัง → หุบกลับเป็นฟองหลังหน่วงเล็กน้อย (เลื่อนเมาส์กลับเข้ามาทันก็ไม่หุบ)
+  const leaveTimer = useRef<number | null>(null);
+  const cancelLeave = () => {
+    if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = null;
+  };
+  useEffect(() => cancelLeave, []);
+
   const allRooms = exhibition?.rooms ?? [];
   const floors = exhibition?.floors ?? [];
   if (!exhibition || !allRooms.length) return null;
@@ -142,7 +150,16 @@ export function Minimap({ onTeleport, cameraPosition, onOpenPlan, onClose }: Pro
   const playerOn = (f: number) => (cameraPosition && currentRoom?.floor_level === f ? cameraPosition : null);
 
   return (
-    <section className="fp" aria-label={t('nav.map')}>
+    <section
+      className="fp"
+      aria-label={t('nav.map')}
+      onMouseEnter={cancelLeave}
+      onMouseLeave={(e) => {
+        if (e.nativeEvent instanceof PointerEvent && e.nativeEvent.pointerType === 'touch') return;
+        cancelLeave();
+        leaveTimer.current = window.setTimeout(onClose, 700);
+      }}
+    >
       <header className="fp-head">
         <span>
           {t('nav.floorPlan')} : {t('zone.floor', { floor: viewFloor })}

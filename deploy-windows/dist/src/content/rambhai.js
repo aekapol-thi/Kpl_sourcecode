@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 14;
+exports.RAMBHAI_CONTENT_VERSION = 15;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -436,7 +436,9 @@ function placePhotos(laid, r, photos, ph, occupied) {
     const taken = (key) => (occupied.get(key) ?? occupied.set(key, []).get(key));
     const items = [];
     let rest = photos.map((p) => ({ p, w: photoWidth(p, ph) }));
+    // ห้องต้อนรับ: ผนังหลัง (0) สงวนไว้ให้ป้ายพระนามและลายพระหัตถ์ทองนูน ไม่แขวนภาพ
     const lines = [1, 2, 3, 0]
+        .filter((wall) => !(wall === 0 && r.zone.slug === 'zone-intro'))
         .map((wall) => ({ wall, real: !hasNeighbour(laid, r, wall) }))
         .sort((a, b) => Number(b.real) - Number(a.real));
     for (const { wall, real } of lines) {

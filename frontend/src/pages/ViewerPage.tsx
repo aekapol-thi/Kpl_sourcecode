@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from '@/store';
 import { fetchExhibition } from '@/store/exhibitionSlice';
 import { useScene } from '@/hooks/useScene';
 import { LoadingScreen } from '@/components/LoadingScreen';
-import { Minimap } from '@/components/Minimap';
+import { MapBubble, Minimap } from '@/components/Minimap';
 import { ExhibitInfoPanel } from '@/components/ExhibitInfoPanel';
 import { NavigationControls } from '@/components/NavigationControls';
 import { TouchJoystick } from '@/components/TouchJoystick';
@@ -27,7 +27,8 @@ export function ViewerPage() {
   const { exhibition, loading, loadProgress, error } = useAppSelector((s) => s.exhibition);
   const [fading, setFading] = useState(false);
   const [planOpen, setPlanOpen] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(true);
+  // แผนผังชั้นเริ่มแบบหุบเป็นฟองกลม (bubble) มุมขวาล่าง — คลิกฟองเพื่อกางแผนผัง
+  const [panelOpen, setPanelOpen] = useState(false);
   const [autoRotate, setAutoRotate] = useState(false);
   const [near, setNear] = useState<NearConnection | null>(null);
   const nearRef = useRef<NearConnection | null>(null);
@@ -151,13 +152,15 @@ export function ViewerPage() {
           <ZoneNavigator onGoToRoom={goToRoom} />
           <ZoneBanner />
           <ConnectionPrompt near={near} onGo={goToRoom} />
-          {panelOpen && (
+          {panelOpen ? (
             <Minimap
               onTeleport={goToRoom}
               cameraPosition={cameraPose}
               onOpenPlan={() => setPlanOpen(true)}
               onClose={() => setPanelOpen(false)}
             />
+          ) : (
+            <MapBubble onOpen={() => setPanelOpen(true)} />
           )}
           <ViewerToolbar
             controls={() => scene.current?.controls}

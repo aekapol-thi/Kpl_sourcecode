@@ -5175,8 +5175,90 @@ kbd {
 .fp-thumb small {
   font-weight: 600;
 }
+/* กางออกจากฟองแบบเด้งนุ่ม ๆ (จุดหมุนที่มุมขวาล่าง) */
+.fp {
+  transform-origin: 100% 100%;
+  animation: fp-pop 0.32s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes fp-pop {
+  from { transform: scale(0.2); opacity: 0; border-radius: 999px; }
+  to { transform: scale(1); opacity: 1; }
+}
+/* ฟองกลมตอนหุบ */
+.fp-bubble {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 20;
+  width: 62px;
+  height: 62px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  cursor: pointer;
+  background: radial-gradient(circle at 32% 28%, #ffd6ea 0%, #e07bb4 38%, #8e44c4 100%);
+  box-shadow: 0 10px 26px rgba(91, 24, 70, 0.45), inset 0 -6px 12px rgba(60, 10, 70, 0.35), inset 0 4px 8px rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fp-float 3.2s ease-in-out infinite;
+}
+.fp-bubble::before {
+  /* ไฮไลต์แสงสะท้อนแบบฟองสบู่ */
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 13px;
+  width: 18px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+  transform: rotate(-25deg);
+  filter: blur(0.5px);
+}
+.fp-bubble:hover,
+.fp-bubble:focus-visible {
+  transform: scale(1.08);
+  box-shadow: 0 14px 30px rgba(91, 24, 70, 0.55), 0 0 0 4px rgba(224, 123, 180, 0.35);
+  animation-play-state: paused;
+}
+.fp-bubble-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #8e2c6a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(58, 15, 34, 0.3);
+}
+.fp-bubble-floor {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #5b1846;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(58, 15, 34, 0.3);
+}
+@keyframes fp-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .fp-player .fp-pulse { animation: none; }
+  .fp, .fp-bubble { animation: none; }
 }
 @media (max-width: 720px) {
   .fp {

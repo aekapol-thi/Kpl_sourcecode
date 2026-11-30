@@ -102,6 +102,27 @@ function FloorSvg({ rooms, w, h, pad, currentRoomId, player, numberOf, onPick, l
 }
 
 /**
+ * ฟองกลมแผนผังชั้น (ตอนหุบ): ไอคอนแผนที่ + ป้ายเลขโซน/ชั้นปัจจุบัน — คลิกเพื่อกางแผนผังเต็ม
+ */
+export function MapBubble({ onOpen }: { onOpen: () => void }) {
+  const { t } = useTranslation();
+  const { exhibition, currentRoomId, currentFloor } = useAppSelector((s) => s.exhibition);
+  const rooms = exhibition?.rooms ?? [];
+  if (!rooms.length) return null;
+  const idx = rooms.findIndex((r) => r.id === currentRoomId);
+  return (
+    <button type="button" className="fp-bubble" onClick={onOpen} aria-label={t('nav.floorPlan')} title={`${t('nav.floorPlan')} · ${t('zone.floor', { floor: currentFloor })}`}>
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M9 4v13.5M15 6.5V20" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+      {idx >= 0 && <span className="fp-bubble-badge">{idx + 1}</span>}
+      <span className="fp-bubble-floor">{t('zone.floor', { floor: currentFloor })}</span>
+    </button>
+  );
+}
+
+/**
  * แผนผังชั้น (มุมขวาล่าง) แบบเดียวกับเว็บ KPI Virtual Museum:
  * หัวข้อ "แผนผังชั้น : ชั้น n" + ปุ่มปิด, ผังชั้นที่เลือก, แถบภาพย่อของทุกชั้นพร้อมจุดตำแหน่งปัจจุบัน
  */

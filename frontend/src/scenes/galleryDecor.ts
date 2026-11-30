@@ -91,12 +91,7 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
     rail(d - inset * 2, cx + w / 2 - inset, cz, Math.PI / 2);
   }
 
-  // คานฝ้าไม้ขวางห้อง + ขอบไฟซ่อนรอบห้อง
-  const beamMat = mat(0x5b3f2c, 0.6);
-  const nb = Math.max(2, Math.round(w / 4));
-  for (let i = 1; i < nb; i++) {
-    add(root, new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, d - 0.2), beamMat), cx - w / 2 + (w / nb) * i, H - 0.09, cz);
-  }
+  // (เอาคานฝ้าไม้ขวางห้องออก — ฝ้าเรียบสะอาดตา เหลือแผงไฟฝ้าตามเดิม)
 
   // แผงไม้ผนังช่วงล่าง (wainscot) บนผนังจริงที่ไม่ใช่ผนังเปิด
   const wainMat = mat(0xd9c7a6, 0.65);

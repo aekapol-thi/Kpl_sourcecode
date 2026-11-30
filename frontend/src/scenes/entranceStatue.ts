@@ -217,17 +217,6 @@ export function buildEntranceStatue(room: Room): THREE.Group {
       g.add(bed);
     }
   });
-  // กล้วยไม้ม่วงสองช่อ มุมหน้าบนแท่น ขนาบหุ่น
-  void loadFloraModel('/models/flora/orchid.glb', 0.4).then((m) => {
-    if (!m) return;
-    for (const sx of [-1, 1]) {
-      const o = m.clone();
-      o.position.set(sx * 0.33, PED_H, 0.28);
-      o.rotation.y = sx * 0.6;
-      o.traverse((c) => ((c as THREE.Mesh).isMesh ? ((c as THREE.Mesh).raycast = () => {}) : null));
-      g.add(o);
-    }
-  });
 
   void loadFloraModel(STATUE_URL, BUST_H).then((m) => {
     if (!m) return;

@@ -86,7 +86,8 @@ function marbleTexture(): THREE.CanvasTexture {
  * กระจายในวงแหวนสี่เหลี่ยมระหว่างฐานแท่นกับเชือกกั้น
  */
 function bloomCarpet(): THREE.InstancedMesh {
-  const COLORS = [0xff3d8b, 0xff6fae, 0xe0218a, 0xffd23f, 0xff8c2a, 0xb04bff, 0xffffff, 0xff5a5f];
+  // โทนชมพู-ม่วง: ชมพูหวาน ชมพูเข้ม บานเย็น ม่วงอ่อน ม่วงกล้วยไม้ ม่วงเข้ม ลาเวนเดอร์ + ชมพูขาวเล็กน้อยให้มีมิติ
+  const COLORS = [0xff8fc4, 0xff4fa3, 0xe0218a, 0xc77dff, 0x9d4edd, 0x7b2cbf, 0xd8b4fe, 0xffd1e8];
   // ดอกห้ากลีบ: วงกลมหยักเป็นกลีบ วางแบน
   const shape = new THREE.Shape();
   for (let i = 0; i <= 60; i++) {
@@ -268,7 +269,10 @@ export function buildEntranceStatue(room: Room): THREE.Group {
       if (!col) return;
       for (let k = 0; k < col.count; k++) {
         c.setRGB(col.getX(k), col.getY(k), col.getZ(k)).getHSL(hsl);
-        c.setHSL(hsl.h, Math.min(1, hsl.s * 1.55), Math.min(0.85, hsl.l * 1.18));
+        // ดอก (แดง/ชมพู/ส้ม/เหลือง/ขาว) ดึงเข้าโทนชมพู-ม่วง · ใบเขียวคงไว้ให้ดอกเด่น
+        const green = hsl.h > 0.17 && hsl.h < 0.45 && hsl.s > 0.12;
+        if (!green) hsl.h = 0.83 + ((hsl.h * 7.3) % 1) * 0.14; // 0.83–0.97 = ม่วงบานเย็น → ชมพู
+        c.setHSL(hsl.h % 1, Math.min(1, hsl.s * (green ? 1.2 : 1.7) + (green ? 0 : 0.15)), Math.min(0.85, hsl.l * 1.15));
         col.setXYZ(k, c.r, c.g, c.b);
       }
       col.needsUpdate = true;

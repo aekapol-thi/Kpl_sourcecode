@@ -8,8 +8,8 @@ import { loadFloraModel } from './gardenFlora';
  * หันหน้าไปทางใต้ (+z) รับผู้ชมที่เดินเข้าห้อง
  */
 export const STATUE_URL = '/models/statue/regal-grace.glb';
-const PED_H = 1.1; // ความสูงแท่น (ม.)
-const BUST_H = 0.9; // ความสูงหุ่นครึ่งพระองค์บนแท่น
+const PED_H = 1.15; // ความสูงแท่น (ม.)
+const BUST_H = 1.2; // ความสูงหุ่นครึ่งพระองค์บนแท่น
 
 function plaqueTexture(lines: string[]): THREE.CanvasTexture {
   const c = document.createElement('canvas');
@@ -50,6 +50,49 @@ function floorGlowTexture(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(c);
 }
 
+/** ลายหินอ่อนขาวนวลมีเส้นเทาเทาอ่อน (สุ่มแบบกำหนดค่าเริ่ม) */
+function marbleTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#f2ede4';
+  ctx.fillRect(0, 0, 512, 512);
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let k = 0; k < 14; k++) {
+    ctx.strokeStyle = `rgba(${120 + rnd() * 40},${115 + rnd() * 35},${110 + rnd() * 30},${0.12 + rnd() * 0.25})`;
+    ctx.lineWidth = 0.6 + rnd() * 2.2;
+    ctx.beginPath();
+    let x = rnd() * 512;
+    let y = 0;
+    ctx.moveTo(x, y);
+    while (y < 512) {
+      x += (rnd() - 0.5) * 60;
+      y += 20 + rnd() * 40;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** ลำแสงนวลจากเพดานลงมาที่หุ่น (กรวยเปิด ไล่ความโปร่งจากบนลงล่าง) */
+function beamTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 4;
+  c.height = 128;
+  const ctx = c.getContext('2d')!;
+  const g = ctx.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0, 'rgba(255,255,255,0.0)');
+  g.addColorStop(0.15, 'rgba(255,255,255,0.9)');
+  g.addColorStop(1, 'rgba(255,255,255,0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 4, 128);
+  return new THREE.CanvasTexture(c);
+}
+
 /** ตำแหน่งแท่น (พิกัดโลก) — ใช้ร่วมกับการจัดบอร์ดตั้งพื้นของห้องต้อนรับให้เว้นที่ตรงกลาง */
 export function statueSpot(room: Room): { x: number; z: number } {
   return { x: room.position_x, z: room.position_z - 0.2 };
@@ -61,46 +104,102 @@ export function buildEntranceStatue(room: Room): THREE.Group {
   const { x, z } = statueSpot(room);
   g.position.set(x, 0, z);
 
-  const walnut = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.35, metalness: 0.1 });
-  const brass = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.28, metalness: 0.88 });
+  const walnut = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.3, metalness: 0.12 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xd4a850, roughness: 0.25, metalness: 0.9 });
+  const marble = new THREE.MeshStandardMaterial({ map: marbleTexture(), roughness: 0.18, metalness: 0.05 });
+  const velvet = new THREE.MeshStandardMaterial({ color: 0x6e1630, roughness: 0.85 });
   const led = new THREE.MeshBasicMaterial({ color: 0xffe3a8, toneMapped: false });
-  const box = (m: THREE.Material, w: number, h: number, d: number, y: number) => {
+  const box = (m: THREE.Material, w: number, h: number, d: number, y: number, px = 0, pz = 0) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
-    mesh.position.y = y;
+    mesh.position.set(px, y, pz);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     g.add(mesh);
     return mesh;
   };
-  // ฐาน 2 ชั้น · ตัวแท่น · บัวทองเหลือง · แผ่นบน
-  box(walnut, 0.95, 0.12, 0.95, 0.06);
-  box(brass, 0.97, 0.02, 0.97, 0.13);
-  box(walnut, 0.82, 0.08, 0.82, 0.18);
-  box(walnut, 0.66, PED_H - 0.34, 0.66, 0.22 + (PED_H - 0.34) / 2);
-  box(brass, 0.7, 0.025, 0.7, PED_H - 0.11);
-  box(walnut, 0.8, 0.08, 0.8, PED_H - 0.06);
-  box(brass, 0.82, 0.02, 0.82, PED_H - 0.01);
-  // แถบไฟอุ่นรอบฐาน
-  for (const [w, d, px, pz] of [
-    [0.9, 0.01, 0, 0.476],
-    [0.9, 0.01, 0, -0.476],
-    [0.01, 0.9, 0.476, 0],
-    [0.01, 0.9, -0.476, 0],
-  ] as const) {
-    const s = new THREE.Mesh(new THREE.BoxGeometry(w, 0.012, d), led);
-    s.position.set(px, 0.09, pz);
-    g.add(s);
+  // ฐานหินอ่อน 2 ขั้น ขอบทองเหลือง
+  box(marble, 1.3, 0.1, 1.3, 0.05);
+  box(brass, 1.32, 0.015, 1.32, 0.105);
+  box(marble, 1.06, 0.1, 1.06, 0.16);
+  box(brass, 1.08, 0.015, 1.08, 0.215);
+  // ฐานเสาไม้วอลนัท (บัวคว่ำ)
+  box(walnut, 0.84, 0.09, 0.84, 0.265);
+  box(brass, 0.76, 0.02, 0.76, 0.32);
+  // ตัวเสาวอลนัท + ร่องเส้นทองเหลืองแนวตั้ง 3 เส้นต่อด้าน (ลายเสาคอรินเธียนแบบเรียบ)
+  const colH = PED_H - 0.33 - 0.2;
+  const colY = 0.33 + colH / 2;
+  box(walnut, 0.66, colH, 0.66, colY);
+  for (const k of [-0.18, 0, 0.18]) {
+    for (const [px, pz, w, d] of [
+      [k, 0.332, 0.012, 0.006],
+      [k, -0.332, 0.012, 0.006],
+      [0.332, k, 0.006, 0.012],
+      [-0.332, k, 0.006, 0.012],
+    ] as const) {
+      if (k === 0 && pz > 0.3) continue; // ด้านหน้าตรงกลางเว้นให้ป้ายพระนาม
+      box(brass, w, colH - 0.08, d, colY, px, pz);
+    }
   }
-  // ป้ายพระนามทองเหลืองด้านหน้า
+  // หัวเสา: บัวหงายวอลนัท + แถบทอง + แผ่นหินอ่อนบน
+  box(brass, 0.7, 0.02, 0.7, PED_H - 0.19);
+  box(walnut, 0.8, 0.09, 0.8, PED_H - 0.13);
+  box(brass, 0.84, 0.02, 0.84, PED_H - 0.075);
+  box(marble, 0.9, 0.065, 0.9, PED_H - 0.032);
+  // แถบไฟอุ่นใต้ขั้นหินอ่อน
+  for (const [w, d, px, pz] of [
+    [1.22, 0.01, 0, 0.646],
+    [1.22, 0.01, 0, -0.646],
+    [0.01, 1.22, 0.646, 0],
+    [0.01, 1.22, -0.646, 0],
+  ] as const) {
+    const st = new THREE.Mesh(new THREE.BoxGeometry(w, 0.012, d), led);
+    st.position.set(px, 0.03, pz);
+    g.add(st);
+  }
+  // ป้ายพระนามทองเหลืองด้านหน้าเสา
   const plaque = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.58, 0.193),
-    new THREE.MeshStandardMaterial({ map: plaqueTexture(['สมเด็จพระนางเจ้ารำไพพรรณี', 'พระบรมราชินี ในรัชกาลที่ 7']), roughness: 0.35, metalness: 0.5 })
+    new THREE.PlaneGeometry(0.56, 0.187),
+    new THREE.MeshStandardMaterial({ map: plaqueTexture(['สมเด็จพระนางเจ้ารำไพพรรณี', 'พระบรมราชินี ในรัชกาลที่ 7']), roughness: 0.3, metalness: 0.55 })
   );
-  plaque.position.set(0, 0.68, 0.331);
+  plaque.position.set(0, colY + 0.08, 0.333);
   g.add(plaque);
+
+  // เสากั้นทองเหลือง + เชือกกำมะหยี่แดงเลือดหมู รอบแท่น (ระยะ 1.15 ม.)
+  const R = 1.15;
+  const posts: Array<[number, number]> = [[-R, -R], [R, -R], [R, R], [-R, R]];
+  for (const [px, pz] of posts) {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.04, 24), brass);
+    base.position.set(px, 0.02, pz);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.9, 16), brass);
+    pole.position.set(px, 0.47, pz);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), brass);
+    ball.position.set(px, 0.95, pz);
+    g.add(base, pole, ball);
+  }
+  for (let i = 0; i < 4; i++) {
+    const [ax, az] = posts[i];
+    const [bx, bz] = posts[(i + 1) % 4];
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(ax, 0.86, az),
+      new THREE.Vector3((ax + bx) / 2, 0.66, (az + bz) / 2),
+      new THREE.Vector3(bx, 0.86, bz),
+    ]);
+    const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.022, 8, false), velvet);
+    g.add(rope);
+  }
+
+  // ลำแสงนวลจากเพดานส่องลงมาที่หุ่น
+  const beam = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.12, 0.75, 3.0, 32, 1, true),
+    new THREE.MeshBasicMaterial({ map: beamTexture(), color: 0xffe7bd, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })
+  );
+  beam.position.y = 4.2 - 1.5;
+  beam.raycast = () => {};
+  g.add(beam);
+
   // วงแสงนวลบนพื้นรอบแท่น
   const glow = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.4, 2.4),
+    new THREE.PlaneGeometry(3.2, 3.2),
     new THREE.MeshBasicMaterial({ map: floorGlowTexture(), transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
   );
   glow.rotation.x = -Math.PI / 2;
@@ -110,7 +209,7 @@ export function buildEntranceStatue(room: Room): THREE.Group {
 
   // กันเดินชนแท่น (กล่องกั้นแนวราบ)
   const guard = new THREE.Object3D();
-  guard.userData.barrier = new THREE.Box3(new THREE.Vector3(x - 0.5, 0, z - 0.5), new THREE.Vector3(x + 0.5, 3, z + 0.5));
+  guard.userData.barrier = new THREE.Box3(new THREE.Vector3(x - 1.18, 0, z - 1.18), new THREE.Vector3(x + 1.18, 3, z + 1.18));
   g.add(guard);
 
   // หุ่นครึ่งพระองค์ (โหลดแบบไม่บล็อกฉาก)

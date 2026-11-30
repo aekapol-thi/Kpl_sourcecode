@@ -17,7 +17,10 @@ const days = Array.from({ length: 14 }, (_, i) => {
 const day2 = { visitors: 128, page_views: 402, views: 402 };
 app.get('/api/health', (_q, r) => r.json({ status: 'ok', db: 'up', redis: 'down', ai: 'configured', uptime_seconds: 5000, sync_error: null }));
 app.post('/api/admin/login', (_q, r) => ok(r, { token: 'x', user: { id: '1', email: 'admin@kpi.go.th', display_name: 'ผู้ดูแลระบบ', role: 'superadmin', role_label: 'Superadmin' } }));
-app.get('/api/admin/me', (_q, r) => ok(r, { id: '1', email: 'admin@kpi.go.th', display_name: 'ผู้ดูแลระบบ', role: 'superadmin', role_label: 'Superadmin' }));
+let mockRole = 'superadmin';
+const ROLE_LABEL = { superadmin: 'Superadmin', admin: 'Administrator', editor: 'Editor' };
+app.get('/api/dev/role/:role', (q, r) => { if (ROLE_LABEL[q.params.role]) mockRole = q.params.role; ok(r, { role: mockRole }); });
+app.get('/api/admin/me', (_q, r) => ok(r, { id: '1', email: 'admin@kpi.go.th', display_name: 'ผู้ดูแลระบบ', role: mockRole, role_label: ROLE_LABEL[mockRole] }));
 app.get('/api/admin/exhibitions', (_q, r) =>
   ok(r, [
     { id: 'a', slug: 'rambhai-exhibition', title: '100 ปี สถาปนาบรมราชินี', description: 'นำเสนอพระราชประวัติ', is_published: true, created_at: now, updated_at: now, room_count: 3, exhibit_count: 6, floor_count: 1 },
@@ -54,6 +57,14 @@ app.get('/api/admin/users/logins', (q, r) => {
   ok(r, q.query.failed === '1' ? rows.filter((x) => !x.success) : rows);
 });
 app.post('/api/admin/users/:id/unlock', (_q, r) => ok(r, {}));
+let inactiveDays = 0;
+app.get('/api/admin/users/policy', (_q, r) => ok(r, { inactive_days: inactiveDays, choices: [0, 30, 60, 90, 180, 365] }));
+app.put('/api/admin/users/policy', express.json(), (q, r) => { inactiveDays = Number(q.body?.inactive_days) || 0; ok(r, { inactive_days: inactiveDays, choices: [0, 30, 60, 90, 180, 365], suspended: inactiveDays ? 1 : 0 }); });
+app.get('/api/admin/users/export/:kind', (q, r) => {
+  r.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  r.setHeader('Content-Disposition', `attachment; filename="${q.params.kind}-mock.csv"`);
+  r.send('\uFEFFอีเมล,บทบาท\r\nadmin@kpi.go.th,Superadmin\r\n');
+});
 app.post('/api/admin/users/:id/revoke-sessions', (_q, r) => ok(r, { ok: true }));
 
 const l3 = (th) => ({ th, en: th + ' (EN)', zh: th + ' (中)' });

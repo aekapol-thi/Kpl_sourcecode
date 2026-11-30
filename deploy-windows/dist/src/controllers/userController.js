@@ -58,3 +58,15 @@ const loginLog = async (req, res) => {
     return (0, response_1.ok)(res, await users.listLogins(req.admin, { limit: Number(req.query.limit) || 100, userId, failedOnly: req.query.failed === '1' }));
 };
 exports.loginLog = loginLog;
+const exportCsv = async (req, res) => {
+    const out = await users.exportCsv(req.admin, String(req.params.kind ?? ''));
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${out.filename}"`);
+    res.setHeader('Cache-Control', 'no-store');
+    res.send(out.csv);
+};
+exports.exportCsv = exportCsv;
+const getPolicy = async (req, res) => (0, response_1.ok)(res, await users.getPolicy(req.admin));
+exports.getPolicy = getPolicy;
+const setPolicy = async (req, res) => (0, response_1.ok)(res, await users.setPolicy(req.admin, req.body ?? {}));
+exports.setPolicy = setPolicy;

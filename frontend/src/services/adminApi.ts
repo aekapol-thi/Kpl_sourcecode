@@ -32,6 +32,12 @@ export interface ManagedUser {
   must_change_password?: boolean;
 }
 
+/** นโยบายบัญชี: ระงับอัตโนมัติเมื่อไม่ได้เข้าสู่ระบบเกิน inactive_days วัน (0 = ปิด) */
+export interface UserPolicy {
+  inactive_days: number;
+  choices: number[];
+}
+
 /** ประวัติการเข้าสู่ระบบ 1 ครั้ง */
 export interface LoginEntry {
   id: string;
@@ -508,6 +514,25 @@ export const adminApi = {
       tokenStore.set(r.token);
     }
     return r;
+  },
+  getUserPolicy: () => call<UserPolicy>(http.get('/users/policy')),
+  setUserPolicy: (inactive_days: number) => call<UserPolicy & { suspended: number }>(http.put('/users/policy', { inactive_days })),
+  /** ส่งออก CSV (users · audit · logins) — คืน Blob และชื่อไฟล์ */
+  async exportUsersCsv(kind: 'users' | 'audit' | 'logins'): Promise<{ blob: Blob; filename: string }> {
+    try {
+      const res = await http.get(`/users/export/${kind}`, { responseType: 'blob', timeout: 60_000 });
+      const cd = String(res.headers['content-disposition'] ?? '');
+      const filename = /filename="([^"]+)"/.exec(cd)?.[1] ?? `${kind}.csv`;
+      return { blob: res.data as Blob, filename };
+    } catch (err) {
+      const e = err as AxiosError;
+      if (e.response?.status === 401 && memoryToken) {
+        memoryToken = null;
+        tokenStore.clear();
+        onUnauthorized?.();
+      }
+      throw new Error(e.response ? `ส่งออกไม่สำเร็จ (HTTP ${e.response.status})` : e.message || 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้');
+    }
   },
   listLogins: (opts: { failedOnly?: boolean; userId?: string } = {}) =>
     call<LoginEntry[]>(http.get('/users/logins', { params: { limit: 60, ...(opts.failedOnly ? { failed: '1' } : {}), ...(opts.userId ? { user_id: opts.userId } : {}) } })),

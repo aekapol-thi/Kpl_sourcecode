@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { adminApi, type AdminUser, type AuditEntry, type LoginEntry, type ManagedUser, type StaffRole } from '@/services/adminApi';
+import { adminApi, type AdminUser, type AuditEntry, type LoginEntry, type ManagedUser, type StaffRole, type UserPolicy } from '@/services/adminApi';
 
 /** คำอธิบายบทบาท (ตรงกับกฎที่บังคับที่เซิร์ฟเวอร์ — userRoles.js) */
 export const ROLE_INFO: Record<StaffRole, { label: string; desc: string }> = {
@@ -22,7 +22,30 @@ const ACTION_LABEL: Record<string, string> = {
   'user.change_own_password': 'เปลี่ยนรหัสผ่านของตนเอง',
   'user.unlock': 'ปลดล็อกบัญชี',
   'user.revoke_sessions': 'สั่งออกจากระบบทุกเครื่อง',
+  'user.auto_suspend': 'ระงับอัตโนมัติ (ไม่ได้ใช้งานนาน)',
+  'policy.update': 'แก้นโยบายบัญชี',
 };
+
+type StatusFilter = 'all' | 'active' | 'suspended' | 'locked' | 'must_change';
+const STATUS_LABEL: Record<StatusFilter, string> = {
+  all: 'ทุกสถานะ',
+  active: 'ใช้งาน',
+  suspended: 'ระงับ',
+  locked: 'ถูกล็อก',
+  must_change: 'รอตั้งรหัสใหม่',
+};
+
+/** ดาวน์โหลด Blob เป็นไฟล์ */
+function saveBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 /** ผลการเข้าสู่ระบบ (admin_login_log.reason) */
 const LOGIN_REASON: Record<string, string> = {
@@ -51,6 +74,7 @@ const describe = (e: AuditEntry) => {
   if (d.role) parts.push(`บทบาท → ${ROLE_INFO[d.role as StaffRole]?.label ?? String(d.role)}`);
   if (typeof d.is_active === 'boolean') parts.push(d.is_active ? 'เปิดใช้งาน' : 'ระงับบัญชี');
   if ('display_name' in d) parts.push('แก้ชื่อที่แสดง');
+  if (typeof d.inactive_days === 'number') parts.push(d.inactive_days ? `ไม่ได้ใช้งานเกิน ${d.inactive_days} วัน` : 'ปิดการระงับอัตโนมัติ');
   return parts.join(' · ');
 };
 
@@ -246,6 +270,18 @@ export function UsersPanel({ me }: { me: AdminUser }) {
   const [audit, setAudit] = useState<AuditEntry[]>([]);
   const [logins, setLogins] = useState<LoginEntry[]>([]);
   const [failedOnly, setFailedOnly] = useState(false);
+  const [q, setQ] = useState('');
+  const [roleFilter, setRoleFilter] = useState<StaffRole | 'all'>('all');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [exporting, setExporting] = useState<string | null>(null);
+  const [policy, setPolicy] = useState<UserPolicy | null>(null);
+  const [policyBusy, setPolicyBusy] = useState(false);
+  useEffect(() => {
+    adminApi
+      .getUserPolicy()
+      .then(setPolicy)
+      .catch(() => undefined);
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -292,11 +328,67 @@ export function UsersPanel({ me }: { me: AdminUser }) {
   };
   const lockedCount = users?.filter(isLocked).length ?? 0;
 
+  const needle = q.trim().toLowerCase();
+  const shown = (users ?? []).filter((u) => {
+    if (needle && !`${u.display_name ?? ''} ${u.email}`.toLowerCase().includes(needle)) return false;
+    if (roleFilter !== 'all' && u.role !== roleFilter) return false;
+    if (statusFilter === 'active' && !u.is_active) return false;
+    if (statusFilter === 'suspended' && u.is_active) return false;
+    if (statusFilter === 'locked' && !isLocked(u)) return false;
+    if (statusFilter === 'must_change' && !u.must_change_password) return false;
+    return true;
+  });
+  const filtering = Boolean(needle) || roleFilter !== 'all' || statusFilter !== 'all';
+  const roleChoices = Array.from(new Set((users ?? []).map((u) => u.role)));
+
+  const exportCsv = async (kind: 'users' | 'audit' | 'logins') => {
+    setExporting(kind);
+    try {
+      const { blob, filename } = await adminApi.exportUsersCsv(kind);
+      saveBlob(blob, filename);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'ส่งออกไม่สำเร็จ');
+    } finally {
+      setExporting(null);
+    }
+  };
+
+  const savePolicy = async (days: number) => {
+    setPolicyBusy(true);
+    try {
+      const r = await adminApi.setUserPolicy(days);
+      setPolicy(r);
+      done(
+        days === 0
+          ? 'ปิดการระงับบัญชีอัตโนมัติแล้ว'
+          : `ตั้งให้ระงับบัญชีที่ไม่ได้เข้าสู่ระบบเกิน ${days} วันแล้ว${r.suspended ? ` — ระงับทันที ${r.suspended} บัญชี` : ''}`
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'บันทึกไม่สำเร็จ');
+    } finally {
+      setPolicyBusy(false);
+    }
+  };
+
   const active = users?.filter((u) => u.is_active).length ?? 0;
 
   return (
     <div className="usr">
       <div className="usr-toolbar">
+        <div className="usr-export" role="group" aria-label="ส่งออก CSV">
+          <span>ส่งออก CSV:</span>
+          {(
+            [
+              ['users', 'รายชื่อผู้ใช้'],
+              ['audit', 'ประวัติการจัดการ'],
+              ['logins', 'ประวัติการเข้าสู่ระบบ'],
+            ] as const
+          ).map(([k, label]) => (
+            <button key={k} type="button" className="admin-btn admin-btn-ghost" onClick={() => void exportCsv(k)} disabled={exporting !== null}>
+              {exporting === k ? 'กำลังส่งออก…' : `⤓ ${label}`}
+            </button>
+          ))}
+        </div>
         <button type="button" className="admin-btn admin-btn-primary" onClick={() => setDialog({ kind: 'create' })}>
           ＋ เพิ่มผู้ใช้
         </button>
@@ -325,6 +417,38 @@ export function UsersPanel({ me }: { me: AdminUser }) {
             รายชื่อผู้ใช้ {users ? `(${users.length} คน · ใช้งาน ${active})` : ''}
           </h3>
         </header>
+        <div className="usr-filters">
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="ค้นหาชื่อหรืออีเมล…" aria-label="ค้นหาชื่อหรืออีเมล" />
+          <select className="admin-select" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value as StaffRole | 'all')} aria-label="กรองตามบทบาท">
+            <option value="all">ทุกบทบาท</option>
+            {roleChoices.map((r) => (
+              <option key={r} value={r}>
+                {ROLE_INFO[r]?.label ?? r}
+              </option>
+            ))}
+          </select>
+          <select className="admin-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)} aria-label="กรองตามสถานะ">
+            {(Object.keys(STATUS_LABEL) as StatusFilter[]).map((s) => (
+              <option key={s} value={s}>
+                {STATUS_LABEL[s]}
+              </option>
+            ))}
+          </select>
+          {filtering && (
+            <button
+              type="button"
+              className="dsh-link"
+              onClick={() => {
+                setQ('');
+                setRoleFilter('all');
+                setStatusFilter('all');
+              }}
+            >
+              ล้างตัวกรอง
+            </button>
+          )}
+          {filtering && users && <small className="usr-count">พบ {shown.length} จาก {users.length} คน</small>}
+        </div>
         {users === null ? (
           <p className="dsh-muted">กำลังโหลด…</p>
         ) : (
@@ -340,7 +464,14 @@ export function UsersPanel({ me }: { me: AdminUser }) {
                 </tr>
               </thead>
               <tbody>
-                {users.map((u) => {
+                {shown.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="dsh-muted">
+                      ไม่พบผู้ใช้ที่ตรงกับตัวกรอง
+                    </td>
+                  </tr>
+                )}
+                {shown.map((u) => {
                   const self = u.id === me.id;
                   return (
                     <tr key={u.id} className={u.is_active ? '' : 'is-off'}>
@@ -401,6 +532,27 @@ export function UsersPanel({ me }: { me: AdminUser }) {
             </table>
           </div>
         )}
+      </div>
+
+      <div className="dsh-card">
+        <header>
+          <h3>นโยบายบัญชี</h3>
+        </header>
+        <div className="usr-policy">
+          <label className="admin-field">
+            <span>ระงับบัญชีอัตโนมัติเมื่อไม่ได้เข้าสู่ระบบเกิน</span>
+            <select className="admin-select" value={policy?.inactive_days ?? 0} onChange={(e) => void savePolicy(Number(e.target.value))} disabled={!policy || policyBusy}>
+              {(policy?.choices ?? [0, 30, 60, 90, 180, 365]).map((d) => (
+                <option key={d} value={d}>
+                  {d === 0 ? 'ปิด (ไม่ระงับอัตโนมัติ)' : `${d} วัน`}
+                </option>
+              ))}
+            </select>
+          </label>
+          <small className="admin-hint-left">
+            ระบบตรวจทุก 6 ชั่วโมงและทันทีที่เปลี่ยนค่านี้ · ไม่ระงับบัญชี Superadmin · บัญชีที่ยังไม่เคยเข้าสู่ระบบนับจากวันที่สร้าง · เปิดใช้งานคืนได้ที่ “แก้ไข” และบันทึกในประวัติการจัดการผู้ใช้
+          </small>
+        </div>
       </div>
 
       <div className="dsh-card">

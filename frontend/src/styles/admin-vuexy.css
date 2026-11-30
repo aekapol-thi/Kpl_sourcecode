@@ -447,6 +447,11 @@
 
 /* ---------- เมนูพับ/มือถือ ---------- */
 @media (max-width: 900px) {
+  /* แถบเมนูเป็นลิ้นชักลอย: เนื้อหาเต็มความกว้าง (ต้องทับกฎ 2 คอลัมน์ด้านบนของไฟล์นี้) */
+  .admin.ad-shell,
+  .admin.ad-shell.is-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .ad-side {
     box-shadow: 0 0 40px rgba(40, 36, 55, 0.25);
   }

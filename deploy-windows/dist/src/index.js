@@ -45,6 +45,14 @@ async function main() {
             setTimeout(() => {
                 (0, sourceIngestService_1.scanFolder)().catch((err) => logger_1.logger.warn(`Knowledge folder scan skipped: ${err.message}`));
             }, 3000);
+            // นโยบายบัญชี: ระงับบัญชีผู้ดูแลที่ไม่ได้ใช้งานนานเกินกำหนด (ตั้งที่ Admin > ผู้ใช้งาน) — ตอนเริ่มและทุก 6 ชั่วโมง
+            const userAdmin = require('./services/userAdminService');
+            const checkInactive = () => userAdmin
+                .suspendInactive()
+                .then((list) => list.length && logger_1.logger.info(`Auto-suspended inactive accounts: ${list.join(', ')}`))
+                .catch((err) => logger_1.logger.warn(`Inactive-account check skipped: ${err.message}`));
+            setTimeout(checkInactive, 5000);
+            setInterval(checkInactive, 6 * 60 * 60 * 1000).unref();
         });
     }
     const shutdown = async (signal) => {

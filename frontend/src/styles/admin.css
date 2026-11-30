@@ -3762,3 +3762,55 @@
   margin: 0;
   font-size: 1.35rem;
 }
+
+/* ---------- User Management: ค้นหา/กรอง · ส่งออก CSV · นโยบายบัญชี ---------- */
+.usr-toolbar {
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.usr-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: auto;
+  font-size: 0.85rem;
+  color: var(--ax-t3);
+}
+.usr-export .admin-btn {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+}
+.usr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+.usr-filters input[type='search'] {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.usr-filters input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(var(--ax-ov), 0.16);
+  border-radius: 9px;
+  background: rgba(var(--ax-in), 0.45);
+  color: var(--ax-t1);
+  font: inherit;
+  font-size: 0.88rem;
+}
+.usr-filters .admin-select {
+  width: auto;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+}
+.usr-count {
+  color: var(--ax-t3);
+}
+.usr-policy {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 560px;
+}

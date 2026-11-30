@@ -8,6 +8,7 @@ import {
   type AiModelInfo,
   type AiSettings,
   type AiTestResult,
+  type StaffRole,
   type WebTestReport,
 } from '@/services/adminApi';
 import { SourcesPanel } from './AdminSources';
@@ -46,19 +47,25 @@ const BASE_NAV_GROUPS: { label: string; items: { key: AdminTab; label: string; i
       { key: 'survey', label: 'แบบสอบถาม', icon: '📝' },
     ],
   },
-  {
-    label: 'ขั้นสูง',
-    items: [
-      { key: 'ai', label: 'ตั้งค่าผู้ช่วย AI', icon: '💬' },
-      { key: 'sources', label: 'แหล่งความรู้ AI', icon: '📚' },
-    ],
-  },
 ];
 
-/** เมนู "ผู้ใช้งาน" แสดงเฉพาะ Superadmin / Admin (เซิร์ฟเวอร์บังคับสิทธิ์ซ้ำเสมอ) */
-const navFor = (manager: boolean) =>
-  manager ? [...BASE_NAV_GROUPS, { label: 'ระบบ', items: [{ key: 'users' as AdminTab, label: 'ผู้ใช้งาน', icon: '👥' }] }] : BASE_NAV_GROUPS;
-const allItemsFor = (manager: boolean) => [{ key: 'dashboard' as AdminTab, label: 'ภาพรวม', icon: '▦' }, ...navFor(manager).flatMap((g) => g.items)];
+/** เมนูขั้นสูงที่เกี่ยวกับ AI — แสดงเฉพาะ Superadmin (เซิร์ฟเวอร์บังคับซ้ำ: Administrator/Editor เรียก API ได้ 403) */
+const AI_GROUP = {
+  label: 'ขั้นสูง',
+  items: [
+    { key: 'ai' as AdminTab, label: 'ตั้งค่าผู้ช่วย AI', icon: '💬' },
+    { key: 'sources' as AdminTab, label: 'แหล่งความรู้ AI', icon: '📚' },
+  ],
+};
+const AI_TABS: AdminTab[] = ['ai', 'sources'];
+
+/** เมนูตามบทบาท: "ขั้นสูง (AI)" เฉพาะ Superadmin · "ผู้ใช้งาน" เฉพาะ Superadmin / Administrator */
+const navFor = (role?: StaffRole | null) => [
+  ...BASE_NAV_GROUPS,
+  ...(role === 'superadmin' ? [AI_GROUP] : []),
+  ...(canManageUsers(role) ? [{ label: 'ระบบ', items: [{ key: 'users' as AdminTab, label: 'ผู้ใช้งาน', icon: '👥' }] }] : []),
+];
+const allItemsFor = (role?: StaffRole | null) => [{ key: 'dashboard' as AdminTab, label: 'ภาพรวม', icon: '▦' }, ...navFor(role).flatMap((g) => g.items)];
 
 const QUICK_CREATE_USER = { key: 'users' as AdminTab, label: 'เพิ่มผู้ใช้งาน', hint: 'สร้างบัญชีและกำหนดบทบาท', icon: '👥' };
 const QUICK_CREATE: { key: AdminTab; label: string; hint: string; icon: string }[] = [
@@ -111,7 +118,8 @@ export function AdminPage() {
   }, []);
 
   const manager = canManageUsers(user?.role);
-  const results = allItemsFor(manager).filter((i) => i.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const isSuper = user?.role === 'superadmin';
+  const results = allItemsFor(user?.role).filter((i) => i.label.toLowerCase().includes(query.trim().toLowerCase()));
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) void document.exitFullscreen();
@@ -220,7 +228,7 @@ export function AdminPage() {
             </Link>
           </div>
 
-          {navFor(manager).map((g) => (
+          {navFor(user.role).map((g) => (
             <nav className="ad-group" key={g.label} aria-label={g.label}>
               <h4>{g.label}</h4>
               {g.items.map((it) => (
@@ -361,8 +369,9 @@ export function AdminPage() {
             {tab === 'rooms' && <RoomsPanel />}
             {tab === 'layout' && <LayoutPanel />}
             {tab === 'visitors' && <VisitorsPanel adminName={user.display_name || user.email} />}
-            {tab === 'ai' && <AiSettingsPanel />}
-            {tab === 'sources' && <SourcesPanel />}
+            {tab === 'ai' && isSuper && <AiSettingsPanel />}
+            {tab === 'sources' && isSuper && <SourcesPanel />}
+            {AI_TABS.includes(tab) && !isSuper && <p className="admin-alert admin-alert-error">เมนูนี้สำหรับ Superadmin เท่านั้น</p>}
             {tab === 'survey' && <SurveyPanel />}
             {tab === 'users' && manager && <UsersPanel me={user} />}
             {tab === 'users' && !manager && <p className="admin-alert admin-alert-error">บทบาทของคุณไม่มีสิทธิ์จัดการผู้ใช้งาน</p>}

@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.requireAdmin = requireAdmin;
 exports.requireUserManager = requireUserManager;
+exports.requireSuperadmin = requireSuperadmin;
 const response_1 = require("../utils/response");
 const adminAuthService_1 = require("../services/adminAuthService");
 const userRoles_1 = require("../services/userRoles");
@@ -31,6 +32,12 @@ async function requireAdmin(req, _res, next) {
 function requireUserManager(req, _res, next) {
     if (!(0, userRoles_1.canManageUsers)(req.admin?.role))
         return next(new response_1.AppError(403, 'FORBIDDEN', 'บทบาทของคุณไม่มีสิทธิ์จัดการผู้ใช้งาน'));
+    next();
+}
+/** เฉพาะ Superadmin — ใช้กับเมนูขั้นสูงที่เกี่ยวกับ AI (ตั้งค่าผู้ช่วย AI · แหล่งความรู้ AI) */
+function requireSuperadmin(req, _res, next) {
+    if (req.admin?.role !== 'superadmin')
+        return next(new response_1.AppError(403, 'FORBIDDEN', 'เมนูนี้สำหรับ Superadmin เท่านั้น'));
     next();
 }
 //# sourceMappingURL=requireAdmin.js.map

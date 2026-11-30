@@ -59,6 +59,8 @@ exports.adminRouter.get('/me', (0, errorHandler_1.asyncHandler)(admin.me));
 // ---------- จัดการผู้ใช้ (superadmin / admin เท่านั้น — ตรวจที่ middleware และตรวจซ้ำใน service) ----------
 exports.adminRouter.post('/me/password', (0, errorHandler_1.asyncHandler)(users.changeMyPassword)); // ทุกบทบาท เปลี่ยนรหัสผ่านของตัวเอง
 const userManager = requireAdmin_1.requireUserManager;
+// เมนูขั้นสูงที่เกี่ยวกับ AI (ตั้งค่าผู้ช่วย AI · แหล่งความรู้ AI) — Superadmin เท่านั้น
+const superOnly = requireAdmin_1.requireSuperadmin;
 exports.adminRouter.get('/users', userManager, (0, errorHandler_1.asyncHandler)(users.list));
 exports.adminRouter.post('/users', userManager, (0, errorHandler_1.asyncHandler)(users.create));
 exports.adminRouter.get('/users/audit', userManager, (0, errorHandler_1.asyncHandler)(users.auditLog));
@@ -66,6 +68,9 @@ exports.adminRouter.patch('/users/:id', userManager, (0, errorHandler_1.asyncHan
 exports.adminRouter.post('/users/:id/password', userManager, (0, errorHandler_1.asyncHandler)(users.resetPassword));
 exports.adminRouter.delete('/users/:id', userManager, (0, errorHandler_1.asyncHandler)(users.remove));
 exports.adminRouter.get('/users/logins', userManager, (0, errorHandler_1.asyncHandler)(users.loginLog)); // ประวัติการเข้าสู่ระบบ
+exports.adminRouter.get('/users/export/:kind', userManager, (0, errorHandler_1.asyncHandler)(users.exportCsv)); // ส่งออก CSV: users · audit · logins
+exports.adminRouter.get('/users/policy', userManager, (0, errorHandler_1.asyncHandler)(users.getPolicy)); // นโยบายบัญชี (ระงับเมื่อไม่ใช้งานนาน)
+exports.adminRouter.put('/users/policy', userManager, (0, errorHandler_1.asyncHandler)(users.setPolicy));
 exports.adminRouter.post('/users/:id/unlock', userManager, (0, errorHandler_1.asyncHandler)(users.unlock)); // ปลดล็อกบัญชี
 exports.adminRouter.post('/users/:id/revoke-sessions', userManager, (0, errorHandler_1.asyncHandler)(users.revokeSessions)); // ออกจากระบบทุกเครื่อง
 // แบบสอบถาม: แก้คำถาม · สรุปผล · รายงาน PDF · ล้างคำตอบ
@@ -84,21 +89,21 @@ exports.adminRouter.put('/news/:id', (0, errorHandler_1.asyncHandler)(async (req
 exports.adminRouter.delete('/news/:id', (0, errorHandler_1.asyncHandler)(async (req, res) => { const r = await newsService.adminRemove(req.params.id); await bust(); return respond.ok(res, r); }));
 exports.adminRouter.get('/exhibitions', (0, errorHandler_1.asyncHandler)(admin.listExhibitions));
 exports.adminRouter.patch('/exhibitions/:id', (0, errorHandler_1.asyncHandler)(admin.setPublished));
-exports.adminRouter.get('/ai-settings', (0, errorHandler_1.asyncHandler)(admin.getAiSettings));
-exports.adminRouter.put('/ai-settings', (0, errorHandler_1.asyncHandler)(admin.updateAiSettings));
-exports.adminRouter.post('/ai-settings/test', (0, errorHandler_1.asyncHandler)(admin.testAi));
-exports.adminRouter.post('/ai-settings/models', (0, errorHandler_1.asyncHandler)(admin.listModels));
+exports.adminRouter.get('/ai-settings', superOnly, (0, errorHandler_1.asyncHandler)(admin.getAiSettings));
+exports.adminRouter.put('/ai-settings', superOnly, (0, errorHandler_1.asyncHandler)(admin.updateAiSettings));
+exports.adminRouter.post('/ai-settings/test', superOnly, (0, errorHandler_1.asyncHandler)(admin.testAi));
+exports.adminRouter.post('/ai-settings/models', superOnly, (0, errorHandler_1.asyncHandler)(admin.listModels));
 // แหล่งความรู้ของ AI
-exports.adminRouter.get('/knowledge-sources', (0, errorHandler_1.asyncHandler)(admin.listSources));
-exports.adminRouter.post('/knowledge-sources/url', (0, errorHandler_1.asyncHandler)(admin.addSourceUrl));
-exports.adminRouter.post('/knowledge-sources/upload', express_1.default.raw({ type: () => true, limit: '16mb' }), (0, errorHandler_1.asyncHandler)(admin.uploadSource));
-exports.adminRouter.post('/knowledge-sources/scan-folder', (0, errorHandler_1.asyncHandler)(admin.scanSourcesFolder));
-exports.adminRouter.post('/knowledge-sources/search', (0, errorHandler_1.asyncHandler)(admin.searchSources));
-exports.adminRouter.post('/knowledge-sources/:id/refresh', (0, errorHandler_1.asyncHandler)(admin.refreshSource));
-exports.adminRouter.get('/knowledge-sources/:id/preview', (0, errorHandler_1.asyncHandler)(admin.previewSource));
-exports.adminRouter.patch('/knowledge-sources/:id', (0, errorHandler_1.asyncHandler)(admin.updateSource));
-exports.adminRouter.delete('/knowledge-sources/:id', (0, errorHandler_1.asyncHandler)(admin.deleteSource));
-exports.adminRouter.post('/ai-settings/web-test', (0, errorHandler_1.asyncHandler)(admin.testWebSearch));
+exports.adminRouter.get('/knowledge-sources', superOnly, (0, errorHandler_1.asyncHandler)(admin.listSources));
+exports.adminRouter.post('/knowledge-sources/url', superOnly, (0, errorHandler_1.asyncHandler)(admin.addSourceUrl));
+exports.adminRouter.post('/knowledge-sources/upload', superOnly, express_1.default.raw({ type: () => true, limit: '16mb' }), (0, errorHandler_1.asyncHandler)(admin.uploadSource));
+exports.adminRouter.post('/knowledge-sources/scan-folder', superOnly, (0, errorHandler_1.asyncHandler)(admin.scanSourcesFolder));
+exports.adminRouter.post('/knowledge-sources/search', superOnly, (0, errorHandler_1.asyncHandler)(admin.searchSources));
+exports.adminRouter.post('/knowledge-sources/:id/refresh', superOnly, (0, errorHandler_1.asyncHandler)(admin.refreshSource));
+exports.adminRouter.get('/knowledge-sources/:id/preview', superOnly, (0, errorHandler_1.asyncHandler)(admin.previewSource));
+exports.adminRouter.patch('/knowledge-sources/:id', superOnly, (0, errorHandler_1.asyncHandler)(admin.updateSource));
+exports.adminRouter.delete('/knowledge-sources/:id', superOnly, (0, errorHandler_1.asyncHandler)(admin.deleteSource));
+exports.adminRouter.post('/ai-settings/web-test', superOnly, (0, errorHandler_1.asyncHandler)(admin.testWebSearch));
 // นับผู้เข้าชม
 exports.adminRouter.get('/visits/summary', (0, errorHandler_1.asyncHandler)(admin.visitsSummary));
 exports.adminRouter.post('/visits/adjust', (0, errorHandler_1.asyncHandler)(admin.visitsAdjust));

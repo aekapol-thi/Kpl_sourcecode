@@ -14,6 +14,10 @@ exports.listAudit = listAudit;
 exports.unlockUser = unlockUser;
 exports.revokeSessions = revokeSessions;
 exports.listLogins = listLogins;
+exports.exportCsv = exportCsv;
+exports.getPolicy = getPolicy;
+exports.setPolicy = setPolicy;
+exports.suspendInactive = suspendInactive;
 const node_crypto_1 = require("node:crypto");
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const db_1 = require("../config/db");
@@ -251,7 +255,7 @@ async function revokeSessions(actor, id) {
 /** ประวัติการเข้าสู่ระบบ (สำเร็จ/ล้มเหลว) — admin ไม่เห็นรายการของบัญชี superadmin */
 async function listLogins(actor, opts = {}) {
     assertManager(actor);
-    const limit = Math.min(500, Math.max(1, Number(opts.limit) || 100));
+    const limit = Math.min(opts.max ?? 500, Math.max(1, Number(opts.limit) || 100));
     const q = (0, db_1.db)('admin_login_log').orderBy('created_at', 'desc').limit(limit);
     if (opts.userId)
         q.where({ user_id: opts.userId });
@@ -270,6 +274,147 @@ async function listLogins(actor, opts = {}) {
         user_agent: r.user_agent,
         created_at: r.created_at,
     }));
+}
+// ---------------------------------------------------------------------------
+// ส่งออก CSV (รายชื่อผู้ใช้ · ประวัติการจัดการผู้ใช้ · ประวัติการเข้าสู่ระบบ)
+// ---------------------------------------------------------------------------
+const ACTION_TH = {
+    'user.create': 'สร้างผู้ใช้',
+    'user.update': 'แก้ไขผู้ใช้',
+    'user.delete': 'ลบผู้ใช้',
+    'user.reset_password': 'รีเซ็ตรหัสผ่านให้',
+    'user.change_own_password': 'เปลี่ยนรหัสผ่านของตนเอง',
+    'user.unlock': 'ปลดล็อกบัญชี',
+    'user.revoke_sessions': 'สั่งออกจากระบบทุกเครื่อง',
+    'user.auto_suspend': 'ระงับอัตโนมัติ (ไม่ได้ใช้งานนาน)',
+    'policy.update': 'แก้นโยบายบัญชี',
+};
+const LOGIN_TH = {
+    ok: 'สำเร็จ',
+    ok_must_change: 'สำเร็จ (ต้องตั้งรหัสใหม่)',
+    wrong_password: 'รหัสผ่านผิด',
+    locked: 'บัญชีถูกล็อกอยู่',
+    locked_now: 'รหัสผิดครบ 5 ครั้ง ล็อก 15 นาที',
+    unknown_email: 'ไม่มีอีเมลนี้ในระบบ',
+    inactive: 'บัญชีถูกระงับ',
+};
+/** ค่าในเซลล์ CSV: ใส่เครื่องหมายคำพูดเมื่อจำเป็น และกันสูตร Excel (=, +, -, @) ที่อาจถูกฝังมากับข้อมูล */
+function cell(v) {
+    if (v === null || v === undefined)
+        return '';
+    let s = v instanceof Date ? v.toISOString() : String(v);
+    if (/^[=+\-@\t\r]/.test(s))
+        s = `'${s}`;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+const iso = (d) => (d ? new Date(d).toISOString().replace('T', ' ').slice(0, 19) : '');
+function toCsv(header, rows) {
+    // BOM ให้ Excel อ่านภาษาไทยถูกต้อง · ขึ้นบรรทัดแบบ CRLF
+    return '﻿' + [header, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
+}
+async function exportCsv(actor, kind) {
+    assertManager(actor);
+    const stamp = new Date().toISOString().slice(0, 10);
+    if (kind === 'users') {
+        const users = await listUsers(actor);
+        return {
+            filename: `users-${stamp}.csv`,
+            csv: toCsv(['อีเมล', 'ชื่อที่แสดง', 'บทบาท', 'สถานะ', 'ล็อกอยู่ถึง', 'ต้องตั้งรหัสใหม่', 'รหัสผิดติดกัน', 'เข้าสู่ระบบล่าสุด (UTC)', 'สร้างเมื่อ (UTC)'], users.map((u) => [
+                u.email,
+                u.display_name ?? '',
+                u.role_label,
+                u.is_active ? 'ใช้งาน' : 'ระงับ',
+                iso(u.locked_until),
+                u.must_change_password ? 'ใช่' : '',
+                u.failed_login_count || '',
+                iso(u.last_login_at),
+                iso(u.created_at),
+            ])),
+        };
+    }
+    if (kind === 'audit') {
+        const q = (0, db_1.db)('admin_audit_log').orderBy('created_at', 'desc').limit(10000);
+        if (actor.role !== 'superadmin') {
+            q.where((b) => b.whereNull('actor_role').orWhereNot('actor_role', 'superadmin'));
+            q.where((b) => b.whereNull('target_role').orWhereNot('target_role', 'superadmin'));
+        }
+        const rows = await q;
+        return {
+            filename: `user-audit-${stamp}.csv`,
+            csv: toCsv(['เวลา (UTC)', 'ผู้ดำเนินการ', 'การกระทำ', 'ผู้ใช้ที่ถูกจัดการ', 'รายละเอียด'], rows.map((r) => [
+                iso(r.created_at),
+                r.actor_email ?? 'ระบบ',
+                ACTION_TH[r.action] ?? r.action,
+                r.target_email ?? '',
+                r.detail ?? '',
+            ])),
+        };
+    }
+    if (kind === 'logins') {
+        const rows = await listLogins(actor, { limit: 10000, max: 10000 });
+        return {
+            filename: `login-history-${stamp}.csv`,
+            csv: toCsv(['เวลา (UTC)', 'อีเมล', 'ผล', 'รายละเอียด', 'IP', 'เบราว์เซอร์ (User-Agent)'], rows.map((r) => [
+                iso(r.created_at),
+                r.email ?? '',
+                r.success ? 'สำเร็จ' : 'ไม่สำเร็จ',
+                LOGIN_TH[r.reason] ?? r.reason ?? '',
+                r.ip ?? '',
+                r.user_agent ?? '',
+            ])),
+        };
+    }
+    throw (0, response_1.BadRequest)('ประเภทไฟล์ส่งออกไม่ถูกต้อง (users · audit · logins)');
+}
+// ---------------------------------------------------------------------------
+// นโยบายบัญชี: ระงับบัญชีที่ไม่ได้เข้าสู่ระบบนานเกิน N วันอัตโนมัติ (0 = ปิด)
+//  - ไม่ระงับ Superadmin (กันระบบไม่มีผู้ดูแลสูงสุดเหลือ)
+//  - บัญชีที่ยังไม่เคยเข้าสู่ระบบ นับจากวันที่สร้าง
+// ---------------------------------------------------------------------------
+const POLICY_KEY = 'users.inactive_days';
+const INACTIVE_CHOICES = [0, 30, 60, 90, 180, 365];
+async function readInactiveDays() {
+    try {
+        const row = await (0, db_1.db)('app_settings').where({ key: POLICY_KEY }).first('value');
+        const n = Number(row ? JSON.parse(row.value) : 0);
+        return INACTIVE_CHOICES.includes(n) ? n : 0;
+    }
+    catch {
+        return 0;
+    }
+}
+async function getPolicy(actor) {
+    assertManager(actor);
+    return { inactive_days: await readInactiveDays(), choices: INACTIVE_CHOICES };
+}
+async function setPolicy(actor, input) {
+    assertManager(actor);
+    const n = Number(input?.inactive_days);
+    if (!INACTIVE_CHOICES.includes(n))
+        throw (0, response_1.BadRequest)(`จำนวนวันต้องเป็น ${INACTIVE_CHOICES.join(' / ')} (0 = ปิด)`);
+    await db_1.db.transaction(async (trx) => {
+        await trx('app_settings').where({ key: POLICY_KEY }).del();
+        await trx('app_settings').insert({ key: POLICY_KEY, value: JSON.stringify(n), updated_at: new Date() });
+    });
+    await audit(actor, 'policy.update', null, { inactive_days: n });
+    const suspended = n ? await suspendInactive() : [];
+    return { inactive_days: n, choices: INACTIVE_CHOICES, suspended: suspended.length };
+}
+/** ระงับบัญชีที่ไม่ได้ใช้งานเกินกำหนด — เรียกตอนเริ่มบริการ ทุก 6 ชั่วโมง และเมื่อแก้นโยบาย คืนรายการอีเมลที่ถูกระงับ */
+async function suspendInactive(now = new Date()) {
+    const days = await readInactiveDays();
+    if (!days)
+        return [];
+    const cutoff = new Date(now.getTime() - days * 86400000);
+    const rows = await (0, db_1.db)('users')
+        .where({ is_active: true })
+        .whereIn('role', roles.STAFF_DB_ROLES.filter((r) => roles.roleKey(r) !== 'superadmin'))
+        .where((b) => b.where('last_login_at', '<', cutoff).orWhere((c) => c.whereNull('last_login_at').where('created_at', '<', cutoff)));
+    for (const row of rows) {
+        await (0, db_1.db)('users').where({ id: row.id }).update({ is_active: false, updated_at: new Date() });
+        await audit(null, 'user.auto_suspend', row, { inactive_days: days, last_login_at: row.last_login_at ?? null });
+    }
+    return rows.map((r) => r.email);
 }
 function safeJson(s) {
     try {

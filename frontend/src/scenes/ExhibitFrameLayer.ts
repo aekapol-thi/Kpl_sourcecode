@@ -258,7 +258,9 @@ export class ExhibitFrameLayer {
         if (isFree(ex)) {
           const i = freeList.indexOf(ex);
           const wall = walls[0]; // หันหน้าไปทางใต้ (+z) เหมือนบอร์ดผนังหลัง
-          const base = new THREE.Vector3(room.position_x + (i - (freeList.length - 1) / 2) * 3.4, 0, room.position_z - 0.4);
+          // ห้องต้อนรับมีแท่นพระบรมฉายาลักษณ์ 3 มิติตรงกลาง: กางบอร์ดออกสองข้างแท่น
+          const spacing = /zone-intro/.test(room.slug) ? 5.0 : 3.4;
+          const base = new THREE.Vector3(room.position_x + (i - (freeList.length - 1) / 2) * spacing, 0, room.position_z - 0.4);
           this.addStandee(ex, base, wall, slot.maxWidth, slot.fixedWidth, false, slot.centerY);
           continue;
         }

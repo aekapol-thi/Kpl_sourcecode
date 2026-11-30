@@ -3,6 +3,7 @@ import type { Room } from '@/types';
 import { addGalleryDecor, ARCH_W } from './galleryDecor';
 import { buildFloorStairs, hasStairsUp } from './floorStairs';
 import { wrapBalanced } from './textWrap';
+import { buildEntranceStatue } from './entranceStatue';
 import { buildFlora } from './gardenFlora';
 
 /**
@@ -697,6 +698,8 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   // เอฟเฟกต์เฉพาะโซน: ห้องต้อนรับ (ป้ายใหญ่ + กลีบดอกไม้ลอย) และสวนดอกไม้ (สระบัว กล้วยไม้ กลีบดอกไม้)
   const ticks: Array<(dt: number) => void> = [];
   if (/zone-intro/.test(room.slug)) {
+    // แท่นพระบรมฉายาลักษณ์เสมือน 3 มิติ กลางห้องต้อนรับ
+    root.add(buildEntranceStatue(room));
     if (!open[0]) root.add(introPlate(room, H)); // ผนังหลังที่ไม่มีประตูโค้งเท่านั้น
     const p = petalField(w, d, H, 70, cx, cz);
     root.add(p.points);

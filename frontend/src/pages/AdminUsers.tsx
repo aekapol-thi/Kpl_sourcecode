@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { adminApi, type AdminUser, type AuditEntry, type ManagedUser, type StaffRole } from '@/services/adminApi';
+import { adminApi, type AdminUser, type AuditEntry, type LoginEntry, type ManagedUser, type StaffRole } from '@/services/adminApi';
 
 /** คำอธิบายบทบาท (ตรงกับกฎที่บังคับที่เซิร์ฟเวอร์ — userRoles.js) */
 export const ROLE_INFO: Record<StaffRole, { label: string; desc: string }> = {
@@ -20,7 +20,30 @@ const ACTION_LABEL: Record<string, string> = {
   'user.delete': 'ลบผู้ใช้',
   'user.reset_password': 'รีเซ็ตรหัสผ่านให้',
   'user.change_own_password': 'เปลี่ยนรหัสผ่านของตนเอง',
+  'user.unlock': 'ปลดล็อกบัญชี',
+  'user.revoke_sessions': 'สั่งออกจากระบบทุกเครื่อง',
 };
+
+/** ผลการเข้าสู่ระบบ (admin_login_log.reason) */
+const LOGIN_REASON: Record<string, string> = {
+  ok: 'สำเร็จ',
+  ok_must_change: 'สำเร็จ (ต้องตั้งรหัสใหม่)',
+  wrong_password: 'รหัสผ่านผิด',
+  locked: 'บัญชีถูกล็อกอยู่',
+  locked_now: 'รหัสผิดครบ 5 ครั้ง → ล็อก 15 นาที',
+  unknown_email: 'ไม่มีอีเมลนี้ในระบบ',
+  inactive: 'บัญชีถูกระงับ',
+};
+
+/** ย่อ User-Agent ให้อ่านง่าย: เบราว์เซอร์ · ระบบปฏิบัติการ */
+function shortAgent(ua: string | null): string {
+  if (!ua) return '—';
+  const b = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'อื่น ๆ';
+  const os = /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Mac OS/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : '';
+  return os ? `${b} · ${os}` : b;
+}
+
+const isLocked = (u: ManagedUser) => Boolean(u.locked_until && new Date(u.locked_until).getTime() > Date.now());
 const describe = (e: AuditEntry) => {
   const d = e.detail;
   if (!d) return '';
@@ -93,7 +116,7 @@ function PasswordField({ value, onChange, label = 'รหัสผ่าน', au
 }
 
 /** เปลี่ยนรหัสผ่านของตัวเอง — ใช้ได้ทุกบทบาท (เรียกจากโปรไฟล์ในแถบเมนูซ้าย) */
-export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
+export function ChangePasswordModal({ onClose, onChanged }: { onClose: () => void; onChanged?: (u: AdminUser) => void }) {
   const [cur, setCur] = useState('');
   const [next, setNext] = useState('');
   const [again, setAgain] = useState('');
@@ -107,7 +130,8 @@ export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
     if (next !== again) return setError('รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน');
     setBusy(true);
     try {
-      await adminApi.changeMyPassword(cur, next);
+      const u = await adminApi.changeMyPassword(cur, next);
+      if (u) onChanged?.(u);
       setDone(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
@@ -153,17 +177,75 @@ export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
   );
 }
 
+/**
+ * หน้าบังคับตั้งรหัสผ่านใหม่ (เข้าสู่ระบบครั้งแรก หรือหลังผู้ดูแลรีเซ็ตรหัสให้)
+ * — ใช้เมนูอื่นไม่ได้จนกว่าจะตั้งรหัสใหม่ (เซิร์ฟเวอร์บังคับซ้ำด้วย MUST_CHANGE_PASSWORD)
+ */
+export function ForcePasswordChange({ user, onDone, onLogout }: { user: AdminUser; onDone: (u: AdminUser) => void; onLogout: () => void }) {
+  const [cur, setCur] = useState('');
+  const [next, setNext] = useState('');
+  const [again, setAgain] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (next !== again) return setError('รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน');
+    setBusy(true);
+    try {
+      const u = await adminApi.changeMyPassword(cur, next);
+      onDone(u ?? { ...user, must_change_password: false });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
+      setBusy(false);
+    }
+  };
+
+  return (
+    <main className="admin admin-center">
+      <form className="admin-card usr-force" onSubmit={submit}>
+        <h1>ตั้งรหัสผ่านใหม่</h1>
+        <p className="admin-hint-left">
+          บัญชี <b>{user.email}</b> ใช้รหัสผ่านที่ผู้ดูแลตั้งให้ กรุณาตั้งรหัสผ่านของคุณเองก่อนเริ่มใช้งาน (ผู้ดูแลจะไม่ทราบรหัสใหม่นี้)
+        </p>
+        {error && <div className="admin-alert admin-alert-error">{error}</div>}
+        <label className="admin-field">
+          <span>รหัสผ่านที่ได้รับจากผู้ดูแล</span>
+          <input type="password" value={cur} onChange={(e) => setCur(e.target.value)} autoComplete="current-password" required autoFocus />
+        </label>
+        <PasswordField value={next} onChange={setNext} label="รหัสผ่านใหม่ของคุณ" />
+        <label className="admin-field">
+          <span>ยืนยันรหัสผ่านใหม่</span>
+          <input type="password" value={again} onChange={(e) => setAgain(e.target.value)} autoComplete="new-password" required />
+        </label>
+        <div className="usr-actions">
+          <button type="button" className="admin-btn admin-btn-ghost" onClick={onLogout}>
+            ออกจากระบบ
+          </button>
+          <button type="submit" className="admin-btn admin-btn-primary" disabled={busy}>
+            {busy ? 'กำลังบันทึก…' : 'ตั้งรหัสผ่านและเข้าใช้งาน'}
+          </button>
+        </div>
+      </form>
+    </main>
+  );
+}
+
 type Dialog =
   | { kind: 'create' }
   | { kind: 'edit'; user: ManagedUser }
   | { kind: 'password'; user: ManagedUser }
   | { kind: 'delete'; user: ManagedUser }
+  | { kind: 'revoke'; user: ManagedUser }
   | null;
 
 /** หน้า "ผู้ใช้งาน" (superadmin / admin เท่านั้น) */
 export function UsersPanel({ me }: { me: AdminUser }) {
   const [users, setUsers] = useState<ManagedUser[] | null>(null);
   const [audit, setAudit] = useState<AuditEntry[]>([]);
+  const [logins, setLogins] = useState<LoginEntry[]>([]);
+  const [failedOnly, setFailedOnly] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -183,6 +265,13 @@ export function UsersPanel({ me }: { me: AdminUser }) {
       .catch(() => undefined);
   }, []);
   useEffect(load, [load]);
+  const loadLogins = useCallback(() => {
+    adminApi
+      .listLogins({ failedOnly })
+      .then(setLogins)
+      .catch(() => undefined);
+  }, [failedOnly]);
+  useEffect(loadLogins, [loadLogins]);
   useEffect(() => () => window.clearTimeout(noticeTimer.current), []);
 
   const done = (msg: string) => {
@@ -191,7 +280,17 @@ export function UsersPanel({ me }: { me: AdminUser }) {
     window.clearTimeout(noticeTimer.current);
     noticeTimer.current = window.setTimeout(() => setNotice(null), 5000);
     load();
+    loadLogins();
   };
+  const unlock = async (u: ManagedUser) => {
+    try {
+      await adminApi.unlockUser(u.id);
+      done(`ปลดล็อกบัญชี ${u.email} แล้ว — เข้าสู่ระบบได้ทันที`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'ปลดล็อกไม่สำเร็จ');
+    }
+  };
+  const lockedCount = users?.filter(isLocked).length ?? 0;
 
   const active = users?.filter((u) => u.is_active).length ?? 0;
 
@@ -205,6 +304,11 @@ export function UsersPanel({ me }: { me: AdminUser }) {
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}
       {notice && <div className="admin-alert admin-alert-success">{notice}</div>}
+      {lockedCount > 0 && (
+        <div className="admin-alert admin-alert-error">
+          มีบัญชีถูกล็อก {lockedCount} บัญชี จากการใส่รหัสผ่านผิดหลายครั้ง — ตรวจประวัติการเข้าสู่ระบบด้านล่าง แล้วกด “ปลดล็อก” ถ้าเป็นเจ้าของบัญชีจริง
+        </div>
+      )}
 
       <div className="usr-roles">
         {(['admin', 'editor'] as StaffRole[]).map((r) => (
@@ -255,12 +359,29 @@ export function UsersPanel({ me }: { me: AdminUser }) {
                         <span className={`usr-pill r-${u.role}`}>{u.role_label}</span>
                       </td>
                       <td>
-                        <span className={`admin-pill ${u.is_active ? 'is-ok' : 'is-warn'}`}>{u.is_active ? 'ใช้งาน' : 'ระงับ'}</span>
+                        <div className="usr-status">
+                          <span className={`admin-pill ${u.is_active ? 'is-ok' : 'is-warn'}`}>{u.is_active ? 'ใช้งาน' : 'ระงับ'}</span>
+                          {isLocked(u) && (
+                            <span className="admin-pill is-err" title={`ล็อกถึง ${fmtTime(u.locked_until ?? null)}`}>
+                              ล็อกถึง {new Date(u.locked_until as string).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}
+                            </span>
+                          )}
+                          {u.must_change_password && <span className="admin-pill is-info">รอตั้งรหัสใหม่</span>}
+                          {!isLocked(u) && (u.failed_login_count ?? 0) > 0 && <small className="usr-fail">รหัสผิด {u.failed_login_count} ครั้ง</small>}
+                        </div>
                       </td>
                       <td>{fmtTime(u.last_login_at)}</td>
                       <td className="dsh-act usr-btns">
+                        {isLocked(u) && (
+                          <button type="button" className="dsh-link usr-unlock" onClick={() => void unlock(u)}>
+                            ปลดล็อก
+                          </button>
+                        )}
                         <button type="button" className="dsh-link" onClick={() => setDialog({ kind: 'edit', user: u })}>
                           แก้ไข
+                        </button>
+                        <button type="button" className="dsh-link" onClick={() => setDialog({ kind: 'revoke', user: u })} title="ออกจากระบบทุกเครื่องทันที">
+                          ออกทุกเครื่อง
                         </button>
                         {!self && (
                           <>
@@ -276,6 +397,48 @@ export function UsersPanel({ me }: { me: AdminUser }) {
                     </tr>
                   );
                 })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <div className="dsh-card">
+        <header>
+          <h3>ประวัติการเข้าสู่ระบบ</h3>
+          <label className="usr-check usr-filter">
+            <input type="checkbox" checked={failedOnly} onChange={(e) => setFailedOnly(e.target.checked)} />
+            <span>เฉพาะที่ไม่สำเร็จ</span>
+          </label>
+        </header>
+        {logins.length === 0 ? (
+          <p className="dsh-muted">ยังไม่มีรายการ</p>
+        ) : (
+          <div className="dsh-table-wrap">
+            <table className="dsh-table usr-logins">
+              <thead>
+                <tr>
+                  <th>เวลา</th>
+                  <th>อีเมล</th>
+                  <th>ผล</th>
+                  <th>IP</th>
+                  <th>เบราว์เซอร์</th>
+                </tr>
+              </thead>
+              <tbody>
+                {logins.map((l) => (
+                  <tr key={l.id} className={l.success ? '' : 'is-fail'}>
+                    <td>{fmtTime(l.created_at)}</td>
+                    <td>{l.email ?? '—'}</td>
+                    <td>
+                      <span className={`admin-pill ${l.success ? 'is-ok' : l.reason?.startsWith('locked') ? 'is-err' : 'is-warn'}`}>
+                        {LOGIN_REASON[l.reason ?? ''] ?? (l.success ? 'สำเร็จ' : 'ไม่สำเร็จ')}
+                      </span>
+                    </td>
+                    <td className="usr-mono">{l.ip ?? '—'}</td>
+                    <td title={l.user_agent ?? ''}>{shortAgent(l.user_agent)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -308,6 +471,7 @@ export function UsersPanel({ me }: { me: AdminUser }) {
       {dialog?.kind === 'edit' && <EditDialog me={me} user={dialog.user} onClose={() => setDialog(null)} onDone={done} />}
       {dialog?.kind === 'password' && <ResetDialog user={dialog.user} onClose={() => setDialog(null)} onDone={done} />}
       {dialog?.kind === 'delete' && <DeleteDialog user={dialog.user} onClose={() => setDialog(null)} onDone={done} />}
+      {dialog?.kind === 'revoke' && <RevokeDialog user={dialog.user} self={dialog.user.id === me.id} onClose={() => setDialog(null)} onDone={done} />}
     </div>
   );
 }
@@ -342,7 +506,7 @@ function CreateDialog({ me, onClose, onDone }: { me: AdminUser; onClose: () => v
     setError(null);
     try {
       await adminApi.createUser({ email, display_name: name || undefined, password, role });
-      onDone(`เพิ่มผู้ใช้ ${email} แล้ว — แจ้งรหัสผ่านให้ผู้ใช้ด้วยตนเอง (ระบบไม่ส่งอีเมล)`);
+      onDone(`เพิ่มผู้ใช้ ${email} แล้ว — แจ้งรหัสผ่านเริ่มต้นให้ผู้ใช้ด้วยตนเอง (ระบบไม่ส่งอีเมล) ผู้ใช้ต้องตั้งรหัสใหม่เมื่อเข้าสู่ระบบครั้งแรก`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'เพิ่มผู้ใช้ไม่สำเร็จ');
       setBusy(false);
@@ -363,6 +527,7 @@ function CreateDialog({ me, onClose, onDone }: { me: AdminUser; onClose: () => v
         </label>
         <RoleSelect value={role} onChange={setRole} options={options} />
         <PasswordField value={password} onChange={setPassword} label="รหัสผ่านเริ่มต้น" />
+        <small className="admin-hint-left">ผู้ใช้ต้องเปลี่ยนรหัสผ่านนี้เป็นของตัวเองเมื่อเข้าสู่ระบบครั้งแรก</small>
         <div className="usr-actions">
           <button type="button" className="admin-btn admin-btn-ghost" onClick={onClose}>
             ยกเลิก
@@ -440,7 +605,7 @@ function ResetDialog({ user, onClose, onDone }: { user: ManagedUser; onClose: ()
     setError(null);
     try {
       await adminApi.resetUserPassword(user.id, password);
-      onDone(`ตั้งรหัสผ่านใหม่ให้ ${user.email} แล้ว — ผู้ใช้ถูกออกจากระบบ แจ้งรหัสผ่านใหม่ให้ผู้ใช้ด้วยตนเอง`);
+      onDone(`ตั้งรหัสผ่านชั่วคราวให้ ${user.email} แล้ว — ผู้ใช้ถูกออกจากระบบและบัญชีถูกปลดล็อก แจ้งรหัสให้ผู้ใช้ด้วยตนเอง ผู้ใช้ต้องตั้งรหัสใหม่เมื่อเข้าสู่ระบบ`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'รีเซ็ตรหัสผ่านไม่สำเร็จ');
       setBusy(false);
@@ -451,7 +616,8 @@ function ResetDialog({ user, onClose, onDone }: { user: ManagedUser; onClose: ()
     <Modal title={`รีเซ็ตรหัสผ่าน · ${user.email}`} onClose={onClose}>
       <form className="usr-form" onSubmit={submit}>
         {error && <div className="admin-alert admin-alert-error">{error}</div>}
-        <PasswordField value={password} onChange={setPassword} label="รหัสผ่านใหม่" />
+        <PasswordField value={password} onChange={setPassword} label="รหัสผ่านชั่วคราว" />
+        <small className="admin-hint-left">ผู้ใช้ต้องเปลี่ยนรหัสนี้เป็นของตัวเองเมื่อเข้าสู่ระบบครั้งถัดไป</small>
         <div className="usr-actions">
           <button type="button" className="admin-btn admin-btn-ghost" onClick={onClose}>
             ยกเลิก
@@ -461,6 +627,42 @@ function ResetDialog({ user, onClose, onDone }: { user: ManagedUser; onClose: ()
           </button>
         </div>
       </form>
+    </Modal>
+  );
+}
+
+function RevokeDialog({ user, self, onClose, onDone }: { user: ManagedUser; self: boolean; onClose: () => void; onDone: (msg: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const go = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await adminApi.revokeSessions(user.id);
+      onDone(self ? 'ออกจากระบบเครื่องอื่นทั้งหมดของคุณแล้ว (เครื่องนี้ใช้งานต่อได้)' : `${user.email} ถูกออกจากระบบทุกเครื่องแล้ว`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'ดำเนินการไม่สำเร็จ');
+      setBusy(false);
+    }
+  };
+  return (
+    <Modal title="ออกจากระบบทุกเครื่อง" onClose={onClose}>
+      <div className="usr-form">
+        {error && <div className="admin-alert admin-alert-error">{error}</div>}
+        <p>
+          {self
+            ? 'ออกจากระบบบัญชีของคุณบนเครื่องอื่นทั้งหมดทันที เครื่องนี้ยังใช้งานต่อได้ เหมาะเมื่อลืมออกจากระบบที่เครื่องอื่น'
+            : `ออกจากระบบ ${user.display_name || user.email} ทุกเครื่องทันที รหัสผ่านไม่เปลี่ยน ผู้ใช้เข้าสู่ระบบใหม่ได้ตามปกติ — ถ้าสงสัยว่ารหัสรั่ว ให้ใช้ “รีเซ็ตรหัส” หรือระงับบัญชีแทน`}
+        </p>
+        <div className="usr-actions">
+          <button type="button" className="admin-btn admin-btn-ghost" onClick={onClose}>
+            ยกเลิก
+          </button>
+          <button type="button" className="admin-btn admin-btn-primary" onClick={go} disabled={busy}>
+            {busy ? 'กำลังดำเนินการ…' : 'ออกจากระบบทุกเครื่อง'}
+          </button>
+        </div>
+      </div>
     </Modal>
   );
 }

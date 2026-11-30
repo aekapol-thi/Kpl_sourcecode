@@ -17,7 +17,7 @@ import { RoomsPanel } from './AdminRooms';
 import { HomePanel } from './AdminHome';
 import { SurveyPanel } from './AdminSurvey';
 import { DashboardPanel, type AdminTab, type HealthInfo } from './AdminDashboard';
-import { ChangePasswordModal, UsersPanel, canManageUsers } from './AdminUsers';
+import { ChangePasswordModal, ForcePasswordChange, UsersPanel, canManageUsers } from './AdminUsers';
 import { NewsPanel } from './AdminNews';
 import '@/styles/admin.css';
 import '@/styles/admin-vuexy.css';
@@ -181,6 +181,18 @@ export function AdminPage() {
   }
 
   if (!user) return <LoginView onLogin={setUser} />;
+  // บัญชีที่ผู้ดูแลสร้าง/รีเซ็ตรหัสให้: ต้องตั้งรหัสผ่านของตัวเองก่อนเข้าเมนูอื่น
+  if (user.must_change_password)
+    return (
+      <ForcePasswordChange
+        user={user}
+        onDone={setUser}
+        onLogout={() => {
+          adminApi.logout();
+          setUser(null);
+        }}
+      />
+    );
 
   return (
     <main className={`admin ad-shell${collapsed ? ' is-collapsed' : ''}${mobileOpen ? ' is-mobile-open' : ''}`}>
@@ -357,7 +369,7 @@ export function AdminPage() {
           </section>
         </div>
       </div>
-      {pwOpen && <ChangePasswordModal onClose={() => setPwOpen(false)} />}
+      {pwOpen && <ChangePasswordModal onClose={() => setPwOpen(false)} onChanged={setUser} />}
     </main>
   );
 }

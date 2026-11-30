@@ -11,6 +11,9 @@ exports.resetPassword = resetPassword;
 exports.deleteUser = deleteUser;
 exports.changeOwnPassword = changeOwnPassword;
 exports.listAudit = listAudit;
+exports.unlockUser = unlockUser;
+exports.revokeSessions = revokeSessions;
+exports.listLogins = listLogins;
 const node_crypto_1 = require("node:crypto");
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const db_1 = require("../config/db");
@@ -53,6 +56,10 @@ function present(row) {
         is_active: Boolean(row.is_active),
         last_login_at: row.last_login_at ?? null,
         created_at: row.created_at ?? null,
+        // ล็อกอยู่ = เวลาปลดล็อกยังไม่ถึง
+        locked_until: row.locked_until && new Date(row.locked_until).getTime() > Date.now() ? row.locked_until : null,
+        failed_login_count: Number(row.failed_login_count) || 0,
+        must_change_password: Boolean(row.must_change_password),
     };
 }
 async function audit(actor, action, target, detail) {
@@ -112,6 +119,7 @@ async function createUser(actor, input) {
         display_name: input.display_name?.trim() || null,
         role: roles.toDbRole(input.role),
         is_active: true,
+        must_change_password: true, // ผู้ใช้ต้องตั้งรหัสผ่านของตัวเองเมื่อเข้าสู่ระบบครั้งแรก
     };
     await (0, db_1.db)('users').insert(row);
     await audit(actor, 'user.create', row, { role: input.role });
@@ -163,7 +171,13 @@ async function resetPassword(actor, id, newPassword) {
         throw (0, response_1.BadRequest)(pwErr);
     await (0, db_1.db)('users')
         .where({ id })
-        .update({ password_hash: await bcryptjs_1.default.hash(newPassword, BCRYPT_COST), updated_at: new Date() });
+        .update({
+        password_hash: await bcryptjs_1.default.hash(newPassword, BCRYPT_COST),
+        must_change_password: true, // ผู้ถูกรีเซ็ตต้องตั้งรหัสใหม่เอง ผู้ดูแลจึงไม่รู้รหัสที่ใช้จริง
+        failed_login_count: 0,
+        locked_until: null,
+        updated_at: new Date(),
+    });
     await audit(actor, 'user.reset_password', target);
     return { ok: true };
 }
@@ -189,9 +203,10 @@ async function changeOwnPassword(actor, current, next) {
     if (await bcryptjs_1.default.compare(next, row.password_hash))
         throw (0, response_1.BadRequest)('รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านเดิม');
     const hash = await bcryptjs_1.default.hash(next, BCRYPT_COST);
-    await (0, db_1.db)('users').where({ id: row.id }).update({ password_hash: hash, updated_at: new Date() });
+    await (0, db_1.db)('users').where({ id: row.id }).update({ password_hash: hash, must_change_password: false, updated_at: new Date() });
     await audit(actor, 'user.change_own_password', row);
-    return { token: adminAuth.issueToken({ ...row, password_hash: hash }) };
+    const fresh = { ...row, password_hash: hash, must_change_password: false };
+    return { token: adminAuth.issueToken(fresh), user: adminAuth.present(fresh) };
 }
 /** ประวัติการจัดการผู้ใช้ — admin ไม่เห็นรายการที่เกี่ยวกับ superadmin */
 async function listAudit(actor, limit = 50) {
@@ -208,6 +223,51 @@ async function listAudit(actor, limit = 50) {
         action: r.action,
         target_email: r.target_email,
         detail: r.detail ? safeJson(r.detail) : null,
+        created_at: r.created_at,
+    }));
+}
+/** ปลดล็อกบัญชีที่ถูกล็อกจากการใส่รหัสผิดหลายครั้ง */
+async function unlockUser(actor, id) {
+    assertManager(actor);
+    const target = await findVisible(actor, id);
+    await (0, db_1.db)('users').where({ id }).update({ locked_until: null, failed_login_count: 0, updated_at: new Date() });
+    await audit(actor, 'user.unlock', target);
+    return present(await (0, db_1.db)('users').where({ id }).first());
+}
+/**
+ * ออกจากระบบทุกเครื่อง: เพิ่ม session_version → โทเค็นทุกใบของบัญชีนี้ใช้ไม่ได้ทันที (ไม่ต้องเปลี่ยนรหัสผ่าน)
+ * สั่งกับบัญชีตัวเองได้ด้วย — คืนโทเค็นใหม่ให้เครื่องที่สั่งใช้งานต่อ
+ */
+async function revokeSessions(actor, id) {
+    assertManager(actor);
+    const target = await findVisible(actor, id);
+    const next = (Number(target.session_version) || 0) + 1;
+    await (0, db_1.db)('users').where({ id }).update({ session_version: next, updated_at: new Date() });
+    await audit(actor, 'user.revoke_sessions', target);
+    if (target.id === actor.id)
+        return { ok: true, token: adminAuth.issueToken({ ...target, session_version: next }) };
+    return { ok: true };
+}
+/** ประวัติการเข้าสู่ระบบ (สำเร็จ/ล้มเหลว) — admin ไม่เห็นรายการของบัญชี superadmin */
+async function listLogins(actor, opts = {}) {
+    assertManager(actor);
+    const limit = Math.min(500, Math.max(1, Number(opts.limit) || 100));
+    const q = (0, db_1.db)('admin_login_log').orderBy('created_at', 'desc').limit(limit);
+    if (opts.userId)
+        q.where({ user_id: opts.userId });
+    if (opts.failedOnly)
+        q.where({ success: false });
+    if (actor.role !== 'superadmin')
+        q.where((b) => b.whereNull('user_role').orWhereNot('user_role', 'superadmin'));
+    const rows = await q;
+    return rows.map((r) => ({
+        id: r.id,
+        user_id: r.user_id,
+        email: r.email,
+        success: Boolean(r.success),
+        reason: r.reason,
+        ip: r.ip,
+        user_agent: r.user_agent,
         created_at: r.created_at,
     }));
 }

@@ -3712,3 +3712,53 @@
 .as-stats > *:nth-child(4) strong {
   color: var(--a-gold-light);
 }
+
+/* ---------- User Management: ล็อกบัญชี · รอตั้งรหัสใหม่ · ประวัติการเข้าสู่ระบบ ---------- */
+.admin-pill.is-err {
+  color: #b42318;
+  border-color: rgba(217, 45, 32, 0.4);
+  background: rgba(217, 45, 32, 0.08);
+}
+.admin-pill.is-info {
+  color: #6b21a8;
+  border-color: rgba(126, 34, 206, 0.35);
+  background: rgba(126, 34, 206, 0.08);
+}
+.usr-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.usr-fail {
+  color: var(--ax-t3);
+  font-size: 0.78rem;
+}
+.dsh-link.usr-unlock {
+  color: #b42318;
+  font-weight: 700;
+}
+.usr-filter {
+  margin-left: auto;
+  font-size: 0.85rem;
+  align-items: center;
+}
+.usr-filter input {
+  margin-top: 0;
+}
+.usr-logins tr.is-fail td {
+  background: rgba(239, 68, 68, 0.05);
+}
+.usr-mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.82rem;
+}
+.usr-force {
+  width: min(460px, calc(100vw - 32px));
+  display: grid;
+  gap: 0.9rem;
+}
+.usr-force h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}

@@ -65,6 +65,9 @@ exports.adminRouter.get('/users/audit', userManager, (0, errorHandler_1.asyncHan
 exports.adminRouter.patch('/users/:id', userManager, (0, errorHandler_1.asyncHandler)(users.update));
 exports.adminRouter.post('/users/:id/password', userManager, (0, errorHandler_1.asyncHandler)(users.resetPassword));
 exports.adminRouter.delete('/users/:id', userManager, (0, errorHandler_1.asyncHandler)(users.remove));
+exports.adminRouter.get('/users/logins', userManager, (0, errorHandler_1.asyncHandler)(users.loginLog)); // ประวัติการเข้าสู่ระบบ
+exports.adminRouter.post('/users/:id/unlock', userManager, (0, errorHandler_1.asyncHandler)(users.unlock)); // ปลดล็อกบัญชี
+exports.adminRouter.post('/users/:id/revoke-sessions', userManager, (0, errorHandler_1.asyncHandler)(users.revokeSessions)); // ออกจากระบบทุกเครื่อง
 // แบบสอบถาม: แก้คำถาม · สรุปผล · รายงาน PDF · ล้างคำตอบ
 exports.adminRouter.get('/survey', (0, errorHandler_1.asyncHandler)(surveyCtl.getSurvey));
 exports.adminRouter.put('/survey', (0, errorHandler_1.asyncHandler)(surveyCtl.saveSurvey));

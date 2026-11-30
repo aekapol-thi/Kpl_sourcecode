@@ -14,6 +14,13 @@ async function requireAdmin(req, _res, next) {
         if (!admin)
             return next(new response_1.AppError(401, 'UNAUTHORIZED', 'กรุณาเข้าสู่ระบบผู้ดูแลอีกครั้ง'));
         req.admin = admin;
+        // บัญชีที่ผู้ดูแลสร้าง/รีเซ็ตรหัสให้: ต้องตั้งรหัสผ่านใหม่ก่อน — ระหว่างนี้ใช้ได้เฉพาะดูข้อมูลตัวเองและเปลี่ยนรหัสผ่าน
+        if (admin.must_change_password) {
+            const path = req.path.replace(/\/+$/, '');
+            const allowed = (req.method === 'GET' && path === '/me') || (req.method === 'POST' && path === '/me/password');
+            if (!allowed)
+                return next(new response_1.AppError(403, 'MUST_CHANGE_PASSWORD', 'กรุณาตั้งรหัสผ่านใหม่ก่อนใช้งานระบบ'));
+        }
         next();
     }
     catch (err) {

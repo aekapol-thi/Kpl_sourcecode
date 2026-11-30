@@ -37,10 +37,24 @@ app.get('/api/admin/news', (_q, r) =>
 app.get('/api/admin/users', (_q, r) =>
   ok(r, [
     { id: '1', email: 'admin@kpi.go.th', display_name: 'ผู้ดูแลระบบ', role: 'superadmin', role_label: 'Superadmin', is_active: true, last_login_at: now, created_at: now },
-    { id: '2', email: 'adm@kpi.go.th', display_name: 'เจ้าหน้าที่', role: 'admin', role_label: 'Administrator', is_active: true, last_login_at: null, created_at: now },
-    { id: '3', email: 'ed@kpi.go.th', display_name: 'บรรณาธิการ', role: 'editor', role_label: 'Editor', is_active: false, last_login_at: null, created_at: now },
+    { id: '2', email: 'adm@kpi.go.th', display_name: 'เจ้าหน้าที่', role: 'admin', role_label: 'Administrator', is_active: true, last_login_at: null, created_at: now, locked_until: new Date(Date.now() + 9 * 60000).toISOString(), failed_login_count: 0, must_change_password: false },
+    { id: '3', email: 'ed@kpi.go.th', display_name: 'บรรณาธิการ', role: 'editor', role_label: 'Editor', is_active: true, last_login_at: null, created_at: now, must_change_password: true, failed_login_count: 2 },
   ]));
 app.get('/api/admin/users/audit', (_q, r) => ok(r, []));
+// ความปลอดภัยของบัญชี: ประวัติการเข้าสู่ระบบ · ปลดล็อก · ออกจากระบบทุกเครื่อง
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36';
+app.get('/api/admin/users/logins', (q, r) => {
+  const rows = [
+    { id: 'l1', user_id: '1', email: 'admin@kpi.go.th', success: true, reason: 'ok', ip: '203.150.10.4', user_agent: UA, created_at: now },
+    { id: 'l2', user_id: '2', email: 'adm@kpi.go.th', success: false, reason: 'locked_now', ip: '49.228.7.12', user_agent: 'Mozilla/5.0 (Linux; Android 14) Chrome/129.0 Mobile', created_at: now },
+    { id: 'l3', user_id: '2', email: 'adm@kpi.go.th', success: false, reason: 'wrong_password', ip: '49.228.7.12', user_agent: 'Mozilla/5.0 (Linux; Android 14) Chrome/129.0 Mobile', created_at: now },
+    { id: 'l4', user_id: null, email: 'test@test.com', success: false, reason: 'unknown_email', ip: '185.220.101.3', user_agent: 'python-requests/2.31', created_at: now },
+    { id: 'l5', user_id: '3', email: 'ed@kpi.go.th', success: true, reason: 'ok_must_change', ip: '203.150.10.9', user_agent: 'Mozilla/5.0 (Macintosh; Mac OS X 14) Safari/605.1', created_at: now },
+  ];
+  ok(r, q.query.failed === '1' ? rows.filter((x) => !x.success) : rows);
+});
+app.post('/api/admin/users/:id/unlock', (_q, r) => ok(r, {}));
+app.post('/api/admin/users/:id/revoke-sessions', (_q, r) => ok(r, { ok: true }));
 
 const l3 = (th) => ({ th, en: th + ' (EN)', zh: th + ' (中)' });
 app.get('/api/admin/knowledge-sources', (_q, r) => ok(r, { folder: 'C:/app/knowledge-sources', extensions: ['.pdf', '.docx', '.txt'], sources: [

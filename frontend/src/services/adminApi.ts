@@ -13,6 +13,8 @@ export interface AdminUser {
   display_name: string | null;
   role?: StaffRole | null;
   role_label?: string | null;
+  /** ต้องตั้งรหัสผ่านใหม่ก่อนใช้งาน (บัญชีที่ผู้ดูแลสร้าง/รีเซ็ตรหัสให้) */
+  must_change_password?: boolean;
 }
 
 export interface ManagedUser {
@@ -24,6 +26,23 @@ export interface ManagedUser {
   is_active: boolean;
   last_login_at: string | null;
   created_at: string | null;
+  /** ล็อกอยู่จนถึงเวลานี้ (null = ไม่ล็อก) */
+  locked_until?: string | null;
+  failed_login_count?: number;
+  must_change_password?: boolean;
+}
+
+/** ประวัติการเข้าสู่ระบบ 1 ครั้ง */
+export interface LoginEntry {
+  id: string;
+  user_id: string | null;
+  email: string | null;
+  success: boolean;
+  /** ok · ok_must_change · wrong_password · locked · locked_now · unknown_email · inactive */
+  reason: string | null;
+  ip: string | null;
+  user_agent: string | null;
+  created_at: string;
 }
 
 export interface AuditEntry {
@@ -480,10 +499,23 @@ export const adminApi = {
   deleteUser: (id: string) => call<{ ok: boolean }>(http.delete(`/users/${id}`)),
   listAudit: () => call<AuditEntry[]>(http.get('/users/audit', { params: { limit: 40 } })),
   /** เปลี่ยนรหัสผ่านของตัวเอง (ทุกบทบาท) — เซิร์ฟเวอร์ออกโทเค็นใหม่ให้ใช้งานต่อได้ */
+  unlockUser: (id: string) => call<ManagedUser>(http.post(`/users/${id}/unlock`)),
+  /** ออกจากระบบทุกเครื่องของบัญชีนี้ — ถ้าเป็นบัญชีตัวเอง เซิร์ฟเวอร์ออกโทเค็นใหม่ให้เครื่องนี้ใช้ต่อ */
+  async revokeSessions(id: string) {
+    const r = await call<{ ok: boolean; token?: string }>(http.post(`/users/${id}/revoke-sessions`));
+    if (r.token) {
+      memoryToken = r.token;
+      tokenStore.set(r.token);
+    }
+    return r;
+  },
+  listLogins: (opts: { failedOnly?: boolean; userId?: string } = {}) =>
+    call<LoginEntry[]>(http.get('/users/logins', { params: { limit: 60, ...(opts.failedOnly ? { failed: '1' } : {}), ...(opts.userId ? { user_id: opts.userId } : {}) } })),
   async changeMyPassword(currentPassword: string, newPassword: string) {
-    const r = await call<{ token: string }>(http.post('/me/password', { current_password: currentPassword, new_password: newPassword }));
+    const r = await call<{ token: string; user?: AdminUser }>(http.post('/me/password', { current_password: currentPassword, new_password: newPassword }));
     memoryToken = r.token;
     tokenStore.set(r.token);
+    return r.user ?? null;
   },
   visitsAdjust: (mode: 'set_total' | 'add', value: number, note?: string) =>
     call<{ before: number; after: number; adjustment: number }>(

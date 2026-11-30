@@ -47,3 +47,14 @@ const changeMyPassword = async (req, res) => {
 exports.changeMyPassword = changeMyPassword;
 const auditLog = async (req, res) => (0, response_1.ok)(res, await users.listAudit(req.admin, Number(req.query.limit) || 50));
 exports.auditLog = auditLog;
+const unlock = async (req, res) => (0, response_1.ok)(res, await users.unlockUser(req.admin, idOf(req)));
+exports.unlock = unlock;
+const revokeSessions = async (req, res) => (0, response_1.ok)(res, await users.revokeSessions(req.admin, idOf(req)));
+exports.revokeSessions = revokeSessions;
+const loginLog = async (req, res) => {
+    const userId = req.query.user_id ? String(req.query.user_id) : undefined;
+    if (userId && !/^[0-9a-f-]{36}$/i.test(userId))
+        throw (0, response_1.BadRequest)('รหัสผู้ใช้ไม่ถูกต้อง');
+    return (0, response_1.ok)(res, await users.listLogins(req.admin, { limit: Number(req.query.limit) || 100, userId, failedOnly: req.query.failed === '1' }));
+};
+exports.loginLog = loginLog;

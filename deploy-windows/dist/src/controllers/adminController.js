@@ -54,7 +54,7 @@ const login = async (req, res) => {
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success)
         throw (0, response_1.BadRequest)('กรุณากรอกอีเมลและรหัสผ่าน');
-    const result = await adminAuth.login(parsed.data.email, parsed.data.password);
+    const result = await adminAuth.login(parsed.data.email, parsed.data.password, { ip: req.ip, userAgent: req.header('user-agent') });
     if (!result)
         throw new response_1.AppError(401, 'INVALID_CREDENTIALS', 'อีเมลหรือรหัสผ่านไม่ถูกต้อง');
     return (0, response_1.ok)(res, result);

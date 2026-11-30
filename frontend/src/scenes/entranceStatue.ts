@@ -136,10 +136,11 @@ export function buildEntranceStatue(room: Room): THREE.Group {
       [0.332, k, 0.006, 0.012],
       [-0.332, k, 0.006, 0.012],
     ] as const) {
-      if (k === 0 && pz > 0.3) continue; // ด้านหน้าตรงกลางเว้นให้ป้ายพระนาม
+      if (pz > 0.3) continue; // ด้านหน้ามีป้ายพระนาม — วางเส้นเฉพาะขอบซ้าย-ขวา (ด้านล่าง) ไม่ให้ทับป้าย
       box(brass, w, colH - 0.08, d, colY, px, pz);
     }
   }
+  for (const k of [-0.3, 0.3]) box(brass, 0.012, colH - 0.08, 0.006, colY, k, 0.332);
   // หัวเสา: บัวหงายวอลนัท + แถบทอง + แผ่นหินอ่อนบน
   box(brass, 0.7, 0.02, 0.7, PED_H - 0.19);
   box(walnut, 0.8, 0.09, 0.8, PED_H - 0.13);

@@ -3,6 +3,7 @@ import type { Room } from '@/types';
 import { addGalleryDecor, ARCH_W } from './galleryDecor';
 import { buildFloorStairs, hasStairsUp } from './floorStairs';
 import { wrapBalanced } from './textWrap';
+import { buildSignatureRelief } from './signatureRelief';
 import { buildEntranceStatue } from './entranceStatue';
 import { buildFlora } from './gardenFlora';
 
@@ -455,23 +456,21 @@ function introPlate(room: Room, H: number): THREE.Group {
     glow.addColorStop(1, '#f6dca0');
     ctx.shadowColor = 'rgba(0,0,0,0.55)';
     ctx.shadowBlur = 18;
-    ctx.fillStyle = '#f3d48f';
-    ctx.font = f(54);
-    ctx.fillText('เทิดพระเกียรติ', w / 2, 110);
+    // แถวบนสุดเว้นไว้ให้ลายพระหัตถ์ทองนูน (buildSignatureRelief) — ข้อความเลื่อนลง
     ctx.fillStyle = glow;
     ctx.font = f(128);
-    ctx.fillText('สมเด็จพระนางเจ้ารำไพพรรณี', w / 2, 270);
+    ctx.fillText('สมเด็จพระนางเจ้ารำไพพรรณี', w / 2, 330);
     ctx.font = f(78);
-    ctx.fillText('พระบรมราชินี ในรัชกาลที่ 7', w / 2, 375);
+    ctx.fillText('พระบรมราชินี ในรัชกาลที่ 7', w / 2, 430);
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#e9c27a';
-    ctx.fillRect(w / 2 - 260, 410, 520, 3);
+    ctx.fillRect(w / 2 - 260, 462, 520, 3);
     ctx.fillStyle = '#ffffff';
     ctx.font = f(44, 500);
-    ctx.fillText('Virtual Exhibition in Honour of Queen Rambhai Barni', w / 2, 480);
+    ctx.fillText('Virtual Exhibition in Honour of Queen Rambhai Barni', w / 2, 528);
     ctx.fillStyle = '#f3d48f';
     ctx.font = f(40, 500);
-    ctx.fillText('120 ปี พระราชสมภพ   ·   100 ปี สถาปนาพระบรมราชินี   ·   UNESCO 2026–2027', w / 2, 585);
+    ctx.fillText('120 ปี พระราชสมภพ   ·   100 ปี สถาปนาพระบรมราชินี   ·   UNESCO 2026–2027', w / 2, 625);
   });
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(W, Hh), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
   plate.position.set(0, 2.15, FACE + 0.03);
@@ -486,6 +485,10 @@ function introPlate(room: Room, H: number): THREE.Group {
   const haloMesh = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.35, Hh * 1.7), new THREE.MeshBasicMaterial({ map: halo, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
   haloMesh.position.set(0, 2.15, FACE + 0.015);
   g.add(haloMesh, plate);
+  // ลายพระหัตถ์สมเด็จพระนางเจ้ารำไพพรรณี ทองนูน กลางผนังหลัง เหนือพระนาม
+  const sig = buildSignatureRelief(1.85);
+  sig.position.set(0, 3.02, FACE + 0.035);
+  g.add(sig);
   g.position.set(room.position_x, 0, room.position_z - room.size_height / 2);
   void H;
   return g;

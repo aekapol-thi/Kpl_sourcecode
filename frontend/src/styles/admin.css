@@ -245,7 +245,7 @@
   border-style: dashed;
 }
 .admin-ex-banner {
-  background: url('/images/decor/old-city-hall.svg') center / 170% auto no-repeat,
+  background: url('/images/decor/thai-pattern.svg') center / 64px 64px,
     linear-gradient(135deg, #954366, #6e2a46);
 }
 .admin-ex.is-hidden .admin-ex-banner {

@@ -438,7 +438,7 @@ const aiTranslate = async (req, res) => {
     return (0, response_1.ok)(res, await aiTranslateSvc.translateTexts(parsed.data));
 };
 exports.aiTranslate = aiTranslate;
-// ---------- เนื้อหาหน้าแรก (ประวัติศาลากลางหลังเก่า) ----------
+// ---------- เนื้อหาหน้าแรก (พระราชประวัติ สมเด็จพระนางเจ้ารำไพพรรณี) ----------
 const getHomeHistory = async (_req, res) => (0, response_1.ok)(res, await homeContent.getHomeHistory());
 exports.getHomeHistory = getHomeHistory;
 const saveHomeHistory = async (req, res) => {

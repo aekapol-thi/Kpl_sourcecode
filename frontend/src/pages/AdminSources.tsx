@@ -187,7 +187,7 @@ export function SourcesPanel() {
               type="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://www.chiangrai.go.th/…"
+              placeholder="https://th.wikipedia.org/wiki/สมเด็จพระนางเจ้ารำไพพรรณี"
               required
             />
           </label>

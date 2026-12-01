@@ -158,7 +158,7 @@ async function searchWebDetailed(query, language, s, options = {}) {
         if (!firstMatch(text, terms))
             return false;
         // ถ้าคำถามมีประเด็นเฉพาะมากพอ ผลต้องพูดถึงประเด็นนั้นด้วย (ไม่ใช่แค่ชื่อจังหวัด)
-        // หน้าที่ชื่อเรื่องเป็นเรื่องเฉพาะในขอบเขตเอง (เช่น หน้า "พญามังราย") ถือว่าเกี่ยวข้อง
+        // หน้าที่ชื่อเรื่องเป็นเรื่องเฉพาะในขอบเขตเอง (เช่น หน้า "สวนบ้านแก้ว") ถือว่าเกี่ยวข้อง
         const titleHit = firstMatch(r.title, terms.filter((t) => !GENERIC_TERMS.has(t)));
         return Boolean(titleHit) || topic.length < 3 || (0, knowledgeService_1.wordCoverage)(topic, text) >= MIN_TOPIC_COVERAGE;
     });

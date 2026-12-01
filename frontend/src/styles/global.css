@@ -98,7 +98,7 @@ kbd {
   overflow-y: auto;
   overflow-x: hidden;
   padding: 2.5rem clamp(1rem, 6vw, 5rem) 4rem;
-  /* โทนม่วง-ทองให้เข้ากับบอร์ดนิทรรศการศาลากลางหลังเก่า */
+  /* โทนม่วง-ทองให้เข้ากับบอร์ดนิทรรศการ */
   background: radial-gradient(ellipse at 75% 0%, #954366 0%, transparent 60%),
     radial-gradient(ellipse at 0% 60%, #7f3855 0%, transparent 55%),
     linear-gradient(180deg, #6c2d47 0%, #5d263d 55%, #582137 100%);
@@ -155,7 +155,7 @@ kbd {
 .home-kranok-top {
   top: 0;
 }
-/* ภาพลายเส้นศาลากลางหลังเก่า ด้านหลังหัวเรื่อง */
+/* ลายไทยด้านหลังหัวเรื่อง */
 .home-hall {
   position: absolute;
   top: 3.5rem;
@@ -289,8 +289,7 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: url('/images/decor/old-city-hall.svg') center 70% / 120% auto no-repeat,
-    url('/images/decor/thai-pattern.svg') center / 64px 64px,
+  background: url('/images/decor/thai-pattern.svg') center / 64px 64px,
     linear-gradient(135deg, #954366, #6e2a46);
   border-bottom: 1px solid var(--border);
 }
@@ -2114,7 +2113,7 @@ kbd {
 }
 
 /* ====================================================================
-   หน้าแรก (concept: CONTENT + AR เข้าชม + ประวัติ) — ภาพลายเส้นศาลากลางหลังเก่าโปร่งแสงด้านหลัง
+   หน้าแรก (concept: CONTENT + AR เข้าชม + ประวัติ) — ลายไทยโปร่งแสงด้านหลัง
    ==================================================================== */
 .hm {
   --gold: #e18ca5;
@@ -2523,7 +2522,7 @@ kbd {
   text-decoration: underline;
 }
 
-/* ── ประวัติของศาลากลางหลังเก่า ────────────────── */
+/* ── พระราชประวัติ (หน้าแรก) ────────────────── */
 .hm-history {
   max-width: 78rem;
   margin: clamp(1.2rem, 2.4vw, 2rem) auto 0;
@@ -3694,7 +3693,7 @@ kbd {
 }
 
 
-/* ───────── หน้าแรกตามเทมเพลต (DESIGN.md: Lanna Royal Heritage) — โทนเขียว-ทอง ───────── */
+/* ───────── หน้าแรกตามเทมเพลต (DESIGN.md: Royal Heritage) — โทนเขียว-ทอง ───────── */
 .tp-header {
   position: sticky;
   /* ชดเชย padding-top 2.5rem ของ .home ให้แถบติดห่างขอบบนจอ 0.4rem */

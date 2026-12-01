@@ -15,7 +15,7 @@ interface Props {
 
 const touch = typeof window !== 'undefined' && 'ontouchstart' in window;
 
-/** "โถง 1 · ซุ้มโค้ง — ประวัติศาสตร์เมืองเชียงราย" → ["โถง 1 · ซุ้มโค้ง", "ประวัติศาสตร์เมืองเชียงราย"] */
+/** "โซน 1.1 · หม่อมเจ้าหญิงรำไพพรรณี — พระราชประวัติ" → ["โซน 1.1 · หม่อมเจ้าหญิงรำไพพรรณี", "พระราชประวัติ"] */
 function splitName(name: string): [string, string | null] {
   const [head, ...rest] = name.split(/\s+[—–-]\s+/);
   return [head, rest.length ? rest.join(' — ') : null];

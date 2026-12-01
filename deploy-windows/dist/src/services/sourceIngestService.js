@@ -224,7 +224,7 @@ async function fetchUrl(raw) {
             maxContentLength: exports.MAX_FILE_BYTES,
             validateStatus: (s) => s < 400 || (s >= 300 && s < 400),
             headers: {
-                'User-Agent': 'Mozilla/5.0 (compatible; ChiangRaiExhibitionBot/1.0; +knowledge-ingest)',
+                'User-Agent': 'Mozilla/5.0 (compatible; RambhaiVirtualExhibitionBot/1.0; +knowledge-ingest)',
                 Accept: 'text/html,application/xhtml+xml,application/pdf,text/plain;q=0.9,*/*;q=0.5',
             },
         }).catch((err) => {

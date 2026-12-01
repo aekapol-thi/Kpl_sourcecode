@@ -19,7 +19,7 @@ const fontsReady = Promise.race([
   Promise.all(
     ['400', '500', '600', '700'].flatMap((w) => [
       document.fonts.load(`${w} 24px "Bai Jamjuree"`, 'กขคABC'),
-      document.fonts.load(`${w} 24px "Bai Jamjuree"`, 'ศาลากลาง abc 123'),
+      document.fonts.load(`${w} 24px "Bai Jamjuree"`, 'รำไพพรรณี abc 123'),
     ])
   ).catch(() => undefined),
   new Promise((resolve) => setTimeout(resolve, 2500)),

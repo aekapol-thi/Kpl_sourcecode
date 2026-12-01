@@ -4,7 +4,6 @@ exports.syncState = void 0;
 exports.syncContent = syncContent;
 const logger_1 = require("../config/logger");
 const installService_1 = require("./installService");
-const chiangrai_1 = require("../content/chiangrai");
 const rambhai_1 = require("../content/rambhai");
 /** ฐานข้อมูลที่ติดตั้งจากเวอร์ชันแรก ยังมีนิทรรศการตัวอย่างชื่อ "สถาบันพระปกเกล้า" — เปลี่ยนชื่อให้ตรงกับชุดปัจจุบัน */
 async function renameLegacyDemo(knex) {

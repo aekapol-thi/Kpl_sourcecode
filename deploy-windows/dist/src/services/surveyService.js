@@ -229,9 +229,9 @@ exports.DEFAULT_SURVEY = {
             "id": "qjf6u",
             "type": "rating",
             "text": {
-                "th": "นิทรรศการช่วยให้ท่านมีความรู้ความเข้าใจเกี่ยวกับประวัติศาสตร์เมืองเชียงรายและศาลากลางจังหวัดเชียงรายหลังเก่าเพิ่มมากขึ้น",
-                "en": "This exhibition helps you gain greater knowledge and understanding of the history of Chiang Rai city and the old Chiang Rai City Hall.",
-                "zh": "本次展览帮助您进一步了解清莱市以及旧清莱府署的相关历史、增长相关知识。"
+                "th": "นิทรรศการช่วยให้ท่านมีความรู้ความเข้าใจเกี่ยวกับพระราชประวัติและพระราชกรณียกิจของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 เพิ่มมากขึ้น",
+                "en": "This exhibition helps you gain greater knowledge and understanding of the life and royal works of Her Majesty Queen Rambhai Barni, Queen of King Rama VII.",
+                "zh": "本次展览帮助您进一步了解拉玛七世王后兰拜·巴妮王后陛下的生平与王室功绩、增长相关知识。"
             },
             "required": true,
             "options": []

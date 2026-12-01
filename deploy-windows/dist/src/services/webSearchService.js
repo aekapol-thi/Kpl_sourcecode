@@ -48,7 +48,7 @@ async function wikipedia(query, language, limit) {
         .replace(/[?？!！]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim() || query;
-    // ภาษาของผู้ชมก่อน แล้วค่อยลองไทย/อังกฤษ (เนื้อหาเรื่องเชียงรายภาษาไทยมักครบกว่า)
+    // ภาษาของผู้ชมก่อน แล้วค่อยลองไทย/อังกฤษ (เนื้อหาเรื่องพระราชประวัติภาษาไทยมักครบกว่า)
     const langs = [...new Set([language, 'th', 'en'])];
     const out = [];
     for (const lang of langs) {

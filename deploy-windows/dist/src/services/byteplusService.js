@@ -75,7 +75,7 @@ function buildSystemPrompt(language, ctx, grounding = [], extraInstructions = ''
             lines.push(`[${block.label}]\n${block.content}`);
         }
         if (hasWeb) {
-            lines.push('Items labelled "Web:" come from public web pages and are NOT verified by the museum. Use them ONLY if they are really about the Old Chiang Rai City Hall, the exhibition topics, or Chiang Rai local history; ignore anything unrelated. ' +
+            lines.push('Items labelled "Web:" come from public web pages and are NOT verified by the museum. Use them ONLY if they are really about Queen Rambhai Barni, King Prajadhipok (Rama VII), King Prajadhipok\'s Institute, or the exhibition topics; ignore anything unrelated. ' +
                 `When you use a Web item, say briefly in ${LANG_NAME[language]} that the information comes from the web and may not be fully verified. Translate or summarise web text into ${LANG_NAME[language]}. If none of the Web items answers the question, say you do not have that information.`);
         }
         lines.push('--- END REFERENCE MATERIAL ---', '', `If the visitor's question cannot be answered from the reference material or the current room/exhibit above, politely say in ${LANG_NAME[language]} that this is outside what you know about the exhibition, and suggest asking staff — do NOT guess or use outside knowledge.`);

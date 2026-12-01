@@ -7,7 +7,8 @@ exports.updateAiSettings = updateAiSettings;
 const db_1 = require("../config/db");
 const config_1 = require("../config");
 const logger_1 = require("../config/logger");
-exports.DEFAULT_SCOPE_TERMS = 'เชียงราย\nchiang rai\nchiangrai\n清莱\nศาลากลางหลังเก่า\nศาลากลางจังหวัดเชียงราย\nold city hall\nพญามังราย\nมังราย\nmangrai\n孟莱\nล้านนา\nlanna\nเวียงกุมกาม\nwiang kum kam\nดอยทอง\nวัดงำเมือง\nวัดกลางเวียง';
+// คำบอกขอบเขต: คำถามต้องมีคำใดคำหนึ่งนี้ ผู้ช่วย AI จึงค้นเว็บเพิ่ม (แก้ได้ที่ Admin > ตั้งค่าผู้ช่วย AI)
+exports.DEFAULT_SCOPE_TERMS = 'รำไพพรรณี\nrambhai\nrambai\n兰芭\n兰帕\nพระบรมราชินี\nพระนางเจ้า\nqueen\n王后\nพระปกเกล้า\nประชาธิปก\nprajadhipok\nrama vii\nรัชกาลที่ 7\nรัชกาลที่ ๗\n拉玛七世\n巴差提勃\nสถาบันพระปกเกล้า\nking prajadhipok\nkpi\nสวัสดิวัตน์\nsvastivatana\nสวนบ้านแก้ว\nban kaeo\nจันทบุรี\nchanthaburi\n尖竹汶\nวังศุโขทัย\nsukhothai palace\nสละราชสมบัติ\nabdication';
 const DEFAULT_REFUSAL = {
     th: 'ขอบคุณสำหรับคำถามค่ะ แต่เรื่องนี้อยู่นอกเหนือข้อมูลของนิทรรศการนี้ ลองถามเกี่ยวกับชิ้นงาน ห้องจัดแสดง หรือประวัติศาสตร์ที่เกี่ยวข้องได้เลยค่ะ หรือสอบถามเจ้าหน้าที่เพิ่มเติมได้ค่ะ',
     en: "Thanks for asking — that's outside what I know about this exhibition. Feel free to ask about the exhibits, rooms, or related history, or check with our staff for anything else.",

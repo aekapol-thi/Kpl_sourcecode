@@ -9,7 +9,7 @@ exports.searchWeb = searchWeb;
 const axios_1 = __importDefault(require("axios"));
 const logger_1 = require("../config/logger");
 const knowledgeService_1 = require("./knowledgeService");
-const USER_AGENT = 'ChiangRaiExhibitionBot/1.0 (virtual exhibition guide; contact via site admin)';
+const USER_AGENT = 'RambhaiVirtualExhibitionBot/1.0 (virtual exhibition guide; contact via site admin)';
 const TIMEOUT_MS = 6_000;
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const CACHE_MAX = 200;
@@ -27,9 +27,9 @@ function topicWords(query, terms) {
         rest = rest.split(t).join(' ');
     return (0, knowledgeService_1.contentWords)(rest);
 }
-/** ชื่อกว้าง ๆ ที่พบในเรื่องเกี่ยวกับเชียงรายแทบทุกเรื่อง — ใช้เป็นหลักฐานว่าเรื่องตรงขอบเขตไม่ได้ลำพัง */
-const GENERIC_TERMS = new Set(['เชียงราย', 'chiang rai', 'chiangrai', '清莱']);
-/** ผลค้นต้องมีคำประเด็นของคำถามอย่างน้อยหนึ่งในสามส่วน — กันผลที่แค่เกี่ยวกับเชียงรายกว้าง ๆ */
+/** ชื่อกว้าง ๆ ที่พบในเรื่องของนิทรรศการนี้แทบทุกเรื่อง — ใช้เป็นหลักฐานว่าเรื่องตรงขอบเขตไม่ได้ลำพัง */
+const GENERIC_TERMS = new Set(['พระบรมราชินี', 'queen', 'รัชกาลที่ 7', 'rama vii', 'ประเทศไทย', 'thailand', 'สยาม', 'siam', '泰国']);
+/** ผลค้นต้องมีคำประเด็นของคำถามอย่างน้อยหนึ่งในสามส่วน — กันผลที่แค่เกี่ยวกับหัวข้อกว้าง ๆ */
 const MIN_TOPIC_COVERAGE = 0.34;
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n).trimEnd()}…` : s);
 const stripTags = (s) => s

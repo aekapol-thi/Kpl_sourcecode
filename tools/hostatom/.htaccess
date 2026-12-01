@@ -1,0 +1,7 @@
+# กันไว้อีกชั้น: ถ้า Apache เสิร์ฟโฟลเดอร์แอปตรง ๆ (ตั้ง Document Root ผิดเป็นโฟลเดอร์แอปแทน public)
+# ห้ามเปิดไฟล์สำคัญของระบบ — ปกติ Document Root ต้องเป็นโฟลเดอร์ public/ ไฟล์นี้จึงไม่มีผล
+# (Apache ใช้ไฟล์นี้กับโฟลเดอร์ย่อย public/ ด้วย จึงระบุชื่อไฟล์ให้แคบ — ห้ามกันไฟล์ .txt ทั้งหมด เพราะ public/version.txt ต้องเปิดได้)
+<FilesMatch "^(\.env.*|package(-lock)?\.json|app\.js|reinstall\.flag|install-allow\.txt|.*HostATOM\.txt)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(dist|node_modules|knowledge|knowledge-sources|install-ui|tmp|logs)(/|$)

@@ -144,17 +144,43 @@ const finishInstall = async (req, res) => {
     installService.consumeReinstallFlag();
     installService.consumeReinstallToken(tokenOf(req));
     (0, installGuard_1.invalidateInstallCache)();
-    // Windows Service (NSSM) ตั้งให้เริ่มใหม่เองเมื่อโปรเซสจบ — ให้ค่าใน .env มีผลโดยไม่ต้องกดเอง
-    if (process.env.AUTO_RESTART_AFTER_INSTALL === 'true')
+    // เริ่มแอปใหม่อัตโนมัติให้ค่าใน .env มีผลโดยไม่ต้องกดเอง:
+    //  - Windows Service (NSSM, AUTO_RESTART_AFTER_INSTALL=true) เริ่มใหม่เองเมื่อโปรเซสจบ
+    //  - Plesk / cPanel (Phusion Passenger เช่น Host ATOM) แตะ tmp/restart.txt แล้วจบโปรเซส — Passenger เปิดใหม่ในคำขอถัดไป
+    const passenger = isPassenger();
+    const autoRestart = process.env.AUTO_RESTART_AFTER_INSTALL === 'true' || passenger;
+    if (passenger)
+        touchPassengerRestart();
+    if (autoRestart)
         setTimeout(() => process.exit(0), 2000).unref();
     return (0, response_1.ok)(res, {
         completed: true,
-        message: process.env.AUTO_RESTART_AFTER_INSTALL === 'true'
+        message: autoRestart
             ? 'ติดตั้งเสร็จสมบูรณ์ — ระบบกำลังเริ่มใหม่อัตโนมัติ กรุณารอประมาณ 10 วินาทีแล้วเข้าสู่ระบบ'
-            : 'ติดตั้งเสร็จสมบูรณ์ — กรุณารีสตาร์ตบริการ (Windows Service) เพื่อให้ค่าที่ตั้งใหม่มีผล',
+            : 'ติดตั้งเสร็จสมบูรณ์ — กรุณารีสตาร์ตแอป (Windows Service หรือปุ่ม Restart App ใน Plesk) เพื่อให้ค่าที่ตั้งใหม่มีผล',
     });
 };
 exports.finishInstall = finishInstall;
+/** รันอยู่ใต้ Phusion Passenger (Plesk / cPanel "Setup Node.js App") หรือไม่ */
+function isPassenger() {
+    return Boolean(process.env.PASSENGER_APP_ENV || process.env.PASSENGER_BASE_URI || typeof globalThis.PhusionPassenger !== 'undefined');
+}
+/** แตะไฟล์ tmp/restart.txt — วิธีมาตรฐานสั่ง Passenger ให้เริ่มแอปใหม่ */
+function touchPassengerRestart() {
+    try {
+        const fs = require('node:fs');
+        const path = require('node:path');
+        const dir = path.join(process.cwd(), 'tmp');
+        fs.mkdirSync(dir, { recursive: true });
+        const file = path.join(dir, 'restart.txt');
+        const now = new Date();
+        fs.writeFileSync(file, now.toISOString());
+        fs.utimesSync(file, now, now);
+    }
+    catch {
+        /* เขียนไม่ได้ก็ไม่เป็นไร — การจบโปรเซสด้านล่างทำให้ Passenger เปิดแอปใหม่อยู่แล้ว */
+    }
+}
 const syncSchema = zod_1.z.object({
     email: zod_1.z.string().min(1),
     password: zod_1.z.string().min(1),

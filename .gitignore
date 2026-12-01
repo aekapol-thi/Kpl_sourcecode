@@ -15,3 +15,7 @@ coverage/
 !deploy-onefolder/**/dist/
 # ไฟล์ล็อกชั่วคราวของเครื่องมือ
 .claude/scheduled_tasks.lock
+
+# ชุดติดตั้งที่สร้างจากสคริปต์ (สร้างใหม่ได้ด้วย python tools/build_hostatom.py)
+deploy-hostatom/
+deploy-updates/

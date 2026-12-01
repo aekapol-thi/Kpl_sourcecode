@@ -526,13 +526,15 @@ export function plaqueTexture(titleTh: string, titleEn: string, lines: string[],
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(48,32,10,0.92)';
   ctx.font = `700 40px ${FONT}`;
-  wrapText(ctx, titleTh, W / 2, 112, W - 120, 46);
+  // หัวเรื่องยาวตัดเป็น 2 บรรทัดได้ — เลื่อนบรรทัดอังกฤษ/เส้นคั่น/เนื้อความตามบรรทัดสุดท้ายของหัวเรื่อง
+  const titleEnd = wrapText(ctx, titleTh, W / 2, 112, W - 120, 46);
   ctx.font = `italic 600 25px ${FONT}`;
-  ctx.fillText(titleEn, W / 2, 190);
-  ctx.fillRect(W / 2 - 60, 206, 120, 2.5);
+  ctx.fillText(titleEn, W / 2, titleEnd + 78);
+  ctx.fillRect(W / 2 - 60, titleEnd + 94, 120, 2.5);
   ctx.font = `500 28px ${FONT}`;
-  let y = 262;
-  for (const line of lines) y = wrapText(ctx, line, W / 2, y, W - 130, 36) + 14;
+  // บรรทัดถัดไปต้องห่างจาก baseline บรรทัดก่อนเท่าความสูงบรรทัด (เดิม +14 ทำให้ข้อความทับกัน)
+  let y = titleEnd + 150;
+  for (const line of lines) y = wrapText(ctx, line, W / 2, y, W - 130, 36) + 42;
   ctx.font = `500 21px ${FONT}`;
   ctx.fillStyle = 'rgba(60,42,14,0.8)';
   ctx.fillText(footer, W / 2, H - m - 40);

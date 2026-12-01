@@ -96,6 +96,8 @@ app.get('/api/exhibitions', (_q, r) => ok(r, pub));
 app.get('/api/exhibitions/:id/exhibits', (_q, r) => ok(r, exhibitsPub));
 app.get('/api/exhibitions/:id/hotspots', (_q, r) => ok(r, []));
 app.get('/api/exhibits/:id', (q, r) => { const e = exhibitsPub.find((x) => x.id === q.params.id) || exhibitsPub[0]; ok(r, { ...e, hotspots: [], related_exhibits: [] }); });
+// ทดสอบสไตล์ห้อง: /api/dev/style/r0/arched (gallery · arched · timber) — เปลี่ยนสไตล์ห้องในข้อมูลจำลอง
+app.get('/api/dev/style/:room/:style', (q, r) => { const rm = roomsPub.find((x) => x.id === q.params.room); if (rm) rm.room_style = q.params.style === 'gallery' ? null : q.params.style; ok(r, rm ?? null); });
 app.get('/api/exhibitions/:id', (q, r) => ok(r, { ...one, rooms: roomsPub, floors: [...new Set(roomsPub.map((r) => r.floor_level))].sort() }));
 app.get('/api/home/history', (_q, r) => ok(r, require('./history.json')));
 app.get('/api/visits/summary', (_q, r) => ok(r, { enabled: true, total: 5230 }));

@@ -8,13 +8,13 @@ const uuid_1 = require("uuid");
 const common_1 = require("./common");
 /**
  * นิทรรศการเสมือนจริง "เทิดพระเกียรติ สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7" ตาม TOR ข้อ 6
- * เป็นอาคาร 2 ชั้น เดินเป็นเส้นทางเดียวต่อเนื่อง (โถงเปิดโล่ง ไม่มีผนังกั้นระหว่างโซน):
+ * เป็นอาคารชั้นเดียว 5 โซน เดินเป็นเส้นทางเดียวต่อเนื่อง (โถงเปิดโล่ง ไม่มีผนังกั้นระหว่างโซน):
  *
- *   ชั้น 1  แนะนำโครงการ            (Rollup "แนะนำโครงการ" + พระฉายาลักษณ์)
- *           นิทรรศการที่ 1 "100 ปี สถาปนาบรมราชินี"      3 โซน (1.1 หม่อมเจ้าหญิงรำไพพรรณี · 1.2 พระมิ่งขวัญ · 1.3 สถาปนาพระบรมราชินี)
- *   ชั้น 2  นิทรรศการที่ 2 "ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ" 3 โซน (2.1 การศึกษา · 2.2 พัฒนาสังคม · 2.3 เสมอภาคทางเพศ)
- *           สวนดอกไม้รำไพพรรณี      (ความหมายดอกไม้ 6 ชนิดที่ตั้งพระนาม)
- *           มูลนิธิและพิพิธภัณฑ์     (ส่งท้าย)
+ *   แนะนำโครงการ            (Rollup "แนะนำโครงการ" + พระฉายาลักษณ์ + ลายพระหัตถ์)
+ *   นิทรรศการที่ 1 "100 ปี สถาปนาบรมราชินี"           บอร์ดใหญ่ 4 แผ่น + ภาพประกอบ
+ *   นิทรรศการที่ 2 "ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ" บอร์ดใหญ่ 4 แผ่น + ภาพประกอบ
+ *   สวนดอกไม้รำไพพรรณี      (ความหมายดอกไม้ 6 ชนิดที่ตั้งพระนาม)
+ *   มูลนิธิและพิพิธภัณฑ์     (ส่งท้าย)
  *
  * ภาพหลักคือ "บอร์ดจริง" ขนาด 2.25 × 3 ม. (ไฟล์ไทย/อังกฤษ ในโฟลเดอร์ images/exhibits/rambhai/boards) แสดงตามสัดส่วนจริง
  * ภาษาจีนใช้ภาพบอร์ดภาษาอังกฤษ ข้อความและภาพประกอบเพิ่มเติมของแต่ละบอร์ดมาจาก "บทนิทรรศการรัศมีรำไพ (ออนไลน์)" (rambhai.data.json)
@@ -22,7 +22,7 @@ const common_1 = require("./common");
  * เพิ่มเลขเวอร์ชันทุกครั้งที่แก้ไฟล์นี้หรือไฟล์ข้อมูล — contentSync จะนำเข้าใหม่ตอนเริ่มระบบ
  * (การนำเข้าใหม่จะเขียนทับชิ้นงานของนิทรรศการนี้ที่ Admin แก้ไว้)
  */
-exports.RAMBHAI_CONTENT_VERSION = 15;
+exports.RAMBHAI_CONTENT_VERSION = 23;
 exports.EXHIBITION_SLUG = 'rambhai-exhibition';
 /** นิทรรศการชุดเก่าที่ถูกรวมเข้ามาแล้ว — จะถูกย้ายข้อมูลอ้างอิงและลบทิ้งตอนนำเข้า (ตัวแรกที่พบจะถูกใช้ต่อ) */
 exports.LEGACY_SLUGS = [
@@ -32,6 +32,8 @@ exports.LEGACY_SLUGS = [
     'kpi-institute',
     'thai-democracy-rama7',
     'kpi-democracy',
+    // นิทรรศการแม่แบบเดิม (ศาลากลางหลังเก่า จังหวัดเชียงราย) ที่ค้างอยู่ในฐานข้อมูลของเว็บที่ติดตั้งจากแม่แบบ
+    'chiangrai-old-city-hall',
 ];
 exports.RAMBHAI_SLUGS = [exports.EXHIBITION_SLUG];
 const SOURCE = require('./rambhai.data.json').exhibitions;
@@ -110,7 +112,7 @@ const FLOWERS = [
     kind: 'flower',
 }));
 // ---------------------------------------------------------------------------------------------
-/** ประกอบนิทรรศการเดียว 9 โซน ชั้นเดียว (ไม่ต้องใช้ฐานข้อมูล — ทดสอบได้) */
+/** ประกอบนิทรรศการเดียว 5 โซน ชั้นเดียว (ไม่ต้องใช้ฐานข้อมูล — ทดสอบได้) */
 function buildExhibitionDef() {
     const C = 'rambhai-100-years-queen-consort';
     const U = 'rambhai-unesco-royal-works';
@@ -118,9 +120,10 @@ function buildExhibitionDef() {
     const GROUP2 = t('นิทรรศการที่ 2 · ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ', 'Exhibition 2 · UNESCO Honours Her Royal Works', '展览二 · 联合国教科文组织褒扬事迹');
     const zones = [
         {
+            // ห้องแสดงหลัก (ทางเข้า) กลางผัง: แนะนำโครงการ + พระฉายาลักษณ์ (ผนังหลัง) · มูลนิธิ/พิพิธภัณฑ์ (ผนังซ้าย-ขวา) · (ป้ายดอกไม้ 6 ป้ายอยู่ในห้องเกม)
             slug: 'zone-intro',
             floor: 2,
-            name: t('แนะนำโครงการ', 'Introduction', '项目介绍'),
+            name: t('ห้องแสดงหลัก · ทางเข้า', 'Main Hall · Entrance', '主展厅 · 入口'),
             group: t('ยินดีต้อนรับ', 'Welcome', '欢迎'),
             thumbnail: `${B}/portrait.webp`,
             boards: [
@@ -150,105 +153,91 @@ function buildExhibitionDef() {
                     wall: 0,
                     offset: 3.6,
                 },
+                // มูลนิธิ + พิพิธภัณฑ์ (เดิมโซนส่งท้าย) — ผนังซ้าย/ขวา ห่างประตูโค้งกลางผนัง
+                { ...hero(9, 'board-09', t('มูลนิธิ ประดิษฐ์-รำไพพรรณี', 'Pradit–Rambhai Barni Foundation', '巴迪·兰芭碧基金会'), []), wall: 1, offset: 3.0 },
+                { ...hero(10, 'board-10', t('พิพิธภัณฑ์พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว', 'King Prajadhipok Museum', '拉玛七世博物馆'), []), wall: 2, offset: 3.0 },
+                // ป้ายดอกไม้ 6 ป้าย: เป็นข้อมูลของหน้า "สวนดอกไม้" (ห้องแสดงหลักไม่แสดงบอร์ดในฉาก 3 มิติ)
+                ...FLOWERS.map((f, i) => ({ ...f, wall: 3, offset: [-3.6, -2.2, -0.9, 0.9, 2.2, 3.6][i] })),
             ],
         },
         {
-            slug: 'zone-1-1-mom-chao-rambhai',
-            floor: 2,
-            name: t('1.1 · หม่อมเจ้าหญิงรำไพพรรณี', '1.1 · Princess Rambhai Barni', '1.1 · 兰芭碧公主殿下'),
+            // นิทรรศการที่ 1 รวมเป็นห้องเดียว: ทรงพระเยาว์ → อภิเษกสมรส → สถาปนาพระบรมราชินีและเสด็จฯ ต่างแดน → พระบรมราชินีในรัชกาลที่ 7
+            slug: 'zone-1-100-years',
+            floor: 1,
+            name: t('นิทรรศการที่ 1 · 100 ปี สถาปนาบรมราชินี', 'Exhibition 1 · 100 Years of the Queen Consort’s Investiture', '展览一 · 百年王后册封'),
             group: GROUP1,
             thumbnail: `${PHOTO_DIR}/c1-01.webp`,
-            boards: [hero(1, 'board-01', t('หม่อมเจ้าหญิงรำไพพรรณี สวัสดิวัตน์', 'Her Serene Highness Princess Rambhai Barni Svastivatana', '兰芭碧·斯瓦斯迪瓦塔纳公主殿下'), docxBoards(C, 'zone-1-mom-chao-rambhai'))],
-        },
-        {
-            slug: 'zone-1-2-royal-wedding',
-            floor: 2,
-            name: t('1.2 · พระมิ่งขวัญ', '1.2 · The Cherished Consort', '1.2 · 王室珍爱'),
-            group: GROUP1,
-            thumbnail: `${PHOTO_DIR}/c1-13.webp`,
-            boards: [],
-        },
-        {
-            slug: 'zone-1-3-investiture',
-            floor: 2,
-            name: t('1.3 · สถาปนาพระบรมราชินีและเสด็จฯ ต่างแดน', '1.3 · The Investiture and Journeys Abroad', '1.3 · 册封王后与海外之行'),
-            group: GROUP1,
-            thumbnail: `${PHOTO_DIR}/c1-21.webp`,
             boards: [
+                hero(1, 'board-01', t('หม่อมเจ้าหญิงรำไพพรรณี สวัสดิวัตน์', 'Her Serene Highness Princess Rambhai Barni Svastivatana', '兰芭碧·斯瓦斯迪瓦塔纳公主殿下'), docxBoards(C, 'zone-1-mom-chao-rambhai')),
                 hero(2, 'board-02', t('สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี', 'Queen Rambhai Barni', '兰芭碧王后'), docxBoards(C, 'zone-3-queen-investiture', ['s31-investiture'])),
                 hero(3, 'board-03', t('เสด็จฯ เคียงคู่พระบารมี ณ ต่างแดน', 'Beside the King Abroad', '陪伴国王远赴海外'), docxBoards(C, 'zone-3-queen-investiture', ['s32a-singapore-java-bali', 's32b-indochina', 's32c-usa-canada-japan', 's32d-europe'])),
-            ],
-        },
-        {
-            slug: 'zone-1-4-queen-rama-vii',
-            floor: 1,
-            name: t('1.4 · พระบรมราชินีในรัชกาลที่ 7', '1.4 · Queen Consort of King Rama VII', '1.4 · 拉玛七世王后'),
-            group: GROUP1,
-            thumbnail: `${PHOTO_DIR}/c1-40.webp`,
-            boards: [
                 hero(4, 'board-04', t('สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'Queen Rambhai Barni, Queen Consort of King Rama VII', '拉玛七世王后兰芭碧'), docxBoards(C, 'zone-4-queen-of-rama-vii')),
             ],
         },
         {
-            slug: 'zone-2-1-education',
-            floor: 2,
-            name: t('2.1 · ยูเนสโกประกาศยกย่อง · พระราชกรณียกิจด้านการศึกษา', '2.1 · UNESCO’s Proclamation · Royal Works in Education', '2.1 · 教科文组织褒扬 · 教育事迹'),
+            // นิทรรศการที่ 2 รวมเป็นห้องเดียว: ยูเนสโกประกาศยกย่อง · การศึกษา · การพัฒนาสังคม · ความเสมอภาคทางเพศ
+            slug: 'zone-2-unesco',
+            floor: 1,
+            name: t('นิทรรศการที่ 2 · ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ', 'Exhibition 2 · UNESCO Honours Her Royal Works', '展览二 · 联合国教科文组织褒扬事迹'),
             group: GROUP2,
             thumbnail: `${PHOTO_DIR}/c2-05.webp`,
             boards: [
                 hero(5, 'board-05', t('ยูเนสโกประกาศยกย่อง สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'UNESCO Honours Queen Rambhai Barni', '联合国教科文组织褒扬兰芭碧王后'), docxBoards(U, 'zone-1-unesco-proclamation')),
                 hero(6, 'board-06', t('พระราชกรณียกิจด้านการศึกษา', 'Royal Works in Education', '教育事迹'), docxBoards(U, 'zone-2-education')),
+                hero(7, 'board-07', t('พระราชกรณียกิจด้านการพัฒนาสังคม', 'Royal Works in Social Development', '社会发展事迹'), docxBoards(U, 'zone-3-social-development')),
+                hero(8, 'board-08', t('พระราชกรณียกิจด้านสนับสนุนความเสมอภาคทางเพศ', 'Royal Works Supporting Gender Equality', '促进性别平等事迹'), docxBoards(U, 'zone-4-gender-equality')),
             ],
         },
         {
-            slug: 'zone-2-2-social-development',
-            floor: 2,
-            name: t('2.2 · พระราชกรณียกิจด้านการพัฒนาสังคม', '2.2 · Royal Works in Social Development', '2.2 · 社会发展事迹'),
-            group: GROUP2,
-            thumbnail: `${PHOTO_DIR}/c2-13.webp`,
-            boards: [hero(7, 'board-07', t('พระราชกรณียกิจด้านการพัฒนาสังคม', 'Royal Works in Social Development', '社会发展事迹'), docxBoards(U, 'zone-3-social-development'))],
-        },
-        {
-            slug: 'zone-2-3-gender-equality',
-            floor: 2,
-            name: t('2.3 · พระราชกรณียกิจด้านสนับสนุนความเสมอภาคทางเพศ', '2.3 · Royal Works Supporting Gender Equality', '2.3 · 促进性别平等事迹'),
-            group: GROUP2,
-            thumbnail: `${PHOTO_DIR}/c2-16.webp`,
-            boards: [hero(8, 'board-08', t('พระราชกรณียกิจด้านสนับสนุนความเสมอภาคทางเพศ', 'Royal Works Supporting Gender Equality', '促进性别平等事迹'), docxBoards(U, 'zone-4-gender-equality'))],
-        },
-        {
-            slug: 'zone-garden',
-            floor: 2,
-            name: t('สวนดอกไม้รำไพพรรณี', 'The Rambhai Barni Flower Garden', '兰芭碧花园'),
-            group: t('ความหมายดอกไม้ที่ตั้งพระนาม', 'Flowers named in her honour', '以王后之名命名的花'),
-            thumbnail: `${B}/flower-2-th.webp`,
-            boards: FLOWERS,
-        },
-        {
-            slug: 'zone-closing',
-            floor: 2,
-            name: t('มูลนิธิและพิพิธภัณฑ์', 'Foundation and Museum', '基金会与博物馆'),
-            group: t('ส่งท้าย', 'Closing', '尾声'),
-            thumbnail: `${B}/board-10-th.webp`,
+            // ห้องเกม (ใต้ห้องแสดงหลัก): โปสเตอร์เกม 2 เกม กดดูแล้วมีปุ่มไปเล่นเกมจริง
+            slug: 'zone-game',
+            floor: 1,
+            name: t('ห้องเกม', 'Game Room', '游戏室'),
+            group: t('เล่นและเรียนรู้', 'Play and learn', '玩与学'),
+            thumbnail: `${B}/game-match.webp`,
             boards: [
-                hero(9, 'board-09', t('มูลนิธิ ประดิษฐ์-รำไพพรรณี', 'Pradit–Rambhai Barni Foundation', '巴迪·兰芭碧基金会'), []),
-                hero(10, 'board-10', t('พิพิธภัณฑ์พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว', 'King Prajadhipok Museum', '拉玛七世博物馆'), []),
+                {
+                    slug: 'game-match',
+                    category: 'other',
+                    title: t('เกมจับคู่ทางประวัติศาสตร์', 'Historical Matching Game', '历史配对游戏'),
+                    description: t('จับคู่ภาพและเหตุการณ์สำคัญในพระราชประวัติ 3 ระดับ (ง่าย · ปานกลาง · ยาก) สะสมคะแนนและคอมโบ ติดอันดับ 10 อันดับแรก', 'Match photos with key events from her life across three levels. Build combos and reach the top 10 leaderboard.', '将照片与生平大事配对，共三个难度，累积连击分数，登上前十排行榜。'),
+                    images: [`${B}/game-match.webp`],
+                    imagesEn: null,
+                    width: 2.4,
+                    video: null,
+                    kind: 'hero',
+                    wall: 3,
+                    offset: -4.2,
+                },
+                {
+                    slug: 'game-quiz',
+                    category: 'other',
+                    title: t('เกมตอบคำถามประวัติศาสตร์', 'Historical Quiz', '历史问答'),
+                    description: t('ตอบคำถาม 8 ข้อจากพระราชประวัติและพระราชกรณียกิจ ข้อละ 20 วินาที ตอบถูกต่อเนื่องได้คะแนนพิเศษ ติดอันดับ 10 อันดับแรก', 'Answer 8 questions on her life and royal works, 20 seconds each. Streaks earn bonus points and a place in the top 10.', '回答8道关于生平与事迹的问题，每题20秒，连续答对有额外加分，登上前十排行榜。'),
+                    images: [`${B}/game-quiz.webp`],
+                    imagesEn: null,
+                    width: 2.4,
+                    video: null,
+                    kind: 'hero',
+                    wall: 3,
+                    offset: 4.2,
+                },
             ],
         },
     ];
-    // ชั้น 1 = แนะนำ + นิทรรศการที่ 1 (5 โซน) · ชั้น 2 = นิทรรศการที่ 2 + สวนดอกไม้ + ส่งท้าย (5 โซน) — ผังตัว L เหมือนกัน
-    const FLOOR1 = ['zone-intro', 'zone-1-1-mom-chao-rambhai', 'zone-1-2-royal-wedding', 'zone-1-3-investiture', 'zone-1-4-queen-rama-vii'];
+    // ชั้นเดียว 4 ห้อง ตามผังที่ลูกค้ากำหนด: [โซน 1 | ห้องแสดงหลัก (ทางเข้า) | โซน 2] แถวบน · ห้องเกมอยู่ใต้ห้องแสดงหลัก
     for (const z of zones) {
-        z.floor = FLOOR1.includes(z.slug) ? 1 : 2;
+        z.floor = 1;
         z.photos = PHOTOS.filter((p) => p.room === z.slug);
     }
     // กำหนดตำแหน่งบนผนังของทุกบอร์ดที่ยังไม่ระบุ: ผนังหลัง (0) เรียงเท่า ๆ กัน (บอร์ดใหญ่ 2.25 ม. เว้นช่องไฟให้โปร่ง)
     for (const z of zones) {
         const wide = z.boards.filter((b) => b.wall === undefined);
-        if (z.slug === 'zone-garden') {
-            // ป้ายดอกไม้ 6 ป้าย: ผนังหลัง 3 + ผนังขวา 3 ล้อมเกาะกลางสวน
-            const spots = [[0, -3.2], [0, 0], [0, 3.2], [2, -3.2], [2, 0], [2, 3.2]];
-            wide.forEach((b, i) => { b.wall = spots[i][0]; b.offset = spots[i][1]; });
+        if (z.slug === 'zone-1-100-years' || z.slug === 'zone-2-unesco') {
+            // ห้อง 10 × 15 ม.: บอร์ดใหญ่ 4 แผ่น = ผนังหลัง 2 · ผนังนอก 1 · ผนังที่มีประตู 1 (เว้นห่างประตูกลางผนัง)
+            const doorWall = z.slug === 'zone-1-100-years' ? 2 : 1;
+            const spots = [[0, -2.7], [0, 2.7], [doorWall === 2 ? 1 : 2, 0], [doorWall, 5]];
+            wide.forEach((b, i) => { b.wall = spots[i][0]; b.offset = spots[i][1]; b.free = true; });
             continue;
         }
         const gap = z.boards.some((b) => b.kind === 'hero') ? 5.0 : 4.5;
@@ -261,22 +250,22 @@ function buildExhibitionDef() {
         {
             slug: 'rambhai-full-tour',
             name: t(`ทัวร์ทั้งนิทรรศการ (${n} โซน)`, `Full exhibition tour (${n} zones)`, `完整展览导览（${n}个展区）`),
-            description: t('เดินชมตั้งแต่การแนะนำโครงการ นิทรรศการที่ 1 และ 2 ไปจนถึงสวนดอกไม้รำไพพรรณี มูลนิธิและพิพิธภัณฑ์', 'From the introduction through Exhibitions 1 and 2 to the Rambhai Barni Flower Garden, the Foundation and the Museum.', '从项目介绍、展览一与展览二，到兰芭碧花园、基金会与博物馆。'),
+            description: t('เริ่มที่ห้องแสดงหลัก (แนะนำโครงการ ดอกไม้รำไพพรรณี มูลนิธิและพิพิธภัณฑ์) แล้วชมนิทรรศการที่ 1 นิทรรศการที่ 2 และปิดท้ายด้วยห้องเกม', 'Start in the Main Hall (introduction, the Rambhai Barni flowers, the Foundation and the Museum), then Exhibitions 1 and 2, and finish in the Game Room.', '从主展厅（项目介绍、兰芭碧花卉、基金会与博物馆）出发，参观展览一与展览二，最后到游戏室。'),
             zoneIndexes: zones.map((_, k) => k),
             minutes: 30,
         },
         {
             slug: 'rambhai-100-years-tour',
-            name: t('นิทรรศการที่ 1 · 100 ปี สถาปนาบรมราชินี (4 โซน)', 'Exhibition 1 · 100 Years of the Queen Consort’s Investiture (4 zones)', '展览一 · 百年王后册封（4个展区）'),
+            name: t('นิทรรศการที่ 1 · 100 ปี สถาปนาบรมราชินี', 'Exhibition 1 · 100 Years of the Queen Consort’s Investiture', '展览一 · 百年王后册封'),
             description: t('เดินตามพระราชประวัติ ตั้งแต่ทรงพระเยาว์ วันอภิเษกสมรส จนถึงพิธีสถาปนาพระบรมราชินี', 'Follow her story from childhood and the royal wedding to the investiture as Queen Consort.', '跟随王后的生平：从童年、王室婚礼到册封王后。'),
-            zoneIndexes: [idx('zone-1-1-mom-chao-rambhai'), idx('zone-1-2-royal-wedding'), idx('zone-1-3-investiture'), idx('zone-1-4-queen-rama-vii')],
+            zoneIndexes: [idx('zone-1-100-years')],
             minutes: 15,
         },
         {
             slug: 'rambhai-unesco-tour',
-            name: t('นิทรรศการที่ 2 · ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ (3 โซน)', 'Exhibition 2 · UNESCO Honours Her Royal Works (3 zones)', '展览二 · 联合国教科文组织褒扬事迹（3个展区）'),
+            name: t('นิทรรศการที่ 2 · ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ', 'Exhibition 2 · UNESCO Honours Her Royal Works', '展览二 · 联合国教科文组织褒扬事迹'),
             description: t('พระราชกรณียกิจด้านการศึกษา การพัฒนาสังคม และความเสมอภาคทางเพศ ที่ยูเนสโกประกาศยกย่อง', 'The royal works in education, social development and gender equality honoured by UNESCO.', '联合国教科文组织褒扬的教育、社会发展与性别平等方面的事迹。'),
-            zoneIndexes: [idx('zone-2-1-education'), idx('zone-2-2-social-development'), idx('zone-2-3-gender-equality')],
+            zoneIndexes: [idx('zone-2-unesco')],
             minutes: 15,
         },
     ];
@@ -284,7 +273,7 @@ function buildExhibitionDef() {
         slug: exports.EXHIBITION_SLUG,
         createdAt: '2025-12-30T00:00:00Z',
         title: t('นิทรรศการเสมือนจริง เทิดพระเกียรติ สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7', 'Virtual Exhibition in Honour of Queen Rambhai Barni, Queen Consort of King Rama VII', '颂扬拉玛七世王后兰芭碧虚拟展览'),
-        description: t(`นิทรรศการเสมือนจริง 2 ชั้น ${n} โซน ${boardCount} ชิ้นงาน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ผ่าน 2 นิทรรศการ “100 ปี สถาปนาบรมราชินี” และ “ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ” พร้อมสวนดอกไม้รำไพพรรณี`, `A two-floor virtual exhibition (${n} zones, ${boardCount} exhibits) telling her life, royal works and conduct through “100 Years of the Queen Consort’s Investiture” and “UNESCO Honours Her Royal Works”, with the Rambhai Barni Flower Garden.`, `两层虚拟展览（${n}个展区、${boardCount}件展品），通过“百年王后册封”与“联合国教科文组织褒扬事迹”两个展览，讲述王后的生平、事迹与风范，并设兰芭碧花园。`),
+        description: t(`นิทรรศการเสมือนจริง ${n} โซน ${boardCount} ชิ้นงาน เล่าพระราชประวัติ พระราชกรณียกิจ และพระราชจริยวัตร ผ่าน 2 นิทรรศการ “100 ปี สถาปนาบรมราชินี” และ “ยูเนสโกเทิดพระเกียรติ พระราชกรณียกิจ” พร้อมสวนดอกไม้รำไพพรรณี`, `A virtual exhibition (${n} zones, ${boardCount} exhibits) telling her life, royal works and conduct through “100 Years of the Queen Consort’s Investiture” and “UNESCO Honours Her Royal Works”, with the Rambhai Barni Flower Garden.`, `虚拟展览（${n}个展区、${boardCount}件展品），通过“百年王后册封”与“联合国教科文组织褒扬事迹”两个展览，讲述王后的生平、事迹与风范，并设兰芭碧花园。`),
         zones,
         tours,
     };
@@ -292,28 +281,42 @@ function buildExhibitionDef() {
 exports.buildExhibitionDef = buildExhibitionDef;
 // ---------------------------------------------------------------------------------------------
 /**
- * ผังอาคารรูปตัว L เหมือนกันทั้ง 2 ชั้น: กริด 3 คอลัมน์ × 2 แถว ตัดช่องล่างซ้ายออก = 5 ห้องต่อชั้น (ห้องละ 10 × 10 ม.)
- *   แถว 0 = คอลัมน์ 0-1-2 · แถว 1 = คอลัมน์ 1-2 → รวม 54 × 36 ม. (3:2)
- * ชั้น 1 เดินจากมุมบนซ้าย → … → มุมบนขวา (บันไดอยู่ห้องมุมบนขวา)
- * ชั้น 2 เริ่มที่มุมบนขวา (ตำแหน่งเดียวกับบันได) เดินย้อนเส้นทางเดิมจบที่มุมบนซ้าย
- * ห้องวางชิดกัน ไม่สร้างผนังระหว่างโซน (ผนังจริงมีเฉพาะขอบนอกของรูป L)
+ * ผังอาคารชั้นเดียว: 5 โซนเรียงต่อกันเป็นแนวยาวจากตะวันตกไปตะวันออก ลึกเท่ากันทุกห้อง (ผนังข้างที่ติดกันยาวเท่ากันพอดี)
+ * ห้องนิทรรศการที่ 1 และ 2 กว้างกว่า เพราะรวมบอร์ดใหญ่ 4 แผ่นและภาพประกอบทั้งหมดของนิทรรศการนั้น
+ * ห้องวางชิดกัน ไม่สร้างผนังระหว่างโซน (ผนังจริงมีเฉพาะขอบนอกของอาคาร)
  */
-const FLOOR_SLOTS = {
-    1: [{ c: 0, r: 0 }, { c: 1, r: 0 }, { c: 1, r: 1 }, { c: 2, r: 1 }, { c: 2, r: 0 }],
-    2: [{ c: 2, r: 0 }, { c: 2, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 0 }, { c: 0, r: 0 }],
+const ROOM_DEPTH = 18;
+/** ขนาดห้อง (กว้าง × ลึก ม.) — สัดส่วนตามภาพผังที่ลูกค้าอนุมัติ: โซน 1 > โซน 2 > ห้องเกม > ห้องแสดงหลัก (ขนาดเดิม 10 × 10) */
+const ROOM_SIZES = {
+    'zone-intro': { w: ROOM_W, h: ROOM_H }, // ห้องแสดงหลัก: ขนาดเดิมก่อนปรับผัง (10 × 10 ม.)
+    'zone-1-100-years': { w: ROOM_W, h: ROOM_W * 1.5 }, // กว้างเท่าห้องแสดงหลัก ยาว 1.5 เท่าของความกว้าง (10 × 15 ม.)
+    'zone-2-unesco': { w: ROOM_W, h: ROOM_W * 1.5 },
+    'zone-game': { w: ROOM_W, h: ROOM_H }, // เท่าห้องแสดงหลัก (10 × 10 ม.)
 };
-/** ตำแหน่งกึ่งกลางห้องและขนาดของโซนลำดับที่ k ภายในชั้น */
-function roomPosition(floor, k) {
-    const s = FLOOR_SLOTS[floor]?.[k] ?? { c: k % 3, r: Math.floor(k / 3) };
-    return { x: s.c * ROOM_W, z: (floor - 1) * FLOOR_GAP + s.r * ROOM_H, w: ROOM_W, h: ROOM_H };
-}
-/** ตำแหน่งห้องทั้งหมด (ยังไม่มี id) พร้อมตำแหน่งบอร์ด/ภาพทุกชิ้น — ลำดับตามการเดินชม */
+/**
+ * ตำแหน่งห้องทั้งหมด (ยังไม่มี id) พร้อมตำแหน่งบอร์ด/ภาพทุกชิ้น — ลำดับในผลลัพธ์ = ลำดับเดินชม (ห้องแสดงหลักก่อน)
+ * แถวบน (ผนังติดกัน เจาะประตูโค้งกลางผนังร่วม): โซน 1 | ห้องแสดงหลัก | โซน 2
+ * แถวล่าง: ห้องเกม ชิดใต้ห้องแสดงหลัก (กึ่งกลางตรงกัน)
+ */
 function layoutRooms(def) {
-    const perFloor = {};
+    const size = (z) => ROOM_SIZES[z.slug] ?? { w: ROOM_W, h: ROOM_DEPTH };
+    const zone = (slug) => def.zones.find((z) => z.slug === slug);
+    const z1 = zone('zone-1-100-years');
+    const main = zone('zone-intro');
+    const z2 = zone('zone-2-unesco');
+    const game = zone('zone-game');
+    const pos = new Map();
+    const w1 = size(z1).w;
+    const wm = size(main).w;
+    const w2 = size(z2).w;
+    pos.set(z1, { x: w1 / 2, z: 0 });
+    pos.set(main, { x: w1 + wm / 2, z: 0 });
+    pos.set(z2, { x: w1 + wm + w2 / 2, z: 0 });
+    pos.set(game, { x: w1 + wm / 2, z: (size(main).h + size(game).h) / 2 });
     const laid = def.zones.map((z, i) => {
-        const k = perFloor[z.floor] ?? 0;
-        perFloor[z.floor] = k + 1;
-        return { zone: z, floor: z.floor, ...roomPosition(z.floor, k), order: i + 1 };
+        const { w, h } = size(z);
+        const p = pos.get(z);
+        return { zone: z, floor: z.floor, x: p.x, z: p.z + (z.floor - 1) * FLOOR_GAP, w, h, order: i + 1 };
     });
     placeAll(laid);
     return laid;
@@ -341,7 +344,15 @@ function lineOf(room, wall, t) {
 }
 const hasNeighbour = (laid, room, wall) => {
     const a = WALL_AXIS[wall];
-    return laid.some((o) => o !== room && o.floor === room.floor && Math.abs(o.x - (room.x + a.dx * ROOM_W)) < 0.5 && Math.abs(o.z - (room.z + a.dz * ROOM_H)) < 0.5);
+    // ห้องข้างเคียง: ห่างกันเท่าครึ่งขนาดรวมตามแกนนั้น และอยู่กึ่งกลางตรงกันตามอีกแกน (ประตูอยู่กลางผนังของทั้งสองห้อง) (สูตรเดียวกับ scenes/gallery.ts neighbourRooms)
+    return laid.some((o) => {
+        if (o === room || o.floor !== room.floor) return false;
+        const ex = (room.w + o.w) / 2;
+        const ez = (room.h + o.h) / 2;
+        const rx = o.x - room.x;
+        const rz = o.z - room.z;
+        return a.dx !== 0 ? Math.abs(rx - a.dx * ex) < 0.6 && Math.abs(rz) < 0.6 : Math.abs(rz - a.dz * ez) < 0.6 && Math.abs(rx) < 0.6;
+    });
 };
 const GAP_WALL = 0.4; // ช่องไฟระหว่างภาพแขวนผนัง
 const GAP_STANDEE = 1.15; // ช่องไฟระหว่างภาพตั้งพื้นบนเส้นที่ติดห้องข้างเคียง (ต้องเดินผ่านได้)
@@ -367,7 +378,7 @@ function placeAll(laid) {
     for (const r of laid) {
         r.items = r.zone.boards.map((b) => ({ ...b }));
         for (const b of r.items) {
-            if (b.wall === undefined) continue;
+            if (b.wall === undefined || b.free) continue; // free = บอร์ดตั้งกลางห้อง (ไม่ใช้พื้นที่ผนัง)
             const { key, u } = lineOf(r, b.wall, b.offset);
             taken(key).push([u - (b.width ?? 1.6) / 2 - 0.6, u + (b.width ?? 1.6) / 2 + 0.6]);
         }
@@ -440,6 +451,8 @@ function placePhotos(laid, r, photos, ph, occupied) {
     const lines = [1, 2, 3, 0]
         .filter((wall) => !(wall === 0 && r.zone.slug === 'zone-intro'))
         .map((wall) => ({ wall, real: !hasNeighbour(laid, r, wall) }))
+        // v22: ไม่แขวนภาพติดผนังจริง — เหลือเฉพาะภาพตั้งพื้น (แนวผนังเสมือนที่เปิดต่อห้องข้างเคียง)
+        .filter((l) => !l.real)
         .sort((a, b) => Number(b.real) - Number(a.real));
     for (const { wall, real } of lines) {
         if (!rest.length) break;
@@ -616,6 +629,8 @@ async function applyRambhaiContent(knex) {
         layout_width: e.width,
         layout_mount: e.mount ?? 'standee',
         layout_height: e.centerY ?? null,
+        // v23: ซ่อนภาพ/บอร์ดทั้งหมดไว้ก่อน (ผู้ดูแลกด "แสดงในห้องอีกครั้ง" ที่หน้าจัดวางภาพเพื่อเปิดทีละภาพ)
+        hidden_in_room: true,
     })));
     exhibits.forEach((e) => {
         addTr('exhibit', e.id, 'title', e.title);

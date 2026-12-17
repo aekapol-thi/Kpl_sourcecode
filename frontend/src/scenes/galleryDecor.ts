@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { loadFloraModel } from './gardenFlora';
+import { withBase } from '@/utils/base';
 
 /**
  * ของตกแต่งห้องแกลเลอรี: กระถางต้นไม้มุมห้อง, แผงไม้ผนังช่วงล่าง, เส้นทองฝังพื้น
@@ -72,7 +73,9 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
     m.position.set(x, 0.008, z);
     root.add(m);
   };
-  if (!o.skipFurniture) {
+  // เส้นทองเหลืองฝังพื้นปิดไว้ (ผู้ใช้เห็นเป็นเส้นบนพื้น) — เปิดกลับได้ด้วย FLOOR_INLAY = true
+  const FLOOR_INLAY = false;
+  if (FLOOR_INLAY && !o.skipFurniture) {
     rail(w - inset * 2, cx, cz - d / 2 + inset, 0);
     rail(w - inset * 2, cx, cz + d / 2 - inset, 0);
     rail(d - inset * 2, cx - w / 2 + inset, cz, Math.PI / 2);
@@ -125,7 +128,7 @@ export function addGalleryDecor(root: THREE.Group, o: Opts) {
     p.rotation.y = (seed + i) * 0.9;
     root.add(p);
     // โมเดล 3 มิติจริง (มอนสเตอร่า ย่อขนาดแล้ว) แทนต้นไม้ที่สร้างจากโค้ดเมื่อโหลดเสร็จ
-    void loadFloraModel('/models/flora/monstera.glb', 1.5 + ((seed + i) % 3) * 0.12).then((m) => {
+    void loadFloraModel(withBase('/models/flora/monstera.glb'), 1.5 + ((seed + i) % 3) * 0.12).then((m) => {
       if (!m) return;
       const inst = m.clone();
       inst.position.copy(p.position);

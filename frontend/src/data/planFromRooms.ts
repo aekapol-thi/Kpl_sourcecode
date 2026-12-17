@@ -11,11 +11,29 @@ import { zoneCodeOf } from '@/utils/zoneCode';
  */
 const BOX = { x: 7, y: 9, w: 86, h: 36 };
 
-/** ป้ายบนผัง: รหัสโซน (1.1) ถ้ามี ไม่งั้นใช้ชื่อสั้น ๆ (ชื่อห้องแปลตามภาษาที่เลือกมาแล้ว) */
-const label = (name: string) => {
+/**
+ * ป้ายบนผัง: รหัสโซน (1.1) ถ้ามี ไม่งั้นใช้ชื่อส่วนแรก (ก่อน " · ") ย่อขนาดตัวอักษรให้พอดีกล่อง ยาวเกินจริง ๆ จึงตัดท้าย
+ * (ชื่อห้องแปลตามภาษาที่เลือกมาแล้ว)
+ */
+const label = (name: string, boxW = 12) => {
   const code = zoneCodeOf(name);
-  const t = code ?? (name.length > 9 ? `${name.slice(0, 8)}…` : name);
-  return { th: t, en: t, zh: t };
+  let t = code ?? name.split(/\s+[—–·-]\s+/)[0];
+  const room = Math.max(4, boxW - 1.6);
+  const fontSize = Math.max(1.4, Math.min(2.3, room / (t.length * 0.58)));
+  const max = Math.floor(room / (fontSize * 0.58));
+  if (t.length > max) t = `${t.slice(0, Math.max(3, max - 1))}…`;
+  return { text: { th: t, en: t, zh: t }, fontSize: +fontSize.toFixed(2) };
+};
+
+/** ห้องที่ผนังติดกันพอดี: 'v' = ติดกันซ้าย-ขวา (ผนังร่วมเป็นแนวตั้งบนผัง) · 'h' = ติดกันบน-ล่าง · null = ไม่ติด (ซ้อนทับกันตามอีกแกนอย่างน้อย 0.5 ม.) */
+const touching = (a: Room, b: Room): 'v' | 'h' | null => {
+  const dx = Math.abs(a.position_x - b.position_x);
+  const dz = Math.abs(a.position_z - b.position_z);
+  const ex = (a.size_width + b.size_width) / 2;
+  const ez = (a.size_height + b.size_height) / 2;
+  if (Math.abs(dx - ex) < 0.6 && dz < 0.6) return 'v';
+  if (Math.abs(dz - ez) < 0.6 && dx < 0.6) return 'h';
+  return null;
 };
 
 export function planFromRooms(rooms: Room[]): PlanFloor[] {
@@ -29,37 +47,59 @@ export function planFromRooms(rooms: Room[]): PlanFloor[] {
       const d = v.slice(1).map((x, i) => x - v[i]);
       return d.length ? Math.min(...d) : 0;
     };
+    // ห้องชิดกันทั้งชั้น (ขนาดห้องต่างกันได้) → วาดตามขนาดจริง · ไม่งั้นใช้ช่องกริดขนาดเท่ากัน
+    // (ผังหลายแถว: ทุกห้องต้องติดกับห้องอื่นอย่างน้อยหนึ่งห้อง)
+    const contiguous = list.length === 1 || list.every((r) => list.some((o) => o !== r && touching(o, r)));
     const cellW = gaps('position_x') || list[0].size_width + 4;
     const cellH = gaps('position_z') || list[0].size_height + 8;
+    const sizeOf = (r: Room) => (contiguous ? { w: r.size_width, h: r.size_height } : { w: cellW, h: cellH });
 
-    const minX = Math.min(...list.map((r) => r.position_x)) - cellW / 2;
-    const maxX = Math.max(...list.map((r) => r.position_x)) + cellW / 2;
-    const minZ = Math.min(...list.map((r) => r.position_z)) - cellH / 2;
-    const maxZ = Math.max(...list.map((r) => r.position_z)) + cellH / 2;
+    const minX = Math.min(...list.map((r) => r.position_x - sizeOf(r).w / 2));
+    const maxX = Math.max(...list.map((r) => r.position_x + sizeOf(r).w / 2));
+    const minZ = Math.min(...list.map((r) => r.position_z - sizeOf(r).h / 2));
+    const maxZ = Math.max(...list.map((r) => r.position_z + sizeOf(r).h / 2));
     const s = Math.min(BOX.w / (maxX - minX), BOX.h / (maxZ - minZ));
     const ox = BOX.x + (BOX.w - (maxX - minX) * s) / 2;
     const oy = BOX.y + (BOX.h - (maxZ - minZ) * s) / 2;
 
-    const rect = (r: Room) => ({
-      x: +(ox + (r.position_x - cellW / 2 - minX) * s).toFixed(2),
-      y: +(oy + (r.position_z - cellH / 2 - minZ) * s).toFixed(2),
-      w: +(cellW * s).toFixed(2),
-      h: +(cellH * s).toFixed(2),
+    const rect = (r: Room) => {
+      const z = sizeOf(r);
+      return {
+        x: +(ox + (r.position_x - z.w / 2 - minX) * s).toFixed(2),
+        y: +(oy + (r.position_z - z.h / 2 - minZ) * s).toFixed(2),
+        w: +(z.w * s).toFixed(2),
+        h: +(z.h * s).toFixed(2),
+      };
+    };
+
+    const spaces: PlanSpace[] = list.map((r) => {
+      const box = rect(r);
+      const l = label(r.name, box.w);
+      return { id: r.id, kind: 'hall', ...box, zone: r.slug, label: l.text, fontSize: l.fontSize };
     });
 
-    const spaces: PlanSpace[] = list.map((r) => ({
-      id: r.id,
-      kind: 'hall',
-      ...rect(r),
-      zone: r.slug,
-      label: label(r.name),
-      fontSize: 2.3,
-    }));
-
-    // ประตูระหว่างห้องที่เรียงต่อกันและอยู่ติดกัน
-    // โถงเปิดโล่ง (ห้องชิดกันไม่มีผนังกั้น) ไม่วาดสัญลักษณ์ประตูระหว่างโซน
-    const contiguous = cellW <= list[0].size_width + 0.5 && cellH <= list[0].size_height + 0.5;
+    // ประตูโค้งกึ่งกลางผนังร่วมของห้องที่ติดกัน (ผังหลายแถว)
     const doors: PlanDoor[] = [];
+    if (contiguous) {
+      const dw = 3.4;
+      for (let i = 0; i < list.length; i++) {
+        for (let j = i + 1; j < list.length; j++) {
+          const kind = touching(list[i], list[j]);
+          if (!kind) continue;
+          const a = rect(list[i]);
+          const b = rect(list[j]);
+          if (kind === 'v') {
+            const lo = Math.max(a.y, b.y);
+            const hi = Math.min(a.y + a.h, b.y + b.h);
+            doors.push({ x: Math.max(a.x, b.x), y: +((lo + hi) / 2 - dw / 2).toFixed(2), w: dw, o: 'v', open: true });
+          } else {
+            const lo = Math.max(a.x, b.x);
+            const hi = Math.min(a.x + a.w, b.x + b.w);
+            doors.push({ x: +((lo + hi) / 2 - dw / 2).toFixed(2), y: Math.max(a.y, b.y), w: dw, o: 'h', open: true });
+          }
+        }
+      }
+    }
     for (let i = 1; !contiguous && i < list.length; i++) {
       const a = rect(list[i - 1]);
       const b = rect(list[i]);

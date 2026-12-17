@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { closeExhibit, openExhibit } from '@/store/exhibitionSlice';
 import { toYoutubeEmbedUrl } from '@/utils/youtube';
 
+/** โปสเตอร์เกมในห้องเกม → ปุ่มไปเล่นเกมจริง */
+const GAME_LINKS: Record<string, { to: string; label: Record<string, string> }> = {
+  'game-match': { to: '/game', label: { th: '🃏 เล่นเกมจับคู่เลย', en: '🃏 Play the matching game', zh: '🃏 开始配对游戏' } },
+  'game-quiz': { to: '/quiz', label: { th: '❓ เล่นเกมตอบคำถามเลย', en: '❓ Play the quiz', zh: '❓ 开始问答游戏' } },
+};
+
 export function ExhibitInfoPanel() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dispatch = useAppDispatch();
   const exhibit = useAppSelector((s) => s.exhibition.activeExhibit);
   const [imageIndex, setImageIndex] = useState(0);
@@ -107,6 +114,12 @@ export function ExhibitInfoPanel() {
                 return <p key={i}>{text}</p>;
               })
           : <p>{t('exhibit.noDescription')}</p>}
+
+        {GAME_LINKS[exhibit.slug] && (
+          <Link to={GAME_LINKS[exhibit.slug].to} className="ip-play" onClick={() => dispatch(closeExhibit())}>
+            {GAME_LINKS[exhibit.slug].label[(i18n.language ?? 'th').split('-')[0]] ?? GAME_LINKS[exhibit.slug].label.th}
+          </Link>
+        )}
 
         {videoEmbedUrl && images.length > 0 && (
           <div className="info-panel-video is-inline">

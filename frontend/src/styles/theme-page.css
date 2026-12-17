@@ -1,0 +1,195 @@
+/* ============================================================================
+ * พื้นหลังหน้าเว็บโทนสว่าง #EDDFD8 (หน้าแรก · นิทรรศการ · พิพิธภัณฑ์ · ข่าว)
+ *  - ข้อความที่อยู่บนพื้นโดยตรง → ม่วงพลัม
+ *  - การ์ด/กล่องที่เดิมโปร่งใส → พื้นม่วงพลัม ขอบชมพู/ทอง (สีของเว็บ) ให้ตัวอักษรสีอ่อนเดิมยังอ่านได้
+ * ========================================================================== */
+:root {
+  --pg-bg: #eddfd8;
+  --pg-ink: #4a1730;
+  --pg-ink-2: #683848;
+  --pg-pink: #e18ca5;
+  --pg-plum: #5a2340;
+  --pg-card: linear-gradient(160deg, #6e2a4b, #4f1d37);
+}
+
+/* พื้นหลัง */
+.home.hm {
+  background:
+    radial-gradient(circle at 0% 100%, rgba(237, 193, 194, 0.95), transparent 30%),
+    radial-gradient(circle at 100% 0%, rgba(225, 140, 165, 0.28), transparent 35%),
+    var(--pg-bg);
+  color: var(--pg-ink);
+}
+.home.hm .home-glow-1 {
+  background: radial-gradient(circle, rgba(225, 140, 165, 0.3), transparent 70%);
+}
+.home.hm .home-glow-2 {
+  background: radial-gradient(circle, rgba(237, 193, 194, 0.6), transparent 70%);
+}
+.home.hm .home-pattern {
+  opacity: 0.08;
+  filter: hue-rotate(-10deg) saturate(0.6);
+}
+.home.hm .hm-dust {
+  background: radial-gradient(circle, #e18ca5, rgba(225, 140, 165, 0));
+}
+.home.hm .hm-art {
+  opacity: 0.18;
+  filter: none;
+}
+.home.hm .hm-art-echo {
+  opacity: 0.08;
+}
+
+/* หัวข้อ/คำอธิบายที่อยู่บนพื้นโดยตรง */
+.home.hm .tp-section-head h2,
+.home.hm .sp-h1,
+.home.hm .st-head h1,
+.home.hm .st-more h2,
+.home.hm .tp-ex-title {
+  color: var(--pg-plum);
+}
+.home.hm .tp-section-head p,
+.home.hm .st-head p,
+.home.hm .sr-hint,
+.home.hm .mb-source,
+.home.hm .hm-loading {
+  color: var(--pg-ink-2);
+}
+.home.hm .tp-kicker {
+  color: #6e2348;
+  border-color: rgba(225, 140, 165, 0.7);
+  background: rgba(255, 255, 255, 0.92);
+}
+.home.hm .tp-count {
+  color: var(--pg-plum);
+  border-color: rgba(225, 140, 165, 0.6);
+  background: rgba(255, 255, 255, 0.92);
+}
+.home.hm .tp-count b {
+  color: var(--pg-plum);
+}
+
+/* กล่องที่เดิมโปร่งใส → การ์ดพลัม ขอบชมพู */
+.home.hm .ss-card,
+.home.hm .mb-card,
+.home.hm .st-more-card,
+.home.hm .mb-step,
+.home.hm .mb-eras li {
+  background: var(--pg-card);
+  border-color: rgba(225, 140, 165, 0.55);
+  box-shadow: 0 14px 30px rgba(74, 23, 48, 0.22);
+}
+.home.hm .tp-panel,
+.home.hm .hm-card:not(.hm-history) {
+  background: var(--pg-card);
+  border-color: rgba(225, 140, 165, 0.5);
+  box-shadow: 0 18px 40px rgba(74, 23, 48, 0.25);
+}
+
+/* เส้นเวลาอาคาร (หน้าพิพิธภัณฑ์): เส้นกลางและจุดบนพื้นสว่าง */
+.home.hm .mb-steps::before {
+  background: linear-gradient(180deg, transparent, var(--pg-pink) 6%, var(--pg-plum) 50%, var(--pg-pink) 94%, transparent);
+  opacity: 0.8;
+}
+.home.hm .mb-dot {
+  background: #fff;
+  border-color: var(--pg-plum);
+}
+.home.hm .mb-film {
+  background: var(--pg-card);
+  color: #ffe7a8;
+}
+.home.hm .mb-tabs button:not(.is-on) {
+  background: var(--pg-card);
+}
+
+/* ส่วนท้าย */
+.home.hm .tp-footer,
+.home.hm .sp-foot {
+  background: var(--pg-card);
+  border-color: rgba(225, 140, 165, 0.5);
+  color: #ead3de;
+}
+
+/* ปุ่มชมห้อง 3 มิติ (หน้านิทรรศการ) บนพื้นสว่าง */
+.home.hm .st-3d {
+  color: var(--pg-plum);
+  border-color: var(--pg-pink);
+  background: rgba(255, 255, 255, 0.55);
+}
+.home.hm .st-3d span {
+  border-color: var(--pg-plum);
+}
+.home.hm .st-3d:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* ----------------------------------------------------------------------------
+ * แก้จากการวัด contrast ทุกหน้า (WCAG 4.5:1 ข้อความทั่วไป · 3:1 ตัวใหญ่)
+ * -------------------------------------------------------------------------- */
+/* แถบเมนูบน: เดิมโปร่ง 78% บนพื้นเข้มดูทึบ — บนพื้นสว่างจางลง ทำให้ตัวอักษรอ่อนอ่านยาก → พลัมทึบ */
+.home.hm .tp-header {
+  background: rgba(74, 23, 48, 0.96);
+  border-color: rgba(225, 140, 165, 0.5);
+}
+.home.hm .tp-nav-item.is-on,
+.home.hm .lang-btn.is-active {
+  color: #33091d;
+}
+/* การ์ดพื้นพลัม: กำหนดสีตัวอักษรอ่อนเอง (ไม่รับสีพลัมเข้มจากหน้า) */
+.home.hm .tp-panel,
+.home.hm .hm-card:not(.hm-history),
+.home.hm .ss-card,
+.home.hm .mb-card,
+.home.hm .st-more-card,
+.home.hm .mb-step,
+.home.hm .mb-eras li,
+.home.hm .tp-room,
+.home.hm .tp-footer,
+.home.hm .sp-foot {
+  color: #f9f1f5;
+}
+.home.hm .tp-panel h2,
+.home.hm .tp-panel h3,
+.home.hm .tp-panel dd,
+.home.hm .tp-panel li {
+  color: #f9f1f5;
+}
+.home.hm .tp-panel p,
+.home.hm .tp-panel dt {
+  color: #e6cbd8;
+}
+/* การ์ดห้องจัดแสดง (หน้านิทรรศการเสมือน) เดิมโปร่งใส → พลัม */
+.home.hm .tp-room {
+  background: var(--pg-card);
+  border-color: rgba(225, 140, 165, 0.55);
+  box-shadow: 0 14px 30px rgba(74, 23, 48, 0.22);
+}
+/* ปุ่ม "ดูภาพเพิ่ม" ใต้แกลเลอรี */
+.home.hm .xg-more button {
+  background: var(--pg-plum);
+  border-color: var(--pg-plum);
+  color: #fff3f8;
+}
+.home.hm .xg-more button:hover {
+  background: #6e2a4b;
+}
+/* เครดิตผู้พัฒนา (ตัวคั่น) */
+.home.hm .tp-credit i {
+  color: #f1b5c7;
+}
+/* หัวเรื่องแบบไล่สี (background-clip:text) ที่อยู่บนพื้นสว่าง: เดิมขาว→ชมพู / ทองอ่อน มองไม่เห็น → ไล่สีโทนเข้ม */
+.home.hm .sp-h1,
+.home.hm .st-head h1,
+.home.hm .st-more h2 {
+  background: linear-gradient(100deg, #4a1730 0%, #6e2348 45%, #a8406e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+/* ปุ่ม "เกมประวัติศาสตร์" บนแถบเมนู: ชมพูอ่อนขึ้น */
+.home.hm .gm:not(.is-open) .gm-btn {
+  color: #ffdbe6;
+}

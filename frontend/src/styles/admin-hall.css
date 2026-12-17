@@ -1,0 +1,576 @@
+/* ============================================================================
+ * Admin Portal โทนเดียวกับพื้นหลังสไลด์ (ชมพูอ่อน · ดอกไม้ · ขาว · พลัม) โหลดท้ายสุด ทับ admin-vuexy.css
+ * โครงแบบแดชบอร์ด: แถบเมนูขาวโปร่งมุมมน เมนูที่เลือกเป็นแคปซูลชมพู-พลัม · การ์ดขาวมุมมน
+ * ========================================================================== */
+.admin {
+  --a-gold: #a52f63;
+  --a-gold-light: #c2467a;
+  --a-line: #f2dbe4;
+  --ax-t1: #5a1a38;
+  --ax-t2: #6d4357;
+  --ax-t3: #9b7488;
+  --ax-bg: #fdf0f4;
+  --ax-tint: #fbe3ec;
+  --hl-gold: #d9ad5b;
+  --hl-plum: #7d1d49;
+  --hl-grad: linear-gradient(135deg, #c2467a, #7d1d49);
+}
+
+/* ---------- พื้นหลังแบบสไลด์ + ดอกไม้ ---------- */
+.admin.ad-shell {
+  background: radial-gradient(circle at 92% 4%, rgba(255, 255, 255, 0.85), transparent 30%), linear-gradient(135deg, #fdf0f4 0%, #f9dbe6 55%, #f2c2d4 100%);
+}
+.admin.ad-shell::before,
+.admin.ad-shell::after {
+  content: '';
+  display: block;
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  aspect-ratio: 1;
+  background: center / cover no-repeat;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+}
+.admin.ad-shell::before {
+  width: 38vw;
+  inset: auto -9vw -9vh auto; /* admin.css ตั้ง inset: 0 ไว้ ต้องล้างก่อน */
+  opacity: 0.55;
+  background-image: url('../assets/slides/fl-lotus-a.jpg');
+}
+.admin.ad-shell::after {
+  width: 26vw;
+  inset: auto auto -6vh -6vw;
+  opacity: 0.6;
+  background-image: url('../assets/slides/fl-orchid-pink.jpg');
+}
+
+/* ---------- แถบเมนูซ้าย ---------- */
+.admin .ad-side {
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.55);
+  border-right: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 0 28px 28px 0;
+  box-shadow: 8px 0 30px rgba(120, 30, 70, 0.1);
+  color: var(--ax-t2);
+}
+.admin .ad-brand-text strong {
+  color: var(--ax-t1);
+}
+.admin .ad-brand-text small {
+  color: var(--ax-t3);
+}
+.admin .ad-logo {
+  color: #fff;
+  background: var(--hl-grad);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(125, 29, 73, 0.3);
+}
+.admin .ad-side .ad-icon-btn {
+  color: var(--hl-plum);
+  background: #fff;
+  border-color: var(--a-line);
+}
+.admin .ad-group h4 {
+  color: #b9854a;
+}
+.admin .ad-item {
+  color: var(--ax-t1);
+  border-radius: 999px;
+  padding-block: 0.65rem;
+}
+.admin .ad-item:hover {
+  color: var(--hl-plum);
+  background: rgba(255, 255, 255, 0.85);
+}
+.admin .ad-item.is-on {
+  color: #fff;
+  font-weight: 700;
+  background: var(--hl-grad);
+  box-shadow: 0 8px 18px rgba(125, 29, 73, 0.28);
+}
+.admin .ad-side-foot {
+  border-top: 1px solid var(--a-line);
+}
+.admin .ad-status {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--a-line);
+  border-radius: 14px;
+  color: var(--ax-t2);
+}
+.admin .ad-profile-text b {
+  color: var(--ax-t1);
+}
+.admin .ad-profile-text small {
+  color: var(--ax-t3);
+}
+.admin .ad-avatar {
+  color: #fff;
+  background: var(--hl-grad);
+}
+
+/* ---------- พื้นที่เนื้อหา + แถบบน ---------- */
+.admin .ad-main {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.admin .ad-top {
+  background: transparent;
+  border: 0;
+  margin-top: 0.8rem;
+}
+.admin .ad-search {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #fff;
+  border-radius: 999px;
+  padding-inline: 0.6rem;
+  max-width: 32rem;
+}
+.admin .ad-search input:focus {
+  background: transparent;
+}
+.admin .ad-top .ad-icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--hl-plum);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(120, 30, 70, 0.12);
+}
+.admin .ad-create-btn,
+.admin .admin-btn-primary {
+  color: #fff;
+  border-radius: 999px;
+  background: var(--hl-grad);
+  box-shadow: 0 6px 16px rgba(125, 29, 73, 0.28);
+}
+.admin .admin-btn,
+.admin .usr-btn-danger {
+  border-radius: 999px;
+}
+.admin .admin-btn-ghost {
+  border-color: rgba(122, 47, 78, 0.35);
+}
+.admin .ad-pop {
+  border-radius: 16px;
+}
+.ad-user {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: 0.4rem;
+}
+.ad-user .ad-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.ad-user b {
+  display: block;
+  color: var(--ax-t1);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+.ad-user small {
+  color: var(--ax-t3);
+  font-size: 0.72rem;
+}
+.admin .ad-pagehead h1 {
+  font-size: 1.7rem;
+}
+.admin .ad-crumbs button {
+  color: var(--hl-plum);
+  font-weight: 700;
+}
+
+/* ---------- การ์ด ---------- */
+.admin :is(.admin-card, .dsh-card, .dsh-stat, .admin-kpi, .admin-ex, .usr-role-card, .hm-item, .as-report, .as-stat, .admin-source) {
+  background: #fff;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(74, 26, 48, 0.07);
+}
+.admin .dsh-card > header h3 {
+  border-left-color: var(--hl-gold);
+}
+.admin .dsh-ico {
+  border-radius: 50%;
+}
+.admin .dsh-bar i {
+  background: linear-gradient(180deg, #d9ad5b, #7a2f4e);
+  border-radius: 999px;
+}
+.admin :is(.admin-table th, .dsh-table th, .usr-table th) {
+  background: #f8f3ee;
+}
+
+/* ---------- ภาพรวม: เนื้อหาซ้าย + การ์ดโปรไฟล์ขวา ---------- */
+.dsh-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 1.4rem;
+  align-items: start;
+}
+.dsh-main,
+.dsh-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
+}
+.admin .dsh-main .dsh-stats {
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+.dsh-profile {
+  text-align: center;
+  padding: 1.6rem 1.2rem;
+}
+.dsh-ring {
+  width: 118px;
+  height: 118px;
+  margin: 0 auto 0.8rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#7a2f4e 0 82%, #d9ad5b 82% 100%);
+}
+.dsh-ring span {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--hl-plum);
+  background: #fbf3e4;
+  border: 5px solid #fff;
+}
+.dsh-profile h3 {
+  margin: 0;
+  color: var(--ax-t1);
+  border: 0;
+}
+.dsh-profile > small {
+  color: var(--ax-t3);
+}
+.dsh-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin: 1.1rem 0;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--a-line);
+}
+.dsh-duo div {
+  border: 1px solid var(--a-line);
+  border-radius: 14px;
+  padding: 0.6rem;
+}
+.dsh-duo b {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--ax-t1);
+}
+.dsh-duo span {
+  font-size: 0.78rem;
+  color: var(--ax-t2);
+}
+.dsh-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--ax-t1);
+  overflow-wrap: anywhere;
+}
+.dsh-contact i {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  border: 1px solid var(--a-line);
+}
+.dsh-donuts {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+}
+.dsh-donuts figure {
+  margin: 0;
+  flex: 1;
+}
+.dsh-donuts div {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 0.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--c) calc(var(--v) * 1%), #f0eae5 0);
+}
+.dsh-donuts b {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: var(--ax-t1);
+  background: #fff;
+}
+.dsh-donuts figcaption {
+  font-size: 0.74rem;
+  color: var(--ax-t2);
+}
+.admin .dsh-links button {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  margin-top: 0.7rem;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #faf7f4;
+  color: var(--ax-t1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.admin .dsh-links button:hover {
+  background: var(--ax-tint);
+}
+.dsh-links i {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  background: var(--c);
+}
+
+@media (max-width: 1200px) {
+  .dsh-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .admin .ad-side {
+    background: #fdf0f4;
+  }
+  .ad-user div {
+    display: none;
+  }
+}
+
+/* ---------- จัดหน้า: เนื้อหาอยู่กึ่งกลาง หัวหน้าเป็นแถบการ์ด ---------- */
+.admin .ad-scroll > * {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.admin .ad-pagehead {
+  align-items: center;
+  padding: 1.1rem 1.5rem;
+  margin-bottom: 1.3rem;
+  border-radius: 20px;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.6));
+  border: 1px solid #fff;
+  border-left: 5px solid var(--hl-gold);
+  box-shadow: 0 12px 30px rgba(120, 30, 70, 0.08);
+}
+.admin .ad-pagehead h1 {
+  margin: 0;
+}
+.admin .ad-pagehead p {
+  margin: 0.15rem 0 0;
+}
+.admin .admin-content:not(.admin-content-wide) {
+  max-width: 76rem;
+}
+.admin .admin-section-head {
+  align-items: center;
+  padding-inline: 0.3rem;
+}
+.admin .admin-section-head p {
+  max-width: 48rem;
+}
+
+/* ---------- การ์ดนิทรรศการ: ภาพปก + รายละเอียด + แถวปุ่ม ---------- */
+.admin .admin-ex-list {
+  gap: 1.3rem;
+}
+.admin .admin-ex {
+  grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+  border-radius: 24px;
+  box-shadow: 0 20px 44px rgba(120, 30, 70, 0.13);
+}
+.admin .admin-ex-banner {
+  position: relative;
+  min-height: 21rem;
+  padding: 0;
+  background: #f6ede6;
+}
+.admin .admin-ex-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.admin .admin-ex.is-hidden .admin-ex-banner {
+  filter: grayscale(0.85);
+}
+.admin .admin-ex-banner .admin-status {
+  position: absolute;
+  left: 0.9rem;
+  top: 0.9rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.admin .admin-ex-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.6rem 1.8rem;
+}
+.admin .admin-ex-title h3 {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.admin .admin-ex-slug {
+  align-self: flex-start;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--ax-t2);
+  background: var(--ax-tint);
+}
+.admin .admin-ex-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  -webkit-line-clamp: 3;
+}
+.admin .admin-ex-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.admin .admin-ex-meta span {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--a-line);
+  border-radius: 16px;
+  background: #fffafc;
+  text-align: center;
+  font-size: 0.8rem;
+}
+.admin .admin-ex-meta b {
+  display: block;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--hl-plum);
+}
+.admin .admin-ex-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--a-line);
+}
+.admin .admin-ex-actions a.admin-btn {
+  color: #fff;
+  border: 0;
+  padding-inline: 1.6rem;
+  background: var(--hl-grad);
+  box-shadow: 0 8px 18px rgba(125, 29, 73, 0.28);
+}
+@media (max-width: 800px) {
+  .admin .admin-ex {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin .admin-ex-banner {
+    min-height: 13rem;
+  }
+  .admin .admin-ex-body {
+    padding: 1.1rem;
+  }
+}
+
+/* ---------- ทุกหน้า: การ์ดเต็มความกว้างของพื้นที่เนื้อหา ---------- */
+.admin .admin-content > .admin-card,
+.admin .admin-content > div > .admin-card {
+  width: 100%;
+  max-width: none;
+}
+.admin .admin-content .admin-card {
+  padding: 1.3rem 1.5rem;
+}
+.admin .admin-card + .admin-card {
+  margin-top: 1.1rem;
+}
+.admin .admin-grid-3 > .admin-card {
+  margin-top: 0;
+}
+.admin .admin-grid-3 {
+  gap: 1.1rem;
+  margin-block: 1.1rem;
+}
+.admin .admin-chart {
+  width: 100%;
+}
+/* ตารางผู้ใช้: ช่องปุ่มเป็นเซลล์ปกติ เส้นแบ่งแถวตรงกัน */
+.admin .usr-table td.usr-btns {
+  display: table-cell;
+  text-align: right;
+  vertical-align: middle;
+}
+.admin .usr-table td.usr-btns > * {
+  margin-left: 0.7rem;
+}
+
+/* หน้าเนื้อหาเป็นตาราง 2 คอลัมน์: การ์ดที่ไม่มีคู่ (กราฟรายวัน · รายการข่าว) กินเต็มแถว */
+.admin .admin-content > .admin-card:has(.admin-chart),
+.admin .admin-content > .admin-card:only-child {
+  grid-column: 1 / -1;
+}
+
+/* จอแคบ: ตารางเลื่อนในกรอบของตัวเอง · ปุ่มหัวหน้าตัดบรรทัดได้ ไม่ดันหน้าให้เลื่อนข้าง */
+@media (max-width: 700px) {
+  .admin .admin-table-wrap {
+    overflow-x: auto;
+  }
+  .admin .admin-content,
+  .admin .admin-content > * {
+    min-width: 0;
+  }
+  .admin .admin-head-tools {
+    flex-wrap: wrap;
+  }
+  .admin .ad-create-btn {
+    white-space: nowrap;
+  }
+  .admin .ad-pagehead {
+    padding: 0.9rem 1rem;
+  }
+}

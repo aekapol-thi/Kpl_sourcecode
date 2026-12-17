@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { adminApi, isTranslated } from '@/services/adminApi';
 import { QrExport, type QrTarget } from '@/components/QrExport';
 import type { L3Text, Survey, SurveyQuestion, SurveyQuestionSummary, SurveyQuestionType, SurveySummary } from '@/types';
+import { BASE } from '@/utils/base';
 
 const TYPE_LABEL: Record<SurveyQuestionType, string> = {
   rating: '⭐ ให้คะแนน 1–5 ดาว',
@@ -601,7 +602,7 @@ function EditorView() {
         >
           🔁 แปลใหม่ทั้งหมด
         </button>
-        <a className="admin-btn admin-btn-ghost" href="/survey" target="_blank" rel="noopener noreferrer">👁 ดูหน้าที่ผู้ชมเห็น ↗</a>
+        <a className="admin-btn admin-btn-ghost" href={`${BASE}/survey`} target="_blank" rel="noopener noreferrer">👁 ดูหน้าที่ผู้ชมเห็น ↗</a>
         {custom && (
           <button type="button" className="rm-door-del" onClick={() => void reset()} disabled={saving}>
             ↩ กลับไปใช้ชุดคำถามเริ่มต้น

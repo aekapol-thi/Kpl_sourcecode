@@ -111,13 +111,20 @@ export function MapBubble({ onOpen }: { onOpen: () => void }) {
   if (!rooms.length) return null;
   const idx = rooms.findIndex((r) => r.id === currentRoomId);
   return (
-    <button type="button" className="fp-bubble" onClick={onOpen} aria-label={t('nav.floorPlan')} title={`${t('nav.floorPlan')} · ${t('zone.floor', { floor: currentFloor })}`}>
-      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-        <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M9 4v13.5M15 6.5V20" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      </svg>
-      {idx >= 0 && <span className="fp-bubble-badge">{idx + 1}</span>}
-      <span className="fp-bubble-floor">{t('zone.floor', { floor: currentFloor })}</span>
+    <button type="button" className="fp-bubble" onClick={onOpen} aria-label={t('nav.floorPlan')} title={t('nav.floorPlan')}>
+      <span className="fp-bubble-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M9 4v13.5M15 6.5V20" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      </span>
+      <span className="fp-bubble-text">
+        <b>{t('nav.floorPlan')}</b>
+        <small>
+          {t('zone.floor', { floor: currentFloor })}
+          {idx >= 0 && ` · ${idx + 1}/${rooms.length}`}
+        </small>
+      </span>
     </button>
   );
 }

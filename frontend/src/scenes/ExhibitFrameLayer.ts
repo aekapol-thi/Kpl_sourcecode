@@ -238,27 +238,71 @@ export class ExhibitFrameLayer {
       for (const ex of list) {
         const slot = layout.get(ex.id);
         if (!slot) continue;
+        if (/zone-game/.test(room.slug)) continue; // ห้องเกมมีป้ายเกมในฉากแล้ว (gameRoom.ts)
         const onWall = slot.mount === 'wall';
         if (isFree(ex)) {
           const i = freeList.indexOf(ex);
-          const wall = walls[0]; // หันหน้าไปทางใต้ (+z) เหมือนบอร์ดผนังหลัง
+          let wall = walls[0]; // หันหน้าไปทางใต้ (+z) เหมือนบอร์ดผนังหลัง
           // ห้องต้อนรับมีแท่นพระบรมฉายาลักษณ์ 3 มิติตรงกลาง: กางบอร์ดออกสองข้างแท่น
-          const spacing = /zone-intro/.test(room.slug) ? 5.0 : 3.4;
-          const base = new THREE.Vector3(room.position_x + (i - (freeList.length - 1) / 2) * spacing, 0, room.position_z - 0.4);
+          // ห้องกว้าง (นิทรรศการที่รวมหลายบอร์ด) เว้นระยะบอร์ดกว้างขึ้นตามความกว้างห้อง
+          const spacing = /zone-intro/.test(room.slug) ? 5.0 : Math.max(3.4, Math.min(5.5, (room.size_width - 8) / freeList.length));
+          const n = freeList.length;
+          let bx = room.position_x + (i - (n - 1) / 2) * spacing;
+          let bz = room.position_z - 0.4;
+          if (n * spacing > room.size_width - 1.5) {
+            // แถวเดียวยาวเกินความกว้างห้อง (บอร์ดจะทะลุผนัง) → จัดเป็นตารางหลายแถวในห้อง: คอลัมน์ละ ~3.7 ม. แถวห่างกันตามความลึกห้อง
+            const colPitch = 3.7;
+            const cols = Math.max(1, Math.min(n, Math.floor((room.size_width - 1.6) / 3.2)));
+            const rows = Math.ceil(n / cols);
+            const row = Math.floor(i / cols);
+            const inRow = row === rows - 1 ? n - cols * (rows - 1) : cols; // แถวสุดท้ายที่ไม่เต็มจัดให้อยู่กึ่งกลาง
+            const col = i - row * cols;
+            const rowPitch = Math.min(5, (room.size_height - 3) / rows);
+            // ห้องลึก: ขยับตารางไปทางผนังหลัง เว้นที่ว่างด้านหน้า (ผู้ชมเริ่มที่ 1/3.5 ของความลึกห้องจากกึ่งกลาง)
+            const shift = Math.max(0, room.size_height - 10) * 0.35;
+            bx = room.position_x + (col - (inRow - 1) / 2) * colPitch;
+            bz = room.position_z - 0.4 - shift + (row - (rows - 1) / 2) * rowPitch;
+          }
+          const base = new THREE.Vector3(bx, 0, bz);
+          this.placingWall = false;
           this.addStandee(ex, base, wall, slot.maxWidth, slot.fixedWidth, false, slot.centerY);
           continue;
         }
         const wall = walls[slot.wall];
         const base = wall.center.clone().addScaledVector(wall.axis, slot.t).addScaledVector(wall.normal, onWall ? 0.03 : STANDEE_GAP);
+        this.placingWall = true;
         this.addStandee(ex, base, wall, slot.maxWidth, slot.fixedWidth, onWall, slot.centerY);
+        this.placingWall = false;
       }
     }
+  }
+
+  /** แสดงป้ายนิทรรศการที่จัดตามแนวผนัง (ภาพติดผนัง/ป้ายริมผนัง) หรือไม่ — ปิดไว้เป็นค่าเริ่มต้น ผู้ชมเปิดเองได้ */
+  private wallVisible = false;
+  /** กำลังวางชิ้นงานตามแนวผนังอยู่ (ตั้งตอน build) */
+  private placingWall = false;
+  private wallIds = new Set<string>();
+
+  setWallVisible(v: boolean) {
+    this.wallVisible = v;
+    for (const root of [this.group, this.fx]) {
+      for (const o of root.children) if (o.userData.wallBoard) o.visible = v;
+    }
+  }
+
+  isHiddenWallBoard(exhibitId: string) {
+    return !this.wallVisible && this.wallIds.has(exhibitId);
   }
 
   private addStandee(exhibit: Exhibit, base: THREE.Vector3, wall: WallSpec, maxWidth: number, fixedWidth: number | null, onWall: boolean, centerY: number | null) {
     const holder = new THREE.Group();
     holder.position.copy(base);
     holder.rotation.y = wall.rotY;
+    if (this.placingWall) {
+      holder.userData.wallBoard = true;
+      holder.visible = this.wallVisible;
+      this.wallIds.add(exhibit.id);
+    }
     this.group.add(holder);
 
     // ตำแหน่งโดยประมาณก่อนรู้ขนาดภาพจริง (ใช้วาง hotspot/มุมกล้อง)
@@ -411,6 +455,10 @@ export class ExhibitFrameLayer {
     pool.position.set(0, 0.03, 0.95);
     pool.renderOrder = 2;
     g.add(beam, lamp, pool);
+    if (this.placingWall) {
+      g.userData.wallBoard = true;
+      g.visible = this.wallVisible;
+    }
     this.fx.add(g);
   }
 
@@ -445,7 +493,7 @@ export class ExhibitFrameLayer {
   /** ndc = พิกัดเมาส์/นิ้วในระบบ -1..1 — คืน exhibitId ถ้าคลิกโดนภาพ */
   pick(ndc: THREE.Vector2, camera: THREE.Camera): string | null {
     this.raycaster.setFromCamera(ndc, camera);
-    const hit = this.raycaster.intersectObjects(this.pickable, false)[0];
+    const hit = this.raycaster.intersectObjects(this.pickable.filter((m) => m.parent?.visible !== false), false)[0];
     return (hit?.object.userData.exhibitId as string | undefined) ?? null;
   }
 
@@ -502,6 +550,7 @@ export class ExhibitFrameLayer {
     this.group.clear();
     this.pickable = [];
     this.placements.clear();
+    this.wallIds.clear();
   }
 
   dispose() {

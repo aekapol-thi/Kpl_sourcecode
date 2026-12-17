@@ -10,6 +10,8 @@ interface ExhibitionState {
   currentRoomId: string | null;
   currentFloor: number;
   quality: Quality;
+  /** แสดงป้ายนิทรรศการบนผนังในฉาก 3 มิติ — ปิดไว้เป็นค่าเริ่มต้น */
+  wallBoards: boolean;
   loading: boolean;
   loadProgress: number;
   error: string | null;
@@ -23,10 +25,25 @@ const initialState: ExhibitionState = {
   currentRoomId: null,
   currentFloor: 1,
   quality: (localStorage.getItem('kpi-quality') as Quality) ?? 'high',
+  wallBoards: localStorage.getItem('kpl-wall-boards') === '1',
   loading: false,
   loadProgress: 0,
   error: null,
 };
+
+/**
+ * ชิ้นงานที่แสดงในฉาก 3 มิติ: ห้องแสดงหลัก (ทางเข้า) ไม่มีบอร์ด · ห้องเกมมีเฉพาะเกม · บอร์ดนิทรรศการอยู่ในโซน/ห้องอื่น
+ * (ข้อมูลของห้องแสดงหลัก เช่น ป้ายดอกไม้ ยังใช้ในหน้าเว็บ "สวนดอกไม้" ตามเดิม)
+ */
+export const showsIn3D = (roomSlug: string | undefined, exhibitSlug: string) =>
+  /zone-intro/.test(roomSlug ?? '') ? false : /zone-game/.test(roomSlug ?? '') ? /^game-/.test(exhibitSlug) : true;
+
+function for3D(exhibition: Exhibition, exhibits: Exhibit[], hotspots: Hotspot[]) {
+  const slugOf = new Map(exhibition.rooms.map((r) => [r.id, r.slug]));
+  const shown = exhibits.filter((e) => showsIn3D(slugOf.get(e.room_id), e.slug));
+  const ids = new Set(shown.map((e) => e.id));
+  return { exhibits: shown, hotspots: hotspots.filter((h) => ids.has(h.exhibit_id)) };
+}
 
 export const fetchExhibition = createAsyncThunk(
   'exhibition/fetch',
@@ -36,7 +53,7 @@ export const fetchExhibition = createAsyncThunk(
       api.getExhibitionHotspots(exhibition.id),
       api.getExhibitionExhibits(exhibition.id),
     ]);
-    return { exhibition, hotspots, exhibits };
+    return { exhibition, ...for3D(exhibition, exhibits, hotspots) };
   }
 );
 
@@ -69,6 +86,10 @@ const slice = createSlice({
       state.quality = action.payload;
       localStorage.setItem('kpi-quality', action.payload);
     },
+    setWallBoards(state, action: PayloadAction<boolean>) {
+      state.wallBoards = action.payload;
+      localStorage.setItem('kpl-wall-boards', action.payload ? '1' : '0');
+    },
     setLoadProgress(state, action: PayloadAction<number>) {
       state.loadProgress = action.payload;
     },
@@ -81,11 +102,16 @@ const slice = createSlice({
       })
       .addCase(fetchExhibition.fulfilled, (state, action) => {
         state.loading = false;
+        const prevRoomId = state.currentRoomId;
+        const sameExhibition = state.exhibition?.id === action.payload.exhibition.id;
+        const prevFloor = state.currentFloor;
         state.exhibition = action.payload.exhibition;
         state.hotspots = action.payload.hotspots;
         state.exhibits = action.payload.exhibits;
-        state.currentFloor = action.payload.exhibition.floors[0] ?? 1;
-        state.currentRoomId = action.payload.exhibition.rooms[0]?.id ?? null;
+        // เปลี่ยนภาษา (ดึงนิทรรศการเดิมใหม่): คงห้อง/ชั้นที่ผู้ชมอยู่ ไม่เด้งกลับห้องแรก
+        const keep = sameExhibition && action.payload.exhibition.rooms.some((r) => r.id === prevRoomId);
+        state.currentFloor = keep ? prevFloor : (action.payload.exhibition.floors[0] ?? 1);
+        state.currentRoomId = keep ? prevRoomId : (action.payload.exhibition.rooms[0]?.id ?? null);
       })
       .addCase(fetchExhibition.rejected, (state, action) => {
         state.loading = false;
@@ -97,5 +123,5 @@ const slice = createSlice({
   },
 });
 
-export const { closeExhibit, setCurrentRoom, setFloor, setQuality, setLoadProgress } = slice.actions;
+export const { closeExhibit, setCurrentRoom, setFloor, setQuality, setWallBoards, setLoadProgress } = slice.actions;
 export default slice.reducer;

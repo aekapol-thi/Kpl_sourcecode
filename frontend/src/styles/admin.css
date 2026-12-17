@@ -3814,3 +3814,26 @@
   gap: 0.4rem;
   max-width: 560px;
 }
+
+/* นำเข้าบอร์ดแยกภาษา (ไทย / English / 中文) */
+.lay-langtabs {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+.lay-langtabs button {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #d9b9c8;
+  background: #fff;
+  color: #5a2340;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lay-langtabs button.is-on {
+  background: #5a2340;
+  border-color: #5a2340;
+  color: #fff;
+}

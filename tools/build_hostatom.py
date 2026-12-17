@@ -69,35 +69,36 @@ def main():
     guide = os.path.join(DOCS, 'อ่านก่อน-HostATOM.txt')
     shutil.copy2(guide, os.path.join(OUT, 'อ่านก่อน-HostATOM.txt'))
     shutil.copy2(guide, os.path.join(APP, 'อ่านก่อน-HostATOM.txt'))
+    # สคริปต์อัปเดตคลิกเดียว (ส่งไฟล์ที่เปลี่ยนผ่าน FTP) — อยู่ข้างโฟลเดอร์แอป ไม่อยู่ในซิป
+    for f in os.listdir(os.path.join(DOCS, 'deploy')):
+        shutil.copy2(os.path.join(DOCS, 'deploy', f), os.path.join(OUT, f))
 
-    # ---- ซิป ----
+    # ---- ซิปไฟล์เดียว (ข้อมูลปัจจุบันครบชุด) ----
+    # ใช้ได้ทั้งติดตั้งครั้งแรกและอัปเดตทับของเดิม: มีไลบรารีครบ ไม่มี .env และไม่มีไฟล์ที่ผู้ดูแลอัปโหลด
+    # (public/uploads, knowledge-sources มีแค่ไฟล์ว่าง/คำอธิบาย จึงไม่ทับข้อมูลบนเซิร์ฟเวอร์)
     tag = VERSION
-    full = os.path.join(OUT, f'rambhai-hostatom-full-{tag}.zip')
-    upd = os.path.join(OUT, f'rambhai-hostatom-update-{tag}.zip')
-    no_update = ('node_modules/', 'public/uploads/', 'knowledge-sources/', 'tmp/', '.env')
-
-    def zip_app(path, update):
-        n = 0
-        with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-            for cur, dirs, files in os.walk(APP):
-                for f in files:
-                    full_path = os.path.join(cur, f)
-                    arc = os.path.relpath(full_path, APP).replace(os.sep, '/')
-                    if update and (arc.startswith(no_update) or arc == '.env.example'):
-                        continue
-                    if arc == '.env':  # ไม่แนบค่าตั้งค่าจริงเด็ดขาด
-                        continue
-                    z.write(full_path, arc)
-                    n += 1
-        return n
-
-    nf = zip_app(full, False)
-    nu = zip_app(upd, True)
+    old_dir = os.path.join(OUT, '_เก่า')
+    for f in os.listdir(OUT):
+        if f.startswith('rambhai-hostatom-') and f.endswith('.zip'):
+            os.makedirs(old_dir, exist_ok=True)
+            shutil.move(os.path.join(OUT, f), os.path.join(old_dir, f))
+    path = os.path.join(OUT, f'rambhai-hostatom-{tag}.zip')
+    n = 0
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for cur, dirs, files in os.walk(APP):
+            for f in files:
+                full_path = os.path.join(cur, f)
+                arc = os.path.relpath(full_path, APP).replace(os.sep, '/')
+                if arc == '.env':  # ไม่แนบค่าตั้งค่าจริงเด็ดขาด
+                    continue
+                if arc.startswith(('public/uploads/', 'knowledge-sources/')) and not f.startswith(('.keep', 'อ่านก่อน')):
+                    continue
+                z.write(full_path, arc)
+                n += 1
     out = sys.stdout
     out.reconfigure(encoding='utf-8')
     print(f'version {tag}')
-    print(f'full   {nf} files  {os.path.getsize(full) / 1e6:.1f} MB  {full}')
-    print(f'update {nu} files  {os.path.getsize(upd) / 1e6:.1f} MB  {upd}')
+    print(f'{n} files  {os.path.getsize(path) / 1e6:.1f} MB  {path}')
 
 
 if __name__ == '__main__':

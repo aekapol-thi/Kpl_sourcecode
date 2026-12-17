@@ -10,13 +10,13 @@
 const P = (id, room, w, h, title, desc, extra = {}) => ({ id, room, w, h, title, desc, ...extra });
 const t = (th, en, zh) => ({ th, en, zh });
 
-const Z11 = 'zone-1-1-mom-chao-rambhai';
-const Z12 = 'zone-1-2-royal-wedding';
-const Z13 = 'zone-1-3-investiture';
-const Z14 = 'zone-1-4-queen-rama-vii';
-const Z21 = 'zone-2-1-education';
-const Z22 = 'zone-2-2-social-development';
-const Z23 = 'zone-2-3-gender-equality';
+const Z11 = 'zone-1-100-years';
+const Z12 = 'zone-1-100-years';
+const Z13 = 'zone-1-100-years';
+const Z14 = 'zone-1-100-years';
+const Z21 = 'zone-2-unesco';
+const Z22 = 'zone-2-unesco';
+const Z23 = 'zone-2-unesco';
 
 exports.PHOTOS = [
     // ---------------- นิทรรศการที่ 1 · โซน 1.1 หม่อมเจ้าหญิงรำไพพรรณี ----------------

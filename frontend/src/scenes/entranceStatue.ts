@@ -2,13 +2,15 @@ import * as THREE from 'three';
 import type { Room } from '@/types';
 import { loadFloraModel } from './gardenFlora';
 import { softBeamMaterial } from './lightFx';
+import { withBase } from '@/utils/base';
+import { HALL, tx } from './sceneText';
 
 /**
  * แท่นแสดงพระบรมฉายาลักษณ์เสมือน 3 มิติ กลางโซนทางเข้า (ห้องต้อนรับ):
  * แท่นไม้วอลนัทคาดทองเหลือง + ป้ายพระนามด้านหน้า + วงแสงนวลบนพื้น · หุ่นครึ่งพระองค์ (statue.glb ย่อจากไฟล์ Meshy)
  * หันหน้าไปทางใต้ (+z) รับผู้ชมที่เดินเข้าห้อง
  */
-export const STATUE_URL = '/models/statue/regal-grace.glb';
+export const STATUE_URL = withBase('/models/statue/regal-grace.glb');
 const PED_H = 1.15; // ความสูงแท่น (ม.)
 const BUST_H = 1.2; // ความสูงหุ่นครึ่งพระองค์บนแท่น
 
@@ -28,9 +30,16 @@ function plaqueTexture(lines: string[]): THREE.CanvasTexture {
   ctx.fillStyle = '#3a2208';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '700 54px "Bai Jamjuree", "Noto Sans Thai", Tahoma, sans-serif';
+  // ลดขนาดตัวอักษรให้พอดีป้าย (ภาษาอังกฤษ/จีนยาวต่างจากภาษาไทย)
+  const fit = (text: string, size: number, weight: number) => {
+    do {
+      ctx.font = `${weight} ${size}px "Bai Jamjuree", "Noto Sans Thai", Tahoma, sans-serif`;
+      size -= 2;
+    } while (ctx.measureText(text).width > 700 && size > 20);
+  };
+  fit(lines[0], 54, 700);
   ctx.fillText(lines[0], 384, 92);
-  ctx.font = '600 44px "Bai Jamjuree", "Noto Sans Thai", Tahoma, sans-serif';
+  fit(lines[1], 44, 600);
   ctx.fillText(lines[1], 384, 168);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -196,7 +205,7 @@ export function buildEntranceStatue(room: Room): THREE.Group {
   // ป้ายพระนามทองเหลืองด้านหน้าเสา
   const plaque = new THREE.Mesh(
     new THREE.PlaneGeometry(0.56, 0.187),
-    new THREE.MeshStandardMaterial({ map: plaqueTexture(['สมเด็จพระนางเจ้ารำไพพรรณี', 'พระบรมราชินี ในรัชกาลที่ 7']), roughness: 0.3, metalness: 0.55 })
+    new THREE.MeshStandardMaterial({ map: plaqueTexture(tx(HALL.name)), roughness: 0.3, metalness: 0.55 })
   );
   plaque.position.set(0, colY + 0.08, 0.333);
   g.add(plaque);
@@ -253,7 +262,7 @@ export function buildEntranceStatue(room: Room): THREE.Group {
   g.add(bloomCarpet());
 
   // แปลงดอกไม้รอบฐานแท่น (ภายในเชือกกั้น) — โมเดลพุ่มดอกไม้ชุดเดียวกับพุ่มกั้นโซน สี่ด้าน
-  void loadFloraModel('/models/flora/hedge-v2.glb', 0.42).then((m) => {
+  void loadFloraModel(withBase('/models/flora/hedge-v2.glb'), 0.42).then((m) => {
     if (!m) return;
     const size = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
     const len = 1.85;

@@ -11,7 +11,7 @@ const STEP_MAX = 0.45;
 // รัศมีตัวผู้ชมที่ใช้ชนราวกั้น
 const BODY_RADIUS = 0.3;
 // เงยขึ้น/ก้มลงได้รวมกันไม่เกิน ~50° (±25° จากแนวนอน) ส่วนการหันซ้าย-ขวายังหมุนได้อิสระ
-const MAX_PITCH = THREE.MathUtils.degToRad(25);
+const MAX_PITCH = THREE.MathUtils.degToRad(48); // เงยดูโดมของโถงเพดานสูงได้
 
 /**
  * เดินสำรวจแบบมุมมองบุคคลที่หนึ่ง
@@ -102,6 +102,15 @@ export class FirstPersonControls {
     this.applyLook(dx * sensitivity, dy * sensitivity);
   };
 
+  /** ลูกกลิ้งเมาส์: เลื่อนขึ้น = ซูมเข้า · เลื่อนลง = ซูมออก (ปรับมุมมองกล้อง ไม่เลื่อนหน้าเว็บ) */
+  private onWheel = (e: WheelEvent) => {
+    if (!this.enabled || this.transition) return;
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1; // บรรทัด/หน้า → พิกเซล
+    const dy = Math.max(-300, Math.min(300, e.deltaY * unit));
+    this.zoomBy(Math.exp(-dy * 0.0015));
+  };
+
   private onPointerUp = () => {
     this.dragging = false;
   };
@@ -117,6 +126,7 @@ export class FirstPersonControls {
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
     this.domElement.addEventListener('pointerdown', this.onPointerDown);
+    this.domElement.addEventListener('wheel', this.onWheel, { passive: false });
     window.addEventListener('pointermove', this.onPointerMove);
     window.addEventListener('pointerup', this.onPointerUp);
   }
@@ -125,6 +135,7 @@ export class FirstPersonControls {
     window.removeEventListener('keydown', this.onKeyDown);
     window.removeEventListener('keyup', this.onKeyUp);
     this.domElement.removeEventListener('pointerdown', this.onPointerDown);
+    this.domElement.removeEventListener('wheel', this.onWheel);
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerUp);
   }
@@ -167,6 +178,21 @@ export class FirstPersonControls {
       t: 0,
       duration,
     };
+  }
+
+  /** ตำแหน่งและมุมมองปัจจุบัน — ใช้คืนตำแหน่งเดิมหลังสร้างฉากใหม่ (เช่น ตอนเปลี่ยนภาษา) */
+  getView() {
+    return { x: this.camera.position.x, y: this.camera.position.y, z: this.camera.position.z, yaw: this.yaw, pitch: this.pitch };
+  }
+
+  setView(v: { x: number; y: number; z: number; yaw: number; pitch: number }) {
+    this.groundY = this.groundAt(v.x, v.z, 6, 7);
+    this.camera.position.set(v.x, this.groundY + EYE_HEIGHT, v.z);
+    this.velocity.set(0, 0, 0);
+    this.transition = null;
+    this.yaw = v.yaw;
+    this.pitch = v.pitch;
+    this.camera.rotation.set(v.pitch, v.yaw, 0);
   }
 
   teleport(target: THREE.Vector3) {
@@ -215,9 +241,14 @@ export class FirstPersonControls {
     dir.normalize();
     this.raycaster.set(this.camera.position, dir);
     this.raycaster.far = 0.6;
+    this.raycaster.camera = this.camera; // Sprite ใดๆ ในฉากตรวจ raycast ได้โดยไม่ error
     // ชนเฉพาะผิวของ Mesh จริง — กลีบดอกไม้ลอย (Points) / ป้าย Sprite เป็นแค่เอฟเฟกต์ ไม่ใช่สิ่งกีดขวาง
     // (Raycaster ตรวจ Points ด้วยรัศมี 1 ม. จึงเคยทำให้เดินติดอากาศเปล่าในห้องต้อนรับกับสวน)
-    return this.raycaster.intersectObjects(this.colliders, true).some((h) => (h.object as THREE.Mesh).isMesh === true && (h.object as THREE.Object3D).visible);
+    return this.raycaster.intersectObjects(this.colliders, true).some((h) => {
+      if ((h.object as THREE.Mesh).isMesh !== true) return false;
+      for (let o: THREE.Object3D | null = h.object; o; o = o.parent) if (!o.visible) return false; // ป้ายที่ซ่อนอยู่ไม่กีดขวาง
+      return true;
+    });
   }
 
   update(dt: number) {

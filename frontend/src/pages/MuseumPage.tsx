@@ -1,14 +1,37 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { MUSEUM_INFO as M } from '@/data/museumInfo';
 import { HOME_UI, KPI_CONTACT } from '@/data/homeUi';
 import { useLang } from '@/hooks/useLang';
+import { BUILDING_UI } from '@/data/buildingUi';
+import { BuildingStory, SurroundingsSection } from '@/pages/MuseumBuildingPages';
 
+/**
+ * หน้าพิพิธภัณฑ์พระปกเกล้า: ข้อมูลพิพิธภัณฑ์ → เล่าเรื่องอาคาร (ภาพโถงมีหมุด · กิจการนานมา · คุณค่าทางสถาปัตยกรรม)
+ * → วันวานรอบพิพิธภัณฑ์ (แผนที่ 3 โซน) → บริการ · การเข้าชม
+ * ลิงก์ /museum?go=building หรือ ?go=surroundings เลื่อนไปที่ส่วนนั้น
+ */
 export function MuseumPage() {
   const { ui } = useLang();
+  const [params] = useSearchParams();
+  const goTo = params.get('go');
+  useEffect(() => {
+    if (!goTo) return;
+    let tries = 0;
+    const id = setInterval(() => {
+      const el = document.getElementById(goTo);
+      if (el || ++tries > 20) {
+        clearInterval(id);
+        setTimeout(() => el?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+      }
+    }, 300);
+    return () => clearInterval(id);
+  }, [goTo]);
+
   return (
-    <main className="home hm sp-page">
+    <main className="home hm sp-page mb-page">
       <SiteHeader />
       <section className="sp-wrap">
         <article className="tp-panel sp-hero">
@@ -27,7 +50,13 @@ export function MuseumPage() {
             </article>
           ))}
         </div>
+      </section>
 
+      {/* เล่าเรื่องอาคาร จากห้างฝรั่งสู่พิพิธภัณฑ์ · วันวานรอบพิพิธภัณฑ์ (เนื้อหาของสถาบันพระปกเกล้า) */}
+      <BuildingStory />
+      <SurroundingsSection />
+
+      <section className="sp-wrap">
         <article className="tp-panel sp-services">
           <h2>{ui(M.services.title)}</h2>
           <p>{ui(M.services.lead)}</p>
@@ -38,21 +67,6 @@ export function MuseumPage() {
           </ul>
           <a href={KPI_CONTACT.webUrl} target="_blank" rel="noopener noreferrer" className="sp-more">{ui(M.services.link)} →</a>
         </article>
-
-        <div className="tp-section-head">
-          <span className="tp-kicker">{ui(M.tech.kicker)}</span>
-          <h2 className="sp-h1">{ui(M.tech.title)}</h2>
-          <p>{ui(M.tech.desc)}</p>
-        </div>
-        <div className="sp-grid">
-          {M.tech.items.map((it, i) => (
-            <article className="tp-panel sp-card sp-tech" key={i}>
-              <span className="sp-icon" aria-hidden="true">{it.icon}</span>
-              <h3>{ui(it.title)}</h3>
-              <p>{ui(it.text)}</p>
-            </article>
-          ))}
-        </div>
 
         <article className="tp-panel sp-visit">
           <h2>{ui(M.visit.title)}</h2>
@@ -69,6 +83,7 @@ export function MuseumPage() {
           </dl>
         </article>
       </section>
+      <p className="mb-source">{ui(BUILDING_UI.source)}</p>
       <SiteFooter />
     </main>
   );

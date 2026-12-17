@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { GAME_UI } from '@/data/matchGame';
+import { JIGSAW_UI } from '@/data/jigsawGame';
 import { QUIZ_UI } from '@/data/quizGame';
 import type { L3Text } from '@/types';
 
@@ -29,6 +30,12 @@ const ITEMS: Item[] = [
     to: '/quiz',
     icon: '❓',
     title: QUIZ_UI.title,
+  },
+  {
+    key: 'jigsaw',
+    to: '/jigsaw',
+    icon: '🧩',
+    title: JIGSAW_UI.title,
   },
 ];
 

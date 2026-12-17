@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { withBase } from '@/utils/base';
 
 /**
  * พรรณไม้ที่ตั้งพระนามเพื่อเทิดพระเกียรติสมเด็จพระนางเจ้ารำไพพรรณี (ตรงกับป้ายนิทรรศการ 6 ป้าย)
@@ -440,11 +441,11 @@ export function buildFlora(r: Rng, ring: number, pondY: number): Flora {
   group.add(lilyGroup);
 
   const species: Array<{ angle: number; make: () => Flora; th: string; latin: string; scale: number; model: { url: string; height: number; spin: number } }> = [
-    { angle: 235, make: () => burong(r), th: 'บุหรงรำไพพรรณี', latin: 'Dasymaschalon rambhaibarniae', scale: 1.15, model: { url: '/models/flora/blossom.glb', height: 2.3, spin: 0.4 } },
-    { angle: 300, make: () => rhynchostylis(r), th: 'ช้างชมพูรำไพพรรณี', latin: 'Rhynchostylis', scale: 1.1, model: { url: '/models/flora/orchid.glb', height: 1.35, spin: 1.1 } },
-    { angle: 5, make: () => vanda(r, 0x6a5fc9, 0x8f83e0, 0x3a2f8a), th: 'แวนด้า “ศรีสวัสดิวัตน์”', latin: 'Vanda ‘Sri-Svasti’', scale: 1.1, model: { url: '/models/flora/orchid.glb', height: 1.45, spin: 2.0 } },
-    { angle: 65, make: () => vanda(r, 0xe9779f, 0xf7bdd4, 0xb02a68), th: 'แวนด้าควีนรำไพพรรณี', latin: 'Vanda ‘Queen Rambhai Barni’', scale: 1.1, model: { url: '/models/flora/orchid.glb', height: 1.3, spin: 3.0 } },
-    { angle: 125, make: () => paphiopedilum(r), th: 'รองเท้านารีรำไพพรรณี', latin: 'Paphiopedilum', scale: 1.3, model: { url: '/models/flora/orchid.glb', height: 1.2, spin: 4.0 } },
+    { angle: 235, make: () => burong(r), th: 'บุหรงรำไพพรรณี', latin: 'Dasymaschalon rambhaibarniae', scale: 1.15, model: { url: withBase('/models/flora/blossom.glb'), height: 2.3, spin: 0.4 } },
+    { angle: 300, make: () => rhynchostylis(r), th: 'ช้างชมพูรำไพพรรณี', latin: 'Rhynchostylis', scale: 1.1, model: { url: withBase('/models/flora/orchid.glb'), height: 1.35, spin: 1.1 } },
+    { angle: 5, make: () => vanda(r, 0x6a5fc9, 0x8f83e0, 0x3a2f8a), th: 'แวนด้า “ศรีสวัสดิวัตน์”', latin: 'Vanda ‘Sri-Svasti’', scale: 1.1, model: { url: withBase('/models/flora/orchid.glb'), height: 1.45, spin: 2.0 } },
+    { angle: 65, make: () => vanda(r, 0xe9779f, 0xf7bdd4, 0xb02a68), th: 'แวนด้าควีนรำไพพรรณี', latin: 'Vanda ‘Queen Rambhai Barni’', scale: 1.1, model: { url: withBase('/models/flora/orchid.glb'), height: 1.3, spin: 3.0 } },
+    { angle: 125, make: () => paphiopedilum(r), th: 'รองเท้านารีรำไพพรรณี', latin: 'Paphiopedilum', scale: 1.3, model: { url: withBase('/models/flora/orchid.glb'), height: 1.2, spin: 4.0 } },
   ];
   species.forEach((s) => {
     const a = (s.angle * Math.PI) / 180;

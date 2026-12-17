@@ -25,6 +25,21 @@ const PUBLIC_DIR = node_path_1.default.join(process.cwd(), 'public');
 function createApp() {
     const app = (0, express_1.default)();
     app.set('trust proxy', 1);
+    // ---------- โฟลเดอร์ย่อย (เช่น https://โดเมน/kpl/) ----------
+    // ตัด /kpl ออกจาก URL ก่อนเข้า route ทั้งหมด → รับได้ทั้ง /kpl/api/... (proxy ไม่ตัด prefix) และ /api/... (proxy ตัด prefix ให้แล้ว)
+    // ตั้งชื่อโฟลเดอร์ด้วย BASE_PATH ใน .env (ค่าเริ่มต้น /kpl · ตั้งเป็น / เพื่อปิด)
+    const basePath = (process.env.BASE_PATH ?? '/kpl').replace(/[/]+$/, '');
+    if (basePath) {
+        app.use((req, res, next) => {
+            if (req.url === basePath || req.url.startsWith(basePath + '?')) {
+                return res.redirect(301, basePath + '/' + req.url.slice(basePath.length));
+            }
+            if (req.url.startsWith(basePath + '/')) {
+                req.url = req.url.slice(basePath.length) || '/';
+            }
+            next();
+        });
+    }
     app.use((0, helmet_1.default)({
         crossOriginResourcePolicy: { policy: 'cross-origin' },
         crossOriginEmbedderPolicy: false,

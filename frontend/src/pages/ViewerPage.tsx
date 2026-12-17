@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { fetchExhibition } from '@/store/exhibitionSlice';
@@ -8,6 +8,7 @@ import { LoadingScreen } from '@/components/LoadingScreen';
 import { MapBubble, Minimap } from '@/components/Minimap';
 import { ExhibitInfoPanel } from '@/components/ExhibitInfoPanel';
 import { NavigationControls } from '@/components/NavigationControls';
+import { SlidePresentation } from '@/components/SlidePresentation';
 import { TouchJoystick } from '@/components/TouchJoystick';
 import { ZoneBanner, ZoneNavigator } from '@/components/ZoneNavigator';
 import { ViewerToolbar } from '@/components/ViewerToolbar';
@@ -22,6 +23,7 @@ export function ViewerPage() {
   const { t } = useTranslation();
   const { slug } = useParams();
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { exhibition, loading, loadProgress, error } = useAppSelector((s) => s.exhibition);
@@ -46,14 +48,26 @@ export function ViewerPage() {
     }, 280);
   }, []);
 
+  const [doorDeck, setDoorDeck] = useState<string | null>(null);
   const { scene, ready, fps, hovered, webglError } = useScene(containerRef, {
     onDoorClick: (roomId) => {
       const room = exhibition?.rooms.find((r) => r.id === roomId);
       if (room) goToRoom(room);
     },
+    onSlideDoorClick: (roomId) => setDoorDeck(exhibition?.rooms.find((r) => r.id === roomId)?.slug ?? null),
+    onGameClick: (route) => navigate(route),
     onNearConnection: setNear,
   });
   sceneApi.current = scene;
+
+  /** ปิดสไลด์: ถ้าอยู่ในห้องโซน 1/2 (เข้าจากแถบเลือกโซน/แผนผัง) ให้กลับห้องแสดงหลัก */
+  const currentRoomId = useAppSelector((s) => s.exhibition.currentRoomId);
+  const closeDeck = () => {
+    setDoorDeck(null);
+    const here = exhibition?.rooms.find((r) => r.id === currentRoomId);
+    const hall = exhibition?.rooms.find((r) => /zone-intro/.test(r.slug));
+    if (hall && here && /^zone-[12]-/.test(here.slug)) goToRoom(hall);
+  };
 
   useEffect(() => () => {
     if (fadeTimer.current) clearTimeout(fadeTimer.current);
@@ -141,6 +155,9 @@ export function ViewerPage() {
           onRetry={() => void dispatch(fetchExhibition(exhibitionKey))}
         />
       )}
+
+      {/* อยู่นอกเงื่อนไข ready: เปลี่ยนภาษาแล้วฉากสร้างใหม่ สไลด์ยังอยู่หน้าเดิม */}
+      {exhibition && <SlidePresentation doorSlug={doorDeck} onClose={closeDeck} />}
 
       {ready && exhibition && (
         <>

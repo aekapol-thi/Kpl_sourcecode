@@ -201,3 +201,21 @@ export interface SurveySummary {
   daily: { day: string; count: number }[];
   questions: SurveyQuestionSummary[];
 }
+
+/** ตารางคะแนนเกม */
+export type GameKey = 'match' | 'quiz' | 'jigsaw';
+export interface LeaderEntry {
+  rank: number;
+  id: number;
+  name: string;
+  points: number;
+  moves: number | null;
+  correct: number | null;
+  seconds: number;
+  at: string;
+}
+export interface Leaderboard {
+  game: GameKey;
+  level: string;
+  top: LeaderEntry[];
+}

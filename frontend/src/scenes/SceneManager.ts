@@ -21,6 +21,10 @@ export interface SceneCallbacks {
   onFrameClick?: (exhibitId: string) => void;
   /** คลิกประตูไปโซนอื่น */
   onDoorClick?: (roomId: string) => void;
+  /** คลิกประตูปิดหน้าโซน: เปิดการนำเสนอของโซนนั้นโดยไม่ต้องเดินเข้าไป */
+  onSlideDoorClick?: (roomId: string) => void;
+  /** คลิกป้ายเกมในห้องเกม */
+  onGameClick?: (route: string) => void;
   /** ผู้ชมเดินเข้าใกล้จุดเชื่อมระหว่างห้อง (null = ไม่ได้อยู่ใกล้จุดใดเลย) */
   onNearConnection?: (c: { id: string; toRoomId: string; kind: 'door' | 'portal' } | null) => void;
   onRoomChange?: (roomId: string | null) => void;
@@ -135,7 +139,21 @@ export class SceneManager {
     }
   }
 
+  getView() {
+    return this.controls.getView();
+  }
+
+  setView(v: ReturnType<FirstPersonControls['getView']>) {
+    this.controls.setView(v);
+  }
+
   /** โหลดแปลนอาคารจากไฟล์ GLB — ถ้าไม่มีไฟล์ จะสร้างห้องแบบ procedural จากข้อมูลใน DB */
+  /** เปลี่ยนภาษา → วางบอร์ดใหม่ด้วยภาพของภาษานั้น (ห้องและตำแหน่งเดิม) */
+  refreshExhibits(exhibits: Exhibit[], rooms: Room[]) {
+    this.exhibitFrames.build(exhibits, rooms);
+    this.setHotspots(this.lastHotspots.hotspots, this.lastHotspots.floor);
+  }
+
   async loadFloorPlan(url: string | null, rooms: Room[], exhibits: Exhibit[] = []) {
     this.rooms = rooms;
     let usedProcedural = false;
@@ -176,6 +194,7 @@ export class SceneManager {
       this.controls.colliders = [...this.controls.colliders, this.exhibitFrames.group];
     }
 
+    this.setWallBoards(this.wallBoards);
     this.fitBoundsToRooms(rooms);
     this.callbacks.onProgress?.(100);
     this.callbacks.onReady?.();
@@ -209,7 +228,9 @@ export class SceneManager {
     // บันไดเดินขึ้นได้ + ราวกั้น: เก็บจากวัตถุที่ interiors.ts ติดป้ายไว้
     const walkables: THREE.Object3D[] = [];
     const barriers: THREE.Box3[] = [];
+    this.slideDoors = [];
     group.traverse((o) => {
+      if (o.userData.slideRoomId || o.userData.backRoomId || o.userData.gameRoute) this.slideDoors.push(o);
       if (o.userData.walkable) walkables.push(o);
       if (o.userData.barrier) barriers.push(o.userData.barrier as THREE.Box3);
     });
@@ -232,9 +253,26 @@ export class SceneManager {
 
     const first = rooms[0];
     this.controls.teleport(new THREE.Vector3(first.position_x, 0, first.position_z + 2));
+    // โถงเพดานสูง: เริ่มจากด้านหลังห้อง เงยเล็กน้อยให้เห็นแถบชื่อและโดมตั้งแต่แรก
+    if (/zone-intro/.test(first.slug)) this.controls.setView({ x: first.position_x, y: 0, z: first.position_z + 4.2, yaw: 0, pitch: 0.16 });
+  }
+
+  /** ป้ายนิทรรศการบนผนัง (ภาพติดผนัง · ป้ายริมผนัง · แผ่นจารึก · ฟรีซเส้นเวลา) — ปิดไว้เป็นค่าเริ่มต้น */
+  private wallBoards = false;
+  private lastHotspots: { hotspots: Hotspot[]; floor?: number } = { hotspots: [] };
+
+  setWallBoards(visible: boolean) {
+    this.wallBoards = visible;
+    this.exhibitFrames.setWallVisible(visible);
+    this.scene.traverse((o) => {
+      if (o.userData.wallBoard) o.visible = visible;
+    });
+    this.setHotspots(this.lastHotspots.hotspots, this.lastHotspots.floor);
   }
 
   setHotspots(hotspots: Hotspot[], floorLevel?: number) {
+    this.lastHotspots = { hotspots, floor: floorLevel };
+    hotspots = hotspots.filter((h) => !this.exhibitFrames.isHiddenWallBoard(h.exhibit_id));
     const placed = hotspots.map((h) => {
       const p = this.exhibitFrames.placementFor(h.exhibit_id);
       if (!p) return h;
@@ -254,13 +292,26 @@ export class SceneManager {
     return this.pointer;
   }
 
+  private slideDoors: THREE.Object3D[] = [];
+  private doorRay = new THREE.Raycaster();
+
+  /** ประตูปิดหน้าโซนที่อยู่ใต้ตัวชี้ (ต้องไม่มีผนังหรือของอื่นบัง) */
+  private pickSlideDoor(ndc: THREE.Vector2): { slideRoomId?: string; backRoomId?: string; gameRoute?: string } | null {
+    this.doorRay.setFromCamera(ndc, this.camera);
+    const hit = this.doorRay.intersectObjects(this.slideDoors, false)[0];
+    if (!hit) return null;
+    const front = this.doorRay.intersectObjects(this.controls.colliders, true)[0];
+    if (front && front.distance < hit.distance - 0.15) return null;
+    return hit.object.userData;
+  }
+
   private onMouseMove = (e: MouseEvent) => {
     const ndc = this.toNdc(e.clientX, e.clientY);
     const hit = this.hotspots.pick(ndc, this.camera);
     const hotspot = this.hotspots.setHovered(hit);
     const overFrame =
       !hotspot &&
-      Boolean(this.exhibitFrames.pick(ndc, this.camera) || this.zoneDoors.pick(ndc, this.camera) || this.connectionLayer.pick(ndc, this.camera));
+      Boolean(this.pickSlideDoor(ndc) || this.exhibitFrames.pick(ndc, this.camera) || this.zoneDoors.pick(ndc, this.camera) || this.connectionLayer.pick(ndc, this.camera));
     this.renderer.domElement.style.cursor = hotspot || overFrame ? 'pointer' : 'grab';
     this.callbacks.onHotspotHover?.(hotspot);
   };
@@ -281,7 +332,10 @@ export class SceneManager {
     if (hit) return this.focusHotspot(hit.hotspot);
     const exhibitId = this.exhibitFrames.pick(ndc, this.camera);
     if (exhibitId) return this.callbacks.onFrameClick?.(exhibitId);
-    const roomId = this.zoneDoors.pick(ndc, this.camera) ?? this.connectionLayer.pick(ndc, this.camera);
+    const door = this.pickSlideDoor(ndc);
+    if (door?.slideRoomId) return this.callbacks.onSlideDoorClick?.(door.slideRoomId);
+    if (door?.gameRoute) return this.callbacks.onGameClick?.(door.gameRoute);
+    const roomId = door?.backRoomId ?? this.zoneDoors.pick(ndc, this.camera) ?? this.connectionLayer.pick(ndc, this.camera);
     if (roomId) this.callbacks.onDoorClick?.(roomId);
   };
 
@@ -293,7 +347,10 @@ export class SceneManager {
     if (hit) return this.focusHotspot(hit.hotspot);
     const exhibitId = this.exhibitFrames.pick(ndc, this.camera);
     if (exhibitId) return this.callbacks.onFrameClick?.(exhibitId);
-    const roomId = this.zoneDoors.pick(ndc, this.camera) ?? this.connectionLayer.pick(ndc, this.camera);
+    const door = this.pickSlideDoor(ndc);
+    if (door?.slideRoomId) return this.callbacks.onSlideDoorClick?.(door.slideRoomId);
+    if (door?.gameRoute) return this.callbacks.onGameClick?.(door.gameRoute);
+    const roomId = door?.backRoomId ?? this.zoneDoors.pick(ndc, this.camera) ?? this.connectionLayer.pick(ndc, this.camera);
     if (roomId) this.callbacks.onDoorClick?.(roomId);
   };
 
@@ -340,12 +397,12 @@ export class SceneManager {
 
   /**
    * จุดเข้าห้อง + ทิศที่มอง: โดยทั่วไปยืนค่อนไปทางผนังหลัง (ที่วางบอร์ดหลัก) ให้เห็นบอร์ดใหญ่ชัดตั้งแต่เข้าโซน
-   * สวนดอกไม้มีเกาะกลางห้อง จึงเข้าจากฝั่งตะวันตกมองไปทางเกาะ (ไม่ยืนทับเกาะ)
+   * สวนดอกไม้มีสระกลางห้อง จึงยืนฝั่งใต้ของสระ มองข้ามสระไปทางป้ายดอกไม้ผนังหลัง (ไม่ยืนทับสระ)
    */
   private entryFor(room: Room): { spot: THREE.Vector3; look: THREE.Vector3 } {
-    const { position_x: x, position_z: z, size_width: w, size_height: d } = room;
+    const { position_x: x, position_z: z, size_height: d } = room;
     if (/garden/.test(room.slug)) {
-      return { spot: new THREE.Vector3(x - w / 2 + 1.9, 0, z + 0.4), look: new THREE.Vector3(x + 1.5, 1.7, z - 0.4) };
+      return { spot: new THREE.Vector3(x, 0, z + d / 2 - 2.2), look: new THREE.Vector3(x, 1.5, z - d / 2) };
     }
     // ยืนค่อนไปทางหน้าห้อง (ห่างผนังหลังราว 7 ม.) เดินเข้าหาบอร์ดได้ไกลขึ้น ไม่ติดผนังตั้งแต่ก้าวแรก
     return { spot: new THREE.Vector3(x, 0, z + d / 3.5), look: new THREE.Vector3(x, 1.65, z - d / 2) };

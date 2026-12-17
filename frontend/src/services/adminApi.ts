@@ -1,7 +1,8 @@
 import axios, { AxiosError } from 'axios';
 import type { HomeHistory, Survey, SurveySummary } from '@/types';
+import { BASE, addBase, stripBase } from '@/utils/base';
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? '/api';
+const BASE_URL = import.meta.env.VITE_API_URL ?? `${BASE}/api`;
 const TOKEN_KEY = 'admin-token';
 
 /** บทบาท: superadmin = ทำได้ทุกอย่าง · admin = เหมือน superadmin แต่มองไม่เห็น superadmin · editor = ทุกอย่างยกเว้นจัดการผู้ใช้ */
@@ -106,6 +107,9 @@ export interface LayoutExhibit {
   title: L3;
   description: L3;
   image_urls: string[];
+  /** บอร์ดฉบับอังกฤษ / จีน (ว่าง = ใช้ภาพภาษาไทย) */
+  image_urls_en: string[];
+  image_urls_zh: string[];
   layout_wall: number | null;
   layout_offset: number | null;
   layout_width: number | null;
@@ -122,6 +126,8 @@ export interface ExhibitDraft {
   description: L3;
   category: string;
   image_urls: string[];
+  image_urls_en: string[];
+  image_urls_zh: string[];
   layout_wall: number | null;
   layout_offset: number | null;
   layout_width: number | null;
@@ -325,7 +331,13 @@ export const setUnauthorizedHandler = (fn: (() => void) | null) => {
 };
 
 const http = axios.create({ baseURL: `${BASE_URL}/admin`, timeout: 30_000 });
+// ข้อมูลเข้า: เติมโฟลเดอร์ย่อยให้พาธไฟล์ · ข้อมูลออก: ตัดออก (ฐานข้อมูลเก็บพาธแบบไม่มีโฟลเดอร์ย่อย)
+http.interceptors.response.use((res) => {
+  if (!(res.data instanceof Blob)) res.data = addBase(res.data);
+  return res;
+});
 http.interceptors.request.use((cfg) => {
+  if (cfg.data && typeof cfg.data === 'object' && Object.getPrototypeOf(cfg.data) === Object.prototype) cfg.data = stripBase(cfg.data);
   if (memoryToken) cfg.headers.Authorization = `Bearer ${memoryToken}`;
   return cfg;
 });

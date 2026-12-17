@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import qrcode from 'qrcode-generator';
+import { BASE } from '@/utils/base';
 
 /**
  * ส่งออก QR Code ของลิงก์ (แบบสอบถาม / หน้าแรก / ลิงก์อื่น) เป็น PNG · SVG · การ์ด A5 พร้อมพิมพ์
@@ -164,7 +165,7 @@ export function QrExport({ targets, filePrefix = 'qr' }: Props) {
   const target = targets.find((t) => t.key === key) ?? targets[0];
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const [custom, setCustom] = useState<string | null>(null);
-  const url = (custom ?? `${origin}${target?.path ?? '/'}`).trim();
+  const url = (custom ?? `${origin}${BASE}${target?.path ?? '/'}`).trim();
   const [busy, setBusy] = useState('');
   const [error, setError] = useState<string | null>(null);
 

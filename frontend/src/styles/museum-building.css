@@ -1,0 +1,911 @@
+/* ============================================================================
+ * อาคารพิพิธภัณฑ์และพื้นที่โดยรอบ (mb-*) — /building · /surroundings · การ์ดในหน้าแรก/หน้าพิพิธภัณฑ์
+ * ใช้สีจาก story.css (--st-gold*, --st-plum*, --st-cream)
+ * ========================================================================== */
+
+/* ---------- ปรากฏเมื่อเลื่อนมาถึง ---------- */
+.mb-page .rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+.mb-page .rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- ภาพหัวหน้าเต็มความกว้าง (ซูมช้าแบบภาพยนตร์) ---------- */
+.mb-hero {
+  position: relative;
+  /* ขยายเต็มความกว้างจอ (ชดเชย padding ข้างของ .home) */
+  margin: 1.2rem calc(-1 * clamp(1rem, 6vw, 5rem)) 0;
+  height: min(86vh, 54rem);
+  min-height: 30rem;
+  overflow: hidden;
+  isolation: isolate;
+  animation: mb-fade 1.1s ease both;
+}
+.mb-hero-img {
+  position: absolute;
+  inset: -4%;
+  background: #2b1520 center / cover no-repeat;
+  animation: mb-kenburns 26s ease-in-out infinite alternate;
+  z-index: -2;
+}
+.mb-pan {
+  animation-name: mb-pan;
+  animation-duration: 40s;
+}
+.mb-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 22%, rgba(25, 6, 16, 0.78), transparent 100%),
+    radial-gradient(ellipse at 50% 30%, transparent 30%, rgba(30, 8, 20, 0.55) 100%),
+    linear-gradient(180deg, rgba(30, 8, 20, 0.6) 0%, transparent 45%, transparent 60%, rgba(60, 20, 40, 0.95) 100%);
+}
+.mb-hero-map .mb-hero-shade {
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(30, 8, 20, 0.5) 100%),
+    linear-gradient(180deg, rgba(30, 8, 20, 0.6) 0%, transparent 40%, rgba(60, 20, 40, 0.92) 100%);
+}
+.mb-hero-copy {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  transform: translateX(-50%);
+  width: min(52rem, 92%);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  color: var(--st-cream);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  animation: mb-rise 1.2s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.mb-hero-map .mb-hero-copy {
+  top: auto;
+  bottom: 9%;
+}
+.mb-kicker {
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--st-gold);
+  text-transform: uppercase;
+}
+.mb-gold {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 4.2rem);
+  line-height: 1.15;
+  background: linear-gradient(100deg, #b8852c 0%, #f6e2a8 30%, #fff6dc 45%, #e9c77b 60%, #b8852c 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55));
+  animation: mb-shimmer 7s linear infinite;
+}
+.mb-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--st-gold);
+  font-size: 0.7rem;
+}
+.mb-rule i {
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--st-gold));
+}
+.mb-rule i:last-child {
+  background: linear-gradient(90deg, var(--st-gold), transparent);
+}
+.mb-hero-copy p {
+  margin: 0;
+  max-width: 44rem;
+  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
+  line-height: 1.75;
+}
+.mb-count {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--st-gold-2);
+}
+.mb-count b {
+  font-size: 1.4rem;
+  margin-right: 0.2rem;
+}
+.mb-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  width: 1.4rem;
+  height: 2.2rem;
+  margin-left: -0.7rem;
+  border: 1.5px solid rgba(246, 226, 168, 0.7);
+  border-radius: 999px;
+}
+.mb-scroll::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.4rem;
+  width: 3px;
+  height: 0.5rem;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--st-gold-2);
+  animation: mb-wheel 1.8s ease-in-out infinite;
+}
+/* ประกายทอง */
+.mb-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mb-sparks i {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: #ffe9b0;
+  box-shadow: 0 0 8px 2px rgba(255, 220, 140, 0.8);
+  opacity: 0;
+  animation: mb-spark linear infinite;
+}
+
+/* หมุดบนภาพ: เด้งขึ้นทีละจุด + วงแสงกระเพื่อม */
+.mb-pin {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--st-cream);
+  font: inherit;
+  cursor: pointer;
+  animation: mb-pop 0.7s var(--d, 0.6s) cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.mb-pin i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--st-plum-d);
+  background: linear-gradient(140deg, var(--st-gold-2), var(--st-gold) 55%, var(--st-gold-d));
+  border: 2px solid #fff6dc;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s;
+}
+.mb-pin i::before,
+.mb-pin i::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(246, 226, 168, 0.8);
+  animation: mb-ring 2.4s ease-out infinite;
+}
+.mb-pin i::after {
+  animation-delay: 1.2s;
+}
+.mb-pin span {
+  padding: 0.45rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(40, 14, 28, 0.72);
+  border: 1px solid rgba(233, 199, 123, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 0.98rem;
+  white-space: nowrap;
+  transition: background 0.25s, transform 0.25s;
+}
+.mb-pin:hover i,
+.mb-pin:focus-visible i {
+  transform: scale(1.12);
+}
+.mb-pin:hover span,
+.mb-pin:focus-visible span {
+  background: rgba(233, 199, 123, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ---------- เส้นเวลา: สลับซ้าย-ขวา เส้นทองกลาง เลขปีตัวใหญ่ ---------- */
+.mb-timeline {
+  position: relative;
+}
+.mb-eras {
+  list-style: none;
+  margin: 0 0 2.4rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.mb-eras li {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid rgba(233, 199, 123, 0.35);
+  background: linear-gradient(160deg, rgba(233, 199, 123, 0.14), rgba(255, 255, 255, 0.03));
+  overflow: hidden;
+}
+.mb-eras b {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--st-gold-2);
+}
+.mb-eras span {
+  font-size: 0.88rem;
+  color: var(--st-cream);
+}
+.mb-steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.3rem;
+}
+.mb-steps::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, transparent, var(--st-gold) 6%, var(--st-gold) 94%, transparent);
+  opacity: 0.6;
+}
+.mb-steps li {
+  position: relative;
+  width: calc(50% - 2.2rem);
+}
+.mb-steps li:nth-child(odd) {
+  justify-self: start;
+}
+.mb-steps li:nth-child(even) {
+  justify-self: end;
+}
+.mb-steps li.rv {
+  transform: translateX(-40px);
+}
+.mb-steps li:nth-child(even).rv {
+  transform: translateX(40px);
+}
+.mb-steps li.rv.is-in {
+  transform: none;
+}
+.mb-dot {
+  position: absolute;
+  top: 1.4rem;
+  right: calc(-2.2rem - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #4a1c35;
+  border: 2px solid var(--st-gold);
+  transition: background 0.6s 0.3s, box-shadow 0.6s 0.3s;
+}
+.mb-steps li:nth-child(even) .mb-dot {
+  right: auto;
+  left: calc(-2.2rem - 8px);
+}
+.mb-steps li.is-in .mb-dot {
+  background: var(--st-gold-2);
+  box-shadow: 0 0 0 6px rgba(233, 199, 123, 0.2), 0 0 18px 4px rgba(255, 220, 140, 0.55);
+}
+.mb-step {
+  position: relative;
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(233, 199, 123, 0.22);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  color: var(--st-cream);
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.mb-step:hover,
+.mb-step:focus-visible {
+  border-color: var(--st-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+}
+/* เลขปีตัวใหญ่โปร่งขอบทองด้านหลังการ์ด */
+.mb-step-year {
+  position: relative;
+  color: var(--st-gold-2);
+  font-size: 1.15rem;
+}
+.mb-step-year::after {
+  content: attr(data-year);
+  position: absolute;
+  right: -0.4rem;
+  top: -1.6rem;
+  font-size: 4.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(233, 199, 123, 0.28);
+  pointer-events: none;
+}
+.mb-step-text {
+  position: relative;
+  color: var(--text-dim);
+  font-size: 0.93rem;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mb-step-media {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.mb-step-media img {
+  height: 4.6rem;
+  max-width: 8.5rem;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+.mb-play {
+  font-style: normal;
+  font-size: 0.8rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--st-gold-2), var(--st-gold));
+  color: var(--st-plum-d);
+  font-weight: 700;
+}
+.mb-film-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.mb-film {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 1.4rem 0.6rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 199, 123, 0.6);
+  background: rgba(233, 199, 123, 0.1);
+  color: var(--st-gold-2);
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.mb-film i {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  font-style: normal;
+  background: linear-gradient(140deg, var(--st-gold-2), var(--st-gold) 55%, var(--st-gold-d));
+  color: var(--st-plum-d);
+  animation: mb-breathe 2.4s ease-in-out infinite;
+}
+.mb-film:hover {
+  background: rgba(233, 199, 123, 0.22);
+}
+
+/* ---------- การ์ดหัวข้อ/สถานที่: ภาพซูม + แสงทองวิ่งผ่าน ---------- */
+.mb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.1rem;
+}
+.mb-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 0;
+  text-align: left;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(233, 199, 123, 0.25);
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  color: var(--st-cream);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s, opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+.mb-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 236, 190, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+.mb-card:hover,
+.mb-card:focus-visible {
+  border-color: var(--st-gold);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+.mb-card:hover::after,
+.mb-card:focus-visible::after {
+  transform: translateX(120%);
+}
+.mb-card-img {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.mb-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mb-card:hover .mb-card-img img,
+.mb-card:focus-visible .mb-card-img img {
+  transform: scale(1.08);
+}
+.mb-card-img i {
+  position: absolute;
+  font-style: normal;
+  font-size: 2.2rem;
+  color: var(--st-gold-2);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+/* การ์ดที่ไม่มีภาพ: ใช้แผนที่ภาพวาดของโซนนั้น โทนซีเปีย (ตำแหน่งต่างกันทุกใบ) */
+.mb-card-img img.is-map {
+  filter: sepia(0.55) saturate(0.85) brightness(0.8);
+  transform: scale(2.2);
+}
+.mb-card:hover .mb-card-img img.is-map,
+.mb-card:focus-visible .mb-card-img img.is-map {
+  transform: scale(2.35);
+}
+.mb-card-img .mb-play {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+}
+.mb-card-body {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.95rem 1.05rem 1.1rem;
+}
+.mb-card-body b {
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.mb-card-body span {
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mb-card-body small {
+  color: var(--st-gold);
+  font-weight: 600;
+}
+
+/* ---------- แท็บโซนแผนที่ ---------- */
+.mb-tabs {
+  position: relative;
+  z-index: 2;
+  max-width: 78rem;
+  margin: -1.8rem auto 1.2rem;
+  padding: 0 clamp(0.8rem, 2vw, 1.3rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.mb-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 199, 123, 0.45);
+  background: rgba(60, 20, 40, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--st-cream);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s;
+}
+.mb-tabs button:hover {
+  transform: translateY(-2px);
+}
+.mb-tabs button b {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: rgba(233, 199, 123, 0.25);
+  font-size: 0.85rem;
+}
+.mb-tabs button.is-on {
+  background: linear-gradient(140deg, var(--st-gold-2), var(--st-gold) 55%, var(--st-gold-d));
+  color: var(--st-plum-d);
+  border-color: transparent;
+}
+
+/* ---------- การ์ดในหน้าแรก / หน้าพิพิธภัณฑ์ ---------- */
+.mb-home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.mb-home-grid.is-one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mb-home-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 17rem;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #3f1830;
+  border: 1px solid rgba(233, 199, 123, 0.3);
+  color: var(--st-cream);
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.mb-home-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: center / cover no-repeat;
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mb-home-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 25%, rgba(30, 8, 20, 0.88));
+}
+.mb-home-card:hover,
+.mb-home-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--st-gold);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+}
+.mb-home-card:hover .mb-home-img,
+.mb-home-card:focus-visible .mb-home-img {
+  transform: scale(1.07);
+}
+.mb-home-copy {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  padding: 1.2rem 1.3rem;
+}
+.mb-home-card small {
+  color: var(--st-gold);
+  letter-spacing: 0.08em;
+}
+.mb-home-card b {
+  font-size: 1.4rem;
+}
+.mb-home-card .ss-cta {
+  font-style: normal;
+}
+.mb-source {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin: 2rem 0 0;
+}
+
+/* ---------- หน้าต่างอ่านเรื่องราว (เปิดแบบซูมนุ่ม) ---------- */
+.mb-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.5rem, 3vw, 2rem);
+  background: rgba(20, 6, 14, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: mb-fade 0.3s ease both;
+}
+.mb-sheet {
+  position: relative;
+  width: min(72rem, 100%);
+  max-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fbf6ee;
+  color: #3a2230;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(233, 199, 123, 0.6);
+  animation: mb-zoomin 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+.mb-sheet.is-text {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(48rem, 100%);
+}
+/* มีแต่สื่อ ไม่มีข้อความ: สื่อเต็มกว้าง + แถบชื่อเรื่องด้านล่าง */
+.mb-sheet.is-media {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(64rem, 100%);
+  background: var(--st-plum-d);
+}
+.mb-sheet.is-media .mb-media {
+  padding: 3.2rem 1rem 0.6rem;
+  max-height: none;
+}
+.mb-sheet.is-media .mb-media video,
+.mb-sheet.is-media .mb-main img {
+  max-height: 70vh;
+}
+.mb-sheet.is-media .mb-text {
+  padding: 0.6rem 1.4rem 1.1rem;
+  background: var(--st-plum-d);
+  text-align: center;
+}
+.mb-sheet.is-media .mb-text h2 {
+  margin: 0;
+  padding: 0;
+  color: #f9f1f5;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+.mb-sheet.is-media .mb-text h2::after {
+  margin: 0.5rem auto 0;
+}
+.mb-sheet.is-media .mb-year {
+  color: #e9c77b;
+}
+.mb-media {
+  display: grid;
+  align-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: radial-gradient(ellipse at 50% 0%, #6b2a4b, var(--st-plum-d));
+  overflow-y: auto;
+  max-height: calc(100vh - 4rem);
+}
+.mb-media video {
+  width: 100%;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.mb-main {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.mb-main img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+  animation: mb-fade 0.4s ease both;
+}
+.mb-thumbs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.mb-thumbs button {
+  width: 4.2rem;
+  height: 3.1rem;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.mb-thumbs button:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.mb-thumbs button.is-on {
+  border-color: var(--st-gold);
+  opacity: 1;
+}
+.mb-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mb-text {
+  padding: 1.8rem 1.8rem 1.5rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 4rem);
+}
+.mb-text h2 {
+  margin: 0.2rem 0 0.9rem;
+  padding-right: 2.2rem;
+  color: var(--st-plum);
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+}
+.mb-text h2::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--st-gold-d), var(--st-gold));
+}
+.mb-text p {
+  line-height: 1.9;
+  margin: 0 0 0.9rem;
+}
+.mb-text p:first-of-type {
+  font-size: 1.05em;
+  color: #2d1724;
+}
+.mb-year {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: #9a6a2a;
+}
+
+/* ---------- แอนิเมชัน ---------- */
+@keyframes mb-kenburns {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.12) translate(-1.5%, -1%); }
+}
+@keyframes mb-pan {
+  from { transform: scale(1.08) translate(-3%, 0); }
+  to { transform: scale(1.12) translate(3%, -2%); }
+}
+@keyframes mb-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -20% 0; }
+}
+@keyframes mb-rise {
+  from { opacity: 0; transform: translate(-50%, 30px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes mb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mb-pop {
+  from { opacity: 0; transform: translate(-50%, -60%) scale(0.4); }
+  to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+@keyframes mb-ring {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(2.1); opacity: 0; }
+}
+@keyframes mb-spark {
+  0% { transform: translateY(0); opacity: 0; }
+  12% { opacity: 0.9; }
+  85% { opacity: 0.6; }
+  100% { transform: translateY(-85vh); opacity: 0; }
+}
+@keyframes mb-wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(0.8rem); opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes mb-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(233, 199, 123, 0.6); }
+  50% { box-shadow: 0 0 0 10px rgba(233, 199, 123, 0); }
+}
+@keyframes mb-zoomin {
+  from { opacity: 0; transform: scale(0.92) translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- จอแคบ ---------- */
+@media (max-width: 900px) {
+  .mb-steps::before {
+    left: 0.5rem;
+  }
+  .mb-steps li,
+  .mb-steps li:nth-child(even) {
+    width: auto;
+    justify-self: stretch;
+    margin-left: 2rem;
+  }
+  .mb-steps li.rv,
+  .mb-steps li:nth-child(even).rv {
+    transform: translateY(24px);
+  }
+  .mb-dot,
+  .mb-steps li:nth-child(even) .mb-dot {
+    left: calc(-1.5rem - 8px);
+    right: auto;
+  }
+}
+@media (max-width: 800px) {
+  .mb-hero {
+    height: 78vh;
+    min-height: 34rem;
+  }
+  .mb-sheet {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+  .mb-media,
+  .mb-text {
+    max-height: none;
+    overflow: visible;
+  }
+  .mb-eras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mb-home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mb-pin i {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .mb-pin span {
+    font-size: 0.75rem;
+    white-space: normal;
+    max-width: 7rem;
+    text-align: center;
+  }
+  .mb-step-year::after {
+    font-size: 3.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mb-hero-img,
+  .mb-gold,
+  .mb-sparks i,
+  .mb-pin i::before,
+  .mb-pin i::after,
+  .mb-film i,
+  .mb-scroll::after {
+    animation: none;
+  }
+  .mb-page .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

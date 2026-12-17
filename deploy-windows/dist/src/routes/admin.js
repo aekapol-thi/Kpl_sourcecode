@@ -87,6 +87,11 @@ exports.adminRouter.get('/news', (0, errorHandler_1.asyncHandler)(async (_req, r
 exports.adminRouter.post('/news', (0, errorHandler_1.asyncHandler)(async (req, res) => { const r = await newsService.adminSave(null, req.body); await bust(); return respond.ok(res, r, undefined, 201); }));
 exports.adminRouter.put('/news/:id', (0, errorHandler_1.asyncHandler)(async (req, res) => { const r = await newsService.adminSave(req.params.id, req.body); await bust(); return respond.ok(res, r); }));
 exports.adminRouter.delete('/news/:id', (0, errorHandler_1.asyncHandler)(async (req, res) => { const r = await newsService.adminRemove(req.params.id); await bust(); return respond.ok(res, r); }));
+// ตารางคะแนนเกม: ดู/ลบรายชื่อ (เช่น ชื่อไม่เหมาะสม) — ลบทั้งตารางเฉพาะ Superadmin
+const gameScores = require("../services/gameScoreService");
+exports.adminRouter.get('/games/:game/leaderboard', (0, errorHandler_1.asyncHandler)(async (req, res) => respond.ok(res, await gameScores.leaderboard(req.params.game, String(req.query.level ?? '')))));
+exports.adminRouter.delete('/games/scores/:id', (0, errorHandler_1.asyncHandler)(async (req, res) => respond.ok(res, { deleted: await gameScores.removeScore(Number(req.params.id)) })));
+exports.adminRouter.delete('/games/:game/scores', superOnly, (0, errorHandler_1.asyncHandler)(async (req, res) => respond.ok(res, { deleted: await gameScores.clearScores(req.params.game, req.query.level === undefined ? undefined : String(req.query.level)) })));
 exports.adminRouter.get('/exhibitions', (0, errorHandler_1.asyncHandler)(admin.listExhibitions));
 exports.adminRouter.patch('/exhibitions/:id', (0, errorHandler_1.asyncHandler)(admin.setPublished));
 exports.adminRouter.get('/ai-settings', superOnly, (0, errorHandler_1.asyncHandler)(admin.getAiSettings));
@@ -106,10 +111,11 @@ exports.adminRouter.delete('/knowledge-sources/:id', superOnly, (0, errorHandler
 exports.adminRouter.post('/ai-settings/web-test', superOnly, (0, errorHandler_1.asyncHandler)(admin.testWebSearch));
 // นับผู้เข้าชม
 exports.adminRouter.get('/visits/summary', (0, errorHandler_1.asyncHandler)(admin.visitsSummary));
-exports.adminRouter.post('/visits/adjust', (0, errorHandler_1.asyncHandler)(admin.visitsAdjust));
-exports.adminRouter.patch('/visits/daily/:day', (0, errorHandler_1.asyncHandler)(admin.visitsSetDay));
+// แก้ไขยอดผู้เข้าชมรวม / ตัวเลขรายวัน: เฉพาะ Superadmin
+exports.adminRouter.post('/visits/adjust', superOnly, (0, errorHandler_1.asyncHandler)(admin.visitsAdjust));
+exports.adminRouter.patch('/visits/daily/:day', superOnly, (0, errorHandler_1.asyncHandler)(admin.visitsSetDay));
 exports.adminRouter.put('/visits/settings', (0, errorHandler_1.asyncHandler)(admin.visitsSettings));
-exports.adminRouter.post('/visits/reset', (0, errorHandler_1.asyncHandler)(admin.visitsReset));
+exports.adminRouter.post('/visits/reset', superOnly, (0, errorHandler_1.asyncHandler)(admin.visitsReset)); // ล้างสถิติ: Superadmin เท่านั้น
 // จัดวางภาพ / ชิ้นงานบนผนัง
 exports.adminRouter.get('/exhibitions/:id/layout', (0, errorHandler_1.asyncHandler)(admin.getLayout));
 exports.adminRouter.post('/exhibits', (0, errorHandler_1.asyncHandler)(admin.createExhibit));

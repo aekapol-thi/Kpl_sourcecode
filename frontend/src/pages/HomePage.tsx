@@ -2,14 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '@/services/api';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { GamesMenu } from '@/components/GamesMenu';
 import { SurveyLink } from '@/components/SurveyLink';
 import { HOME_UI, KPI_CONTACT } from '@/data/homeUi';
 import { DeveloperCredit } from '@/components/DeveloperCredit';
 import { ExhibitGallery } from '@/components/ExhibitGallery';
+import { StoryShowcase } from '@/components/StoryShowcase';
+import { TimelineInfographic } from '@/components/TimelineInfographic';
+import { STORY_UI } from '@/data/storyUi';
+import { BuildingShowcase } from '@/pages/MuseumBuildingPages';
 import type { Exhibit, ExhibitionSummary, HomeHistory, L3Text, Room } from '@/types';
 import { DEFAULT_HISTORY } from '@/data/homeHistoryDefault';
+import { BASE, withBase } from '@/utils/base';
 
 const FEATURE_KEYS = ['tour', 'lang'] as const;
 const FEATURE_ICONS: Record<(typeof FEATURE_KEYS)[number], string> = {
@@ -23,14 +27,6 @@ const DUST = Array.from({ length: 18 }, (_, i) => ({
   delay: `${(i * 1.7) % 12}s`,
   dur: `${14 + (i % 7) * 3}s`,
 }));
-
-/** สีของขั้นบันได: ไล่จากทอง (อดีต) ไปน้ำเงินอ่อน (ปัจจุบัน) */
-function stepColor(i: number, n: number) {
-  const a = [227, 184, 102];
-  const b = [155, 217, 177];
-  const k = n <= 1 ? 0 : i / (n - 1);
-  return `rgb(${a.map((v, c) => Math.round(v + (b[c] - v) * k)).join(',')})`;
-}
 
 /** ตัวเลขที่นับขึ้นจาก 0 เมื่อปรากฏ */
 function CountUp({ value }: { value: number }) {
@@ -108,7 +104,7 @@ export function HomePage() {
           if (cancelled) return;
           // ระบบยังไม่ได้ติดตั้ง → พาไปหน้าติดตั้ง (โหลดเต็มหน้า ไม่ผ่าน React Router)
           if (err?.response?.data?.error?.code === 'NOT_INSTALLED') {
-            window.location.assign('/install/');
+            window.location.assign(`${BASE}/install/`);
             return;
           }
           if (attempt < 8) {
@@ -233,8 +229,15 @@ export function HomePage() {
   const goTo = params.get('go');
   useEffect(() => {
     if (!goTo) return;
-    const id = setTimeout(() => scrollTo(goTo), 400);
-    return () => clearTimeout(id);
+    // บางส่วน (เช่น การ์ดนิทรรศการ) แสดงหลังโหลดข้อมูลเสร็จ — รอจนองค์ประกอบมีแล้วค่อยเลื่อน (สูงสุด ~6 วินาที)
+    let tries = 0;
+    const id = setInterval(() => {
+      if (document.getElementById(goTo) || ++tries > 20) {
+        clearInterval(id);
+        setTimeout(() => scrollTo(goTo), 150);
+      }
+    }, 300);
+    return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [goTo, history]);
 
@@ -251,24 +254,24 @@ export function HomePage() {
       </div>
 
       <header className="tp-header">
-        <button type="button" className="tp-brand" onClick={() => scrollTo('top')} aria-label={ui(HOME_UI.nav.home)}>
-          <img className="tp-logo" src="/images/brand/king.png" alt="สถาบันพระปกเกล้า" width="300" height="300" decoding="async" />
+        <Link to="/" className="tp-brand" aria-label={ui(HOME_UI.nav.viewer)}>
+          <img className="tp-logo" src={withBase('/images/brand/king.png')} alt="สถาบันพระปกเกล้า" width="300" height="300" decoding="async" />
           <span className="tp-brand-text">
             <b>QUEEN RAMBHAI BARNI · 120 / 100</b>
             <small>{ui(HOME_UI.brandSub)}</small>
           </span>
-        </button>
+        </Link>
 
         <nav className="tp-nav" aria-label="main">
           <button type="button" className="tp-nav-item is-on" onClick={() => scrollTo('top')}>{ui(HOME_UI.nav.home)}</button>
-          <Link to="/museum" className="tp-nav-item">{ui(HOME_UI.nav.museum)}</Link>
+          <button type="button" className="tp-nav-item" onClick={() => scrollTo('stories')}>{ui(STORY_UI.menu.exhibitions)}</button>
+          <Link to="/museum" className="tp-nav-item">{ui(STORY_UI.menu.museum)}</Link>
           <Link to="/news" className="tp-nav-item">{ui(HOME_UI.nav.news)}</Link>
         </nav>
 
         <div className="tp-actions">
           <SurveyLink />
           <GamesMenu />
-          <LanguageSwitcher />
           <Link to="/admin" className="tp-admin" title={ui(HOME_UI.nav.admin)} aria-label={ui(HOME_UI.nav.admin)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5Z" /></svg>
           </Link>
@@ -315,7 +318,7 @@ export function HomePage() {
         <aside className="hm-card hm-ar hm-rise" style={{ animationDelay: '0.18s' }}>
           <img
             className="hm-ar-art"
-            src="/images/brand/exhibition-booth.webp"
+            src={withBase('/images/brand/exhibition-booth.webp')}
             alt={ui(HOME_UI.halls.title)}
             width="1312"
             height="1199"
@@ -346,6 +349,14 @@ export function HomePage() {
           )}
         </aside>
       </section>
+
+      {/* ── เลือกชมนิทรรศการ: การ์ดห้องย่อส่วนพร้อมบอร์ดจริง → หน้าอ่านบอร์ดของแต่ละหัวข้อ ─────────────── */}
+      {primary && (roomsBySlug[primary.slug]?.length ?? 0) > 0 && (
+        <StoryShowcase rooms={roomsBySlug[primary.slug]} exhibits={exhibitsBySlug[primary.slug] ?? []} />
+      )}
+
+      {/* ── อาคารพิพิธภัณฑ์และพื้นที่โดยรอบ (เนื้อหาของสถาบันพระปกเกล้า) ─────────────── */}
+      <BuildingShowcase />
 
       {/* ── โซนจัดแสดงและไฮไลต์ (การ์ดห้องของทุกนิทรรศการ) ─────────────── */}
       <section className="tp-section" id="halls" data-reveal>
@@ -421,30 +432,7 @@ export function HomePage() {
           {history.timeline.length > 0 && (
             <>
               <h3 className="hm-sub">{t('home.history.timeline')}</h3>
-              <ol className="hm-steps" style={{ ['--n' as string]: history.timeline.length }}>
-                {history.timeline.map((it, i) => {
-                  const big = it.year.th.match(/\d{4}/)?.[0];
-                  const n = history.timeline.length;
-                  return (
-                    <li
-                      key={i}
-                      data-reveal
-                      style={{ ['--i' as string]: i, ['--c' as string]: stepColor(i, n), transitionDelay: `${Math.min(i, 3) * 0.07}s` }}
-                    >
-                      <span className="hm-step-node" aria-hidden="true" />
-                      <div className="hm-step-card">
-                        {big && <span className="hm-step-big" aria-hidden="true">{big}</span>}
-                        <div className="hm-step-head">
-                          <span className="hm-step-no">{String(i + 1).padStart(2, '0')}</span>
-                          <span className="hm-year">{pick(it.year)}</span>
-                        </div>
-                        <h4>{pick(it.title)}</h4>
-                        <p>{pick(it.text)}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
+              <TimelineInfographic items={history.timeline} />
             </>
           )}
 
@@ -469,7 +457,7 @@ export function HomePage() {
         <div className="tp-foot-grid">
           <div>
             <b className="tp-foot-brand">
-              <img className="tp-logo tp-logo-foot" src="/images/brand/king.png" alt="สถาบันพระปกเกล้า" width="300" height="300" loading="lazy" decoding="async" />
+              <img className="tp-logo tp-logo-foot" src={withBase('/images/brand/king.png')} alt="สถาบันพระปกเกล้า" width="300" height="300" loading="lazy" decoding="async" />
               QUEEN RAMBHAI BARNI · 120 / 100
             </b>
             <p>{ui(HOME_UI.footer.about)}</p>

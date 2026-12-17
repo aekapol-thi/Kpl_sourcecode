@@ -61,7 +61,7 @@ export function ExhibitGallery({ rooms, exhibits }: Props) {
           <button type="button" className="xg-tile" key={e.id} onClick={() => setOpen(k)} aria-label={e.title}>
             <img src={e.image_urls[0]} alt="" loading="lazy" decoding="async" />
             <span className="xg-shade" aria-hidden="true" />
-            <span className="xg-tag">{zoneTag(roomIndex.get(e.room_id)!.room.name, roomIndex.get(e.room_id)!.i)}</span>
+            <span className="xg-tag">{zoneTag(roomIndex.get(e.room_id)!.room.name, roomIndex.get(e.room_id)!.i, roomIndex.get(e.room_id)!.room.slug) || '◈'}</span>
             <span className="xg-cap">{e.title}</span>
           </button>
         ))}
@@ -84,7 +84,7 @@ export function ExhibitGallery({ rooms, exhibits }: Props) {
             <img src={cur.image_urls[0]} alt={cur.title} />
             <figcaption>
               <small>
-                {ui(HOME_UI.halls.zone)} {zoneTag(curRoom.room.name, curRoom.i)} · {zoneTitleOf(curRoom.room.name)} · {(open ?? 0) + 1}/{list.length}
+                {zoneTag(curRoom.room.name, curRoom.i, curRoom.room.slug) ? `${ui(HOME_UI.halls.zone)} ${zoneTag(curRoom.room.name, curRoom.i, curRoom.room.slug)} · ` : ''}{zoneTitleOf(curRoom.room.name)} · {(open ?? 0) + 1}/{list.length}
               </small>
               <strong>{cur.title}</strong>
               {cur.description && <p>{cur.description}</p>}

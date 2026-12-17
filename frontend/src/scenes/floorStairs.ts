@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Room } from '@/types';
+import { stairsLabel } from './sceneText';
 
 /**
  * บันไดขึ้นชั้นบน: ห้องที่มีประตูไปชั้นที่สูงกว่า จะมีบันไดไม้เดินขึ้นได้จริงชิดผนังตะวันออก ขึ้นไปทางผนังหลัง (เหนือ)
@@ -143,7 +144,7 @@ export function buildFloorStairs(room: Room, toFloor: number): THREE.Group {
   add(brass, 0.11, 0.025, doorW + 0.3, wallX - 0.035, top + doorH + 0.19, doorZ);
   const plate = new THREE.Mesh(
     new THREE.PlaneGeometry(1.5, 0.375),
-    new THREE.MeshBasicMaterial({ map: plaqueTexture(`▲ ชั้น ${toFloor} · Floor ${toFloor}`), toneMapped: false })
+    new THREE.MeshBasicMaterial({ map: plaqueTexture(stairsLabel(toFloor)), toneMapped: false })
   );
   plate.position.set(wallX - 0.02, top + doorH + 0.5, doorZ);
   plate.rotation.y = -Math.PI / 2;

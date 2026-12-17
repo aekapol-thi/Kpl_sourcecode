@@ -12,7 +12,8 @@ const DEVICE_LABEL: Record<string, string> = { mobile: '📱 มือถือ/
 const pageLabel = (p: string) => (p === '/' ? 'หน้าแรก' : p.replace('/exhibition/', 'นิทรรศการ: '));
 
 /** Dashboard ผู้เข้าชม + เครื่องมือแก้ไขจำนวนนับ */
-export function VisitorsPanel({ adminName = 'ผู้ดูแลระบบ' }: { adminName?: string }) {
+/** isSuper: แก้ไขยอดรวม/ตัวเลขรายวัน และล้างสถิติ ได้เฉพาะ Superadmin (เซิร์ฟเวอร์บังคับซ้ำ) */
+export function VisitorsPanel({ adminName = 'ผู้ดูแลระบบ', isSuper = false }: { adminName?: string; isSuper?: boolean }) {
   const [days, setDays] = useState(30);
   // รายงาน PDF: เก็บข้อมูล 365 วัน (สำหรับสรุปรายเดือน/รายปี) แล้วเปิดหน้าต่างพิมพ์ (บันทึกเป็น PDF)
   const [report, setReport] = useState<{ longData: VisitSummary | null; key: number } | null>(null);
@@ -118,9 +119,9 @@ export function VisitorsPanel({ adminName = 'ผู้ดูแลระบบ' 
         />
       </div>
 
-      <TotalEditor data={data} onError={setError} onDone={done} />
-      <DayEditor data={data} onError={setError} onDone={done} />
-      <Dangerous data={data} onError={setError} onDone={done} />
+      {isSuper && <TotalEditor data={data} onError={setError} onDone={done} />}
+      {isSuper && <DayEditor data={data} onError={setError} onDone={done} />}
+      {isSuper && <Dangerous data={data} onError={setError} onDone={done} />}
       <History data={data} />
 
       {report && <VisitorReport key={report.key} data={data} longData={report.longData} adminName={adminName} onDone={() => setReport(null)} />}

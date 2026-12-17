@@ -1,9 +1,5 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch, useAppSelector } from '@/store';
-import { setQuality } from '@/store/exhibitionSlice';
-import { LanguageSwitcher } from './LanguageSwitcher';
-import type { Quality } from '@/types';
+import { useAppSelector } from '@/store';
 
 interface Props {
   fps: number;
@@ -11,12 +7,10 @@ interface Props {
   isFullscreen: boolean;
 }
 
-export function NavigationControls({ fps, onToggleFullscreen, isFullscreen }: Props) {
+export function NavigationControls(_props: Props) {
   const { t } = useTranslation();
-  const dispatch = useAppDispatch();
-  const { exhibition, quality } = useAppSelector((s) => s.exhibition);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-
+  const { exhibition } = useAppSelector((s) => s.exhibition);
+  
   const isTouch = typeof window !== 'undefined' && 'ontouchstart' in window;
 
   return (
@@ -24,53 +18,6 @@ export function NavigationControls({ fps, onToggleFullscreen, isFullscreen }: Pr
       <div className="breadcrumb">
         <span className="breadcrumb-title" title={exhibition?.title}>{exhibition?.title}</span>
       </div>
-
-      <div className="control-bar">
-        {/* การเลือกชั้น/โซนย้ายไปอยู่ที่ ZoneNavigator (แถบบนกลางจอ) */}
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={onToggleFullscreen}
-          aria-label={isFullscreen ? t('buttons.exitFullscreen') : t('buttons.fullscreen')}
-        >
-          {isFullscreen ? '🗗' : '⛶'}
-        </button>
-
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={() => setSettingsOpen((v) => !v)}
-          aria-expanded={settingsOpen}
-          aria-label={t('nav.settings')}
-        >
-          ⚙
-        </button>
-      </div>
-
-      {settingsOpen && (
-        <div className="settings-panel">
-          <h3>{t('nav.settings')}</h3>
-
-          <label className="setting-row">
-            <span>{t('controls.quality')}</span>
-            <select
-              value={quality}
-              onChange={(e) => dispatch(setQuality(e.target.value as Quality))}
-            >
-              <option value="low">{t('controls.qualityLow')}</option>
-              <option value="medium">{t('controls.qualityMedium')}</option>
-              <option value="high">{t('controls.qualityHigh')}</option>
-            </select>
-          </label>
-
-          <div className="setting-row">
-            <span>{t('language')}</span>
-            <LanguageSwitcher />
-          </div>
-
-          <p className="fps-readout">FPS: {fps}</p>
-        </div>
-      )}
 
       <div className="control-hints">
         <strong>{t('controls.title')}</strong>

@@ -1,5 +1,23 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.DEFAULT_HISTORY = exports.homeHistorySchema = void 0;
+exports.getHomeHistory = getHomeHistory;
+exports.saveHomeHistory = saveHomeHistory;
+const zod_1 = require("zod");
+const db_1 = require("../config/db");
+const logger_1 = require("../config/logger");
+/** เนื้อหาประวัติบนหน้าแรก — Admin แก้ไขได้จากเมนู "หน้าแรก" (3 ภาษา) */
+const KEY = 'home.history';
+const l3 = zod_1.z.object({ th: zod_1.z.string().max(4000), en: zod_1.z.string().max(4000).default(''), zh: zod_1.z.string().max(4000).default('') });
+exports.homeHistorySchema = zod_1.z.object({
+    title: l3,
+    intro: l3,
+    highlights: zod_1.z
+        .array(zod_1.z.object({ icon: zod_1.z.string().max(8).default('🏛️'), title: l3, text: l3 }))
+        .max(6),
+    timeline: zod_1.z.array(zod_1.z.object({ year: l3, title: l3, text: l3 })).max(24),
+    source: l3,
+});
 exports.DEFAULT_HISTORY = {
   "title": {
     "th": "ประวัติ สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินีในรัชกาลที่ ๗",

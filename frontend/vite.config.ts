@@ -3,9 +3,26 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
 
-export default defineConfig({
+// เว็บจริงอยู่ในโฟลเดอร์ย่อย https://kingprajadhipokmuseum.com/kpl/ → build ใช้ base '/kpl/'
+// (เปลี่ยนได้ด้วย VITE_BASE เช่น VITE_BASE=/ เพื่อวางที่รากโดเมน) · dev server ใช้ '/'
+export default defineConfig(({ command }) => {
+  const raw = process.env.VITE_BASE ?? (command === 'build' ? '/kpl/' : '/');
+  const base = raw.replace(/[/]+$/, '') + '/';
+  const B = base === '/' ? '' : base.slice(0, -1);
+  // รหัสรุ่นของการบิลด์ครั้งนี้ — หน้าเว็บใช้เทียบกับ build.txt เพื่อล้างแคชเองเมื่อมีรุ่นใหม่ (src/utils/autoUpdate.ts)
+  const buildId = 'b' + Date.now().toString(36);
+  return {
+  base,
+  define: { __BUILD_ID__: JSON.stringify(buildId) },
   plugins: [
     react(),
+    {
+      name: 'build-id',
+      apply: 'build',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'build.txt', source: buildId });
+      },
+    },
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/*.png'],
@@ -17,11 +34,13 @@ export default defineConfig({
         background_color: '#67203e',
         display: 'fullscreen',
         orientation: 'landscape',
-        start_url: '/',
+        start_url: base,
+        scope: base,
+        id: base,
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
+          { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
+          { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
@@ -30,11 +49,12 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         // หน้าติดตั้ง (/install) และ API เป็นของ backend ไม่ใช่หน้าเว็บ React
         // ห้าม service worker ตอบ index.html แทน ไม่งั้น React Router จะเด้งกลับหน้าแรก
-        navigateFallbackDenylist: [/^\/install/, /^\/api\//],
+        navigateFallbackDenylist: [new RegExp(`^${B}/install`), new RegExp(`^${B}/api/`)],
         runtimeCaching: [
           {
             // โมเดล/เท็กซ์เจอร์: cache-first เพราะไม่ค่อยเปลี่ยนและโหลดหนัก
-            urlPattern: /\.(?:glb|gltf|bin|ktx2|hdr|jpg|jpeg|png|webp|mp3|mp4)$/i,
+            // วิดีโอยาว (/videos/) ไม่ผ่านแคชนี้ — เบราว์เซอร์ต้องขอเป็นช่วง (Range) เพื่อเลื่อนดูได้และไม่โหลดทั้งไฟล์
+            urlPattern: ({ url }) => !url.pathname.startsWith(`${B}/videos/`) && /\.(?:glb|gltf|bin|ktx2|hdr|jpg|jpeg|png|webp|mp3|mp4)$/i.test(url.pathname),
             handler: 'CacheFirst',
             options: {
               cacheName: 'exhibition-assets',
@@ -77,4 +97,5 @@ export default defineConfig({
       },
     },
   },
+  };
 });

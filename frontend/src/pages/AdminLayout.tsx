@@ -10,6 +10,7 @@ import {
 import type { DoorDef, Exhibit, Room } from '@/types';
 import { blockedWalls, heightOf, nicheSides, styleOf, wallOpenings, type Opening } from '@/scenes/interiors';
 import { ImgSize } from '@/components/ImageInfo';
+import { showsIn3D } from '@/store/exhibitionSlice';
 import { computeRoomLayout, resolveDoors, PANEL_MAX_WIDTH, WALL_DEFAULT_Y, WALL_PANEL_HEIGHT, wallBasis, wallPoint } from '@/scenes/standeeLayout';
 
 const CATEGORIES: [string, string][] = [
@@ -93,6 +94,9 @@ export function LayoutPanel() {
   // ภาพที่แก้ไขค้างไว้แต่ยังไม่บันทึก (เก็บไว้เมื่อสลับไปแก้ภาพอื่น จะไม่หายและไม่ต้องกดยืนยัน)
   const [pending, setPending] = useState<Record<string, ExhibitDraft>>({});
   const fileRef = useRef<HTMLInputElement>(null);
+  /** ภาษาของบอร์ดที่กำลังนำเข้า: ไทย / อังกฤษ / จีน */
+  const [imgLang, setImgLang] = useState<'th' | 'en' | 'zh'>('th');
+  const imgKey = imgLang === 'th' ? 'image_urls' : imgLang === 'en' ? 'image_urls_en' : 'image_urls_zh';
 
   useEffect(() => {
     adminApi
@@ -128,6 +132,8 @@ export function LayoutPanel() {
 
   const room = rooms.find((r) => r.id === roomId);
   const roomExhibits = useMemo(() => exhibits.filter((e) => e.room_id === roomId).sort((a, b) => a.display_order - b.display_order), [exhibits, roomId]);
+  /** ภาพที่ห้องนี้ไม่แสดงในฉาก 3 มิติ (ห้องแสดงหลักไม่มีบอร์ด · ห้องเกมมีเฉพาะเกม) — ข้อมูลยังอยู่แต่ผู้ชมไม่เห็น */
+  const off3d = (e: LayoutExhibit) => !showsIn3D(room?.slug, e.slug);
   const colorOf = (id: string) => COLORS[Math.max(0, roomExhibits.findIndex((e) => e.id === id)) % COLORS.length];
 
   const fromExhibit = (e: LayoutExhibit): ExhibitDraft => ({
@@ -136,6 +142,8 @@ export function LayoutPanel() {
     description: { ...e.description },
     category: e.category,
     image_urls: [...e.image_urls],
+    image_urls_en: [...(e.image_urls_en ?? [])],
+    image_urls_zh: [...(e.image_urls_zh ?? [])],
     layout_wall: e.layout_wall,
     layout_offset: e.layout_offset,
     layout_width: e.layout_width,
@@ -143,7 +151,7 @@ export function LayoutPanel() {
     layout_height: e.layout_height,
     hidden_in_room: e.hidden_in_room,
   });
-  const blankDraft = (): ExhibitDraft => ({ room_id: roomId, title: emptyL3(), description: emptyL3(), category: 'history', image_urls: [], layout_wall: null, layout_offset: null, layout_width: null, layout_mount: 'standee', layout_height: null, hidden_in_room: false });
+  const blankDraft = (): ExhibitDraft => ({ room_id: roomId, title: emptyL3(), description: emptyL3(), category: 'history', image_urls: [], image_urls_en: [], image_urls_zh: [], layout_wall: null, layout_offset: null, layout_width: null, layout_mount: 'standee', layout_height: null, hidden_in_room: false });
 
   /** เปลี่ยนภาพที่กำลังแก้ — การแก้ไขที่ยังไม่บันทึกจะถูกเก็บไว้ (ไม่ถามยืนยัน ไม่ทิ้ง) */
   const select = (id: string | null) => {
@@ -287,7 +295,7 @@ export function LayoutPanel() {
     try {
       const urls: string[] = [];
       for (const f of Array.from(files)) urls.push((await adminApi.uploadImage(f)).url);
-      patch({ image_urls: [...draft.image_urls, ...urls] });
+      patch({ [imgKey]: [...draft[imgKey], ...urls] } as Partial<ExhibitDraft>);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -446,6 +454,7 @@ export function LayoutPanel() {
                     {thumbOf(e) ? <img src={thumbOf(e)} alt="" loading="lazy" /> : <em>ไม่มีภาพ</em>}
                     <b style={{ background: colorOf(e.id) }}>{i + 1}</b>
                     {(selected === e.id && draft ? draft.hidden_in_room : (pending[e.id] ?? e).hidden_in_room) && <u className="lay-hidden-tag">ซ่อนอยู่</u>}
+                    {!(selected === e.id && draft ? draft.hidden_in_room : (pending[e.id] ?? e).hidden_in_room) && off3d(e) && <u className="lay-hidden-tag" title="ห้องนี้ไม่แสดงบอร์ดนี้ในฉาก 3 มิติ">ไม่แสดงใน 3D</u>}
                   </span>
                   <span className="lay-card-name">{(pending[e.id] || (selected === e.id && dirty)) && <i className="lay-edited" title="แก้ไขแล้ว ยังไม่ได้บันทึก">●</i>}{e.title.th || '(ยังไม่มีชื่อ)'}</span>
                 </button>
@@ -478,6 +487,15 @@ export function LayoutPanel() {
                   <button type="button" className="lay-close" onClick={() => select(null)} aria-label="ปิด">✕</button>
                 </div>
 
+                {!draft.hidden_in_room && selected && selected !== NEW && exhibits.some((x) => x.id === selected && off3d(x)) && (
+                  <div className="lay-visibility is-hidden">
+                    <div>
+                      <b>🙈 ห้องนี้ไม่แสดงบอร์ดนี้ในฉาก 3 มิติ</b>
+                      <small>ห้องแสดงหลักไม่มีบอร์ด และห้องเกมมีเฉพาะเกม — ข้อมูลยังอยู่ในระบบ ใช้กับหน้าเว็บอื่นได้ แต่ผู้ชมจะไม่เห็นในห้อง</small>
+                    </div>
+                  </div>
+                )}
+
                 {draft.hidden_in_room && (
                   <div className="lay-visibility is-hidden">
                     <div>
@@ -492,25 +510,35 @@ export function LayoutPanel() {
 
                 {/* ① รูป */}
                 <div className="lay-block">
-                  <h4><b>①</b> รูปภาพ</h4>
+                  <h4><b>①</b> รูปภาพ / บอร์ด</h4>
+                  <div className="lay-langtabs" role="tablist" aria-label="ภาษาของบอร์ด">
+                    {([['th', 'ไทย'], ['en', 'English'], ['zh', '中文']] as const).map(([k, label]) => (
+                      <button key={k} type="button" role="tab" aria-selected={imgLang === k} className={imgLang === k ? 'is-on' : ''} onClick={() => setImgLang(k)}>
+                        {label} {(k === 'th' ? draft.image_urls : k === 'en' ? draft.image_urls_en : draft.image_urls_zh).length > 0 ? '✓' : ''}
+                      </button>
+                    ))}
+                  </div>
+                  {imgLang !== 'th' && draft[imgKey].length === 0 && (
+                    <p className="lay-hint">ยังไม่มีบอร์ดภาษานี้ — ผู้ชมที่เลือกภาษานี้จะเห็นบอร์ดภาษาไทยแทน นำเข้าไฟล์เพื่อเปลี่ยน</p>
+                  )}
                   <div className="lay-thumbs">
-                    {draft.image_urls.map((u, i) => (
+                    {draft[imgKey].map((u, i) => (
                       <div key={u + i} className={i === 0 ? 'lay-thumb is-main' : 'lay-thumb'}>
                         <img src={u} alt="" />
                         <ImgSize url={u} />
                         {i === 0 && <em>รูปหลัก</em>}
                         <span>
                           {i > 0 && (
-                            <button type="button" onClick={() => patch({ image_urls: [u, ...draft.image_urls.filter((_, k) => k !== i)] })}>ตั้งเป็นรูปหลัก</button>
+                            <button type="button" onClick={() => patch({ [imgKey]: [u, ...draft[imgKey].filter((_, k) => k !== i)] } as Partial<ExhibitDraft>)}>ตั้งเป็นรูปหลัก</button>
                           )}
-                          <button type="button" className="is-del" onClick={() => patch({ image_urls: draft.image_urls.filter((_, k) => k !== i) })}>ลบ</button>
+                          <button type="button" className="is-del" onClick={() => patch({ [imgKey]: draft[imgKey].filter((_, k) => k !== i) } as Partial<ExhibitDraft>)}>ลบ</button>
                         </span>
                       </div>
                     ))}
                   </div>
                   <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => upload(e.target.files)} />
                   <button type="button" className="admin-btn admin-btn-primary lay-bigbtn" disabled={busy} onClick={() => fileRef.current?.click()}>
-                    {busy ? 'กำลังอัปโหลด…' : draft.image_urls.length ? '📁 เปลี่ยน / เพิ่มรูป' : '📁 เลือกรูปจากเครื่อง'}
+                    {busy ? 'กำลังอัปโหลด…' : draft[imgKey].length ? '📁 เปลี่ยน / เพิ่มรูป' : imgLang === 'th' ? '📁 นำเข้าบอร์ดภาษาไทย' : imgLang === 'en' ? '📁 Import English board' : '📁 导入中文展板'}
                   </button>
                   <p className="lay-hint rm-sizehint">
                     📐 ขนาดที่แนะนำ: ด้านยาวของภาพ <b>ประมาณ 1600–2400 พิกเซล</b> (บอร์ดสูงสุดราว 2.3 เมตร) · อัตราส่วนตามภาพต้นฉบับได้เลย ระบบปรับขนาดกรอบให้พอดี · JPG, PNG, WebP ไม่เกิน 8 MB
@@ -601,10 +629,6 @@ export function LayoutPanel() {
                     <button type="button" className={draft.layout_mount === 'standee' ? 'is-on' : ''} onClick={() => patch({ layout_mount: 'standee' })}>
                       <b>🧍 ตั้งบนขาตั้ง</b>
                       <small>บอร์ดตั้งพื้น</small>
-                    </button>
-                    <button type="button" className={draft.layout_mount === 'wall' ? 'is-on' : ''} onClick={() => patch({ layout_mount: 'wall', layout_wall: draft.layout_wall ?? slot?.wall ?? 0, layout_offset: draft.layout_offset ?? slot?.t ?? 0 })}>
-                      <b>🖼 แขวนติดผนัง</b>
-                      <small>กรอบทอง ไม่มีขาตั้ง</small>
                     </button>
                   </div>
 

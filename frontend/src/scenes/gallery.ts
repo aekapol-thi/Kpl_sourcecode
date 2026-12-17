@@ -3,9 +3,13 @@ import type { Room } from '@/types';
 import { addGalleryDecor, ARCH_W } from './galleryDecor';
 import { buildFloorStairs, hasStairsUp } from './floorStairs';
 import { wrapBalanced } from './textWrap';
-import { buildSignatureRelief } from './signatureRelief';
 import { buildEntranceStatue } from './entranceStatue';
+import { buildGameRoom } from './gameRoom';
+import { buildZoneDecor } from './zoneDecor';
+import { HALL_HEIGHT, buildGrandHall } from './grandHall';
 import { buildFlora } from './gardenFlora';
+import { slideDoor } from './slideDoor';
+import { zoneCrest } from './zoneCrest';
 
 /**
  * ห้องจัดแสดงสไตล์ "แกลเลอรีพิพิธภัณฑ์สมัยใหม่" — ใช้เป็นสไตล์เริ่มต้นของนิทรรศการ
@@ -185,8 +189,12 @@ function zoneTitleTexture(room: Room, accentHex: number): THREE.CanvasTexture {
   const accent = '#' + accentHex.toString(16).padStart(6, '0');
   const m = room.name.match(/^(\d+\.\d+)\s*[·・]\s*(.*)$/);
   const code = m ? m[1] : '';
-  const title = m ? m[2] : room.name;
-  const group = room.description ?? '';
+  // ชื่อแบบ "นิทรรศการที่ 2 · ยูเนสโก…" → ป้ายเล็ก "นิทรรศการที่ 2" + ชื่อโซนตัวใหญ่ (ไม่ซ้ำซ้อนกัน)
+  const lm = !m ? room.name.match(/^(.+?)\s*[·・]\s*(.+)$/) : null;
+  const title = m ? m[2] : lm ? lm[2] : room.name;
+  const rawGroup = room.description ?? '';
+  const dup = !!rawGroup && (rawGroup === room.name || room.name.includes(rawGroup) || rawGroup.includes(title));
+  const group = lm ? (dup ? lm[1] : rawGroup) : dup ? '' : rawGroup;
   const font = (s: number, w = 700) => `${w} ${s}px "Bai Jamjuree", "Noto Sans Thai", Tahoma, sans-serif`;
   const GOLD = '#e3b866';
   return canvasTexture(1280, 320, (ctx, W, H) => {
@@ -219,9 +227,11 @@ function zoneTitleTexture(room: Room, accentHex: number): THREE.CanvasTexture {
       ctx.fillText(code, 48 + bw / 2, H / 2 + 4);
       x0 = 48 + bw + 50;
     }
-    ctx.textAlign = 'left';
+    const centered = !code;
+    ctx.textAlign = centered ? 'center' : 'left';
     ctx.textBaseline = 'middle';
-    const maxW = W - x0 - 60;
+    if (centered) x0 = W / 2;
+    const maxW = centered ? W - 200 : W - x0 - 60;
     const availH = H - 96; // พื้นที่แนวตั้งภายในกรอบ
 
     // กลุ่ม/นิทรรศการ (ตัวเล็กสีทอง): พยายามให้อยู่บรรทัดเดียว ลดขนาดได้ถึง 22px ถ้ายังไม่พอตัดเป็น 2 บรรทัด
@@ -350,8 +360,8 @@ export function neighbourRooms(room: Room, rooms: Room[]): [Room | null, Room | 
     const ez = (room.size_height + o.size_height) / 2;
     const rx = o.position_x - room.position_x;
     const rz = o.position_z - room.position_z;
-    // ห้องที่อยู่ติดกัน: ห่างกันเท่าครึ่งขนาดรวมตามแกนหนึ่ง และซ้อนทับกันตามอีกแกน
-    return dx !== 0 ? Math.abs(rx - dx * ex) < 0.6 && Math.abs(rz) < ez - 0.5 : Math.abs(rz - dz * ez) < 0.6 && Math.abs(rx) < ex - 0.5;
+    // ห้องที่อยู่ติดกัน: ห่างกันเท่าครึ่งขนาดรวมตามแกนหนึ่ง และอยู่กึ่งกลางตรงกันตามอีกแกน (ประตูอยู่กลางผนังของทั้งสองห้อง)
+    return dx !== 0 ? Math.abs(rx - dx * ex) < 0.6 && Math.abs(rz) < 0.6 : Math.abs(rz - dz * ez) < 0.6 && Math.abs(rx) < 0.6;
   };
   const at = (dx: number, dz: number) => rooms.find((o) => touches(o, dx, dz)) ?? null;
   return [at(0, -1), at(-1, 0), at(1, 0), at(0, 1)];
@@ -440,59 +450,6 @@ function petalField(w: number, d: number, H: number, count: number, cx: number, 
   return { points, tick };
 }
 
-/** ป้ายต้อนรับขนาดใหญ่ในห้องแนะนำโครงการ: ชื่อนิทรรศการ + ตราวาระ 120 / 100 */
-function introPlate(room: Room, H: number): THREE.Group {
-  const g = new THREE.Group();
-  const W = 7.5;
-  const Hh = 2.5;
-  const tex = canvasTexture(2100, 700, (ctx, w, h) => {
-    ctx.clearRect(0, 0, w, h);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    const f = (s: number, wgt = 700) => `${wgt} ${s}px "Bai Jamjuree", "Noto Sans Thai", Tahoma, sans-serif`;
-    const glow = ctx.createLinearGradient(0, 0, w, 0);
-    glow.addColorStop(0, '#f6dca0');
-    glow.addColorStop(0.5, '#fff3cf');
-    glow.addColorStop(1, '#f6dca0');
-    ctx.shadowColor = 'rgba(0,0,0,0.55)';
-    ctx.shadowBlur = 18;
-    // แถวบนสุดเว้นไว้ให้ลายพระหัตถ์ทองนูน (buildSignatureRelief) — ข้อความเลื่อนลง
-    ctx.fillStyle = glow;
-    ctx.font = f(128);
-    ctx.fillText('สมเด็จพระนางเจ้ารำไพพรรณี', w / 2, 330);
-    ctx.font = f(78);
-    ctx.fillText('พระบรมราชินี ในรัชกาลที่ 7', w / 2, 430);
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = '#e9c27a';
-    ctx.fillRect(w / 2 - 260, 462, 520, 3);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = f(44, 500);
-    ctx.fillText('Virtual Exhibition in Honour of Queen Rambhai Barni', w / 2, 528);
-    ctx.fillStyle = '#f3d48f';
-    ctx.font = f(40, 500);
-    ctx.fillText('120 ปี พระราชสมภพ   ·   100 ปี สถาปนาพระบรมราชินี   ·   UNESCO 2026–2027', w / 2, 625);
-  });
-  const plate = new THREE.Mesh(new THREE.PlaneGeometry(W, Hh), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
-  plate.position.set(0, 2.15, FACE + 0.03);
-  // รัศมีเรืองแสงด้านหลังป้าย
-  const halo = canvasTexture(256, 128, (ctx, w, h) => {
-    const gr = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
-    gr.addColorStop(0, 'rgba(255,214,140,0.45)');
-    gr.addColorStop(1, 'rgba(255,214,140,0)');
-    ctx.fillStyle = gr;
-    ctx.fillRect(0, 0, w, h);
-  });
-  const haloMesh = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.35, Hh * 1.7), new THREE.MeshBasicMaterial({ map: halo, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-  haloMesh.position.set(0, 2.15, FACE + 0.015);
-  g.add(haloMesh, plate);
-  // ลายพระหัตถ์สมเด็จพระนางเจ้ารำไพพรรณี ทองนูน กลางผนังหลัง เหนือพระนาม
-  const sig = buildSignatureRelief(1.85);
-  sig.position.set(0, 3.02, FACE + 0.035);
-  g.add(sig);
-  g.position.set(room.position_x, 0, room.position_z - room.size_height / 2);
-  void H;
-  return g;
-}
 
 /**
  * เกาะกลางสวนดอกไม้รำไพพรรณี: สระบัวล้อมด้วยกล้วยไม้ — บัวหลวงสีชมพู, ใบบัว, กล้วยไม้ม่วง/ชมพูบนก้านโค้ง
@@ -587,7 +544,9 @@ function buildGarden(room: Room, H: number): { group: THREE.Group; tick: (dt: nu
 }
 
 export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
-  const H = GALLERY_HEIGHT;
+  // ห้องแสดงหลักเป็นโถงเพดานสูง (grandHall.ts) ห้องอื่นสูงเท่าเดิม
+  const grand = /zone-intro/.test(room.slug);
+  const H = grand ? HALL_HEIGHT : GALLERY_HEIGHT;
   const w = room.size_width;
   const d = room.size_height;
   const cx = room.position_x;
@@ -605,7 +564,7 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   const panelLight = new THREE.MeshBasicMaterial({ color: 0xfff1d2, toneMapped: false });
 
   // พื้นไม้ + พรม
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: floorTexture(w, d, seed), roughness: 0.42 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: floorTexture(w, d, seed), roughness: 0.92, metalness: 0 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(cx, 0, cz);
   floor.receiveShadow = true;
@@ -639,7 +598,16 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
       g.add(slab); // z: 0 → 0.1 (ฝั่งในห้อง)
       g.add(archTrim(darkWood, brassTrim));
       const dest = neighbours[wi];
-      if (dest) g.add(doorSign(dest, accentFor(dest).wall)); // ป้ายชื่อโซนปลายทางเหนือประตูโค้ง
+      if (dest) {
+        // ป้ายชื่อโซนปลายทางเหนือประตูโค้ง — โถงหลักเพดานสูง: โซน 1/2 ใช้ป้ายตราดอกบัว ยกพ้นขอบซุ้มเรืองแสง
+        const sign = grand && /^zone-[12]-/.test(dest.slug) ? zoneCrest(dest, 4.65, FACE) : doorSign(dest, accentFor(dest).wall);
+        g.add(sign);
+        // ห้องหลัก: ทางเข้าโซน 1/2 เป็นบานประตูปิด คลิก (ประตูหรือป้าย) แล้วเปิดสไลด์ (slideDoor.ts)
+        if (grand && /^zone-[12]-/.test(dest.slug)) {
+          sign.traverse((o) => (o.userData.slideRoomId = dest.id));
+          g.add(slideDoor(archPath(new THREE.Shape(), ARCH_W / 2), ARCH_W, ARCH_STRAIGHT + ARCH_W / 2, dest, room));
+        }
+      }
     } else {
       g.add(box(L, H, 0.2, 0, H / 2, 0, wallMat));
     }
@@ -674,7 +642,7 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ color: 0xfbf8f1, roughness: 0.95, emissive: 0x6d665a }));
   ceiling.rotation.x = Math.PI / 2;
   ceiling.position.set(cx, H, cz);
-  root.add(ceiling);
+  if (!grand) root.add(ceiling); // โถงสูงมีฝ้าเจาะโดมของตัวเอง
   const cols = Math.max(2, Math.round(w / 4.5));
   for (let i = 0; i < cols; i++) {
     const px = cx - w / 2 + (w / cols) * (i + 0.5);
@@ -682,7 +650,7 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
       const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.55), panelLight);
       p.rotation.x = Math.PI / 2;
       p.position.set(px, H - 0.012, cz + pz);
-      root.add(p);
+      if (!grand) root.add(p);
     }
   }
 
@@ -703,10 +671,20 @@ export function buildGalleryRoom(room: Room, rooms: Room[] = []): THREE.Group {
   if (/zone-intro/.test(room.slug)) {
     // แท่นพระบรมฉายาลักษณ์เสมือน 3 มิติ กลางห้องต้อนรับ
     root.add(buildEntranceStatue(room));
-    if (!open[0]) root.add(introPlate(room, H)); // ผนังหลังที่ไม่มีประตูโค้งเท่านั้น
+    const hall = buildGrandHall(room, open);
+    root.add(hall.group);
+    ticks.push(hall.tick);
     const p = petalField(w, d, H, 70, cx, cz);
     root.add(p.points);
     ticks.push(p.tick);
+  }
+  const zoneDecor = buildZoneDecor(room, H);
+  if (zoneDecor) root.add(zoneDecor);
+
+  if (/zone-game/.test(room.slug)) {
+    const gr = buildGameRoom(room, H);
+    root.add(gr.group);
+    ticks.push(gr.tick);
   }
   if (/garden/.test(room.slug)) {
     const g = buildGarden(room, H);

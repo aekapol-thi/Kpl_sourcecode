@@ -100,7 +100,7 @@ export function FloorPlanModal({ camera, onClose, onGoToRoom, onOpenExhibit }: P
                     >
                       <span className="plan-zone-num">{rooms.indexOf(room) + 1}</span>
                       <span className="plan-zone-text">
-                        <strong>{pick(space.label, i18n.language)}</strong>
+                        <strong>{room.name.split(/\s+[—–·-]\s+/)[0]}</strong>
                         <small>{room.name.split(/\s+[—–·-]\s+/).slice(1).join(' · ')}</small>
                       </span>
                       {room.id === currentRoomId ? <em>{t('zone.current')}</em> : <span aria-hidden="true">→</span>}

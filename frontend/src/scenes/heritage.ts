@@ -3,6 +3,7 @@ import type { Room } from '@/types';
 import { clockFaceTexture, friezeTexture, plaqueTexture } from './thaiDecor';
 import type { RoomStyle } from './interiors';
 import type { Slot } from './wallSlots';
+import { FOOTER_TX, PLAQUE_TEXT, TIMELINE_TX, sceneLang } from './sceneText';
 
 /**
  * องค์ประกอบทางประวัติศาสตร์ในห้องสไตล์ arched / timber / staircase — ใช้เฉพาะข้อเท็จจริงจากบทนิทรรศการ
@@ -19,18 +20,6 @@ type Tick = (dt: number) => void;
 // ---------------------------------------------------------------------------
 // ข้อความจารึก (พ.ศ. ตรงตามบทนิทรรศการ)
 
-const TIMELINE: [string, string][] = [
-  ['พ.ศ. 2447', 'พระราชสมภพ 20 ธันวาคม'],
-  ['พ.ศ. 2461', 'อภิเษกสมรส'],
-  ['พ.ศ. 2468', 'สถาปนาพระบรมราชินี'],
-  ['พ.ศ. 2476', 'เสด็จฯ เยือนยุโรป'],
-  ['พ.ศ. 2492', 'เสด็จนิวัติประเทศไทย'],
-  ['พ.ศ. 2527', 'เสด็จสวรรคต 22 พฤษภาคม'],
-  ['พ.ศ. 2568', 'ยูเนสโกประกาศยกย่อง'],
-];
-
-const FOOTER = 'เทิดพระเกียรติ · สมเด็จพระนางเจ้ารำไพพรรณี';
-
 interface PlaqueDef {
   th: string;
   en: string;
@@ -38,50 +27,23 @@ interface PlaqueDef {
   footer: string;
 }
 
+/** แผ่นจารึกตามภาษาปัจจุบัน: ไทย = (ไทย, English) · English = (English, ไทย) · 中文 = (中文, English) */
+function plaqueDef(id: string): PlaqueDef {
+  const t = PLAQUE_TEXT[id];
+  const l = sceneLang();
+  return {
+    th: t.title[l],
+    en: l === 'en' ? t.title.th : t.title.en,
+    lines: t.lines[l],
+    footer: FOOTER_TX[l],
+  };
+}
+
 // เฉพาะห้องสไตล์ arched / staircase / timber (Admin เลือกได้ในหน้า "ห้องและประตู") — แกลเลอรีสมัยใหม่ไม่ใช้องค์ประกอบนี้
-const PLAQUES: Record<Exclude<RoomStyle, 'gallery'>, [PlaqueDef, PlaqueDef]> = {
-  arched: [
-    {
-      th: 'พระราชสมภพ',
-      en: 'Royal Birth',
-      lines: ['20 ธันวาคม พ.ศ. 2447', 'หม่อมเจ้าหญิงรำไพพรรณี', 'ครบ 120 ปี พระราชสมภพ', '20 ธันวาคม 2567'],
-      footer: FOOTER,
-    },
-    {
-      th: 'สถาปนาพระบรมราชินี',
-      en: 'Investiture as Queen',
-      lines: ['25 กุมภาพันธ์ พ.ศ. 2468', 'ในพระราชพิธีบรมราชาภิเษก', 'ครบ 100 ปี', '25 กุมภาพันธ์ 2569'],
-      footer: FOOTER,
-    },
-  ],
-  staircase: [
-    {
-      th: 'อภิเษกสมรส',
-      en: 'Royal Wedding',
-      lines: ['26 สิงหาคม พ.ศ. 2461', 'ณ พระราชวังบางปะอิน', 'กับเจ้าฟ้าประชาธิปกศักดิเดชน์'],
-      footer: FOOTER,
-    },
-    {
-      th: 'เสด็จฯ เยือนยุโรป',
-      en: 'Royal Visit to Europe',
-      lines: ['12 มกราคม พ.ศ. 2476', 'ถึง 27 สิงหาคม พ.ศ. 2477'],
-      footer: FOOTER,
-    },
-  ],
-  timber: [
-    {
-      th: 'สวนบ้านแก้ว',
-      en: 'Suan Ban Kaeo',
-      lines: ['จังหวัดจันทบุรี', 'แหล่งเกษตรกรรมและหัตถกรรม', '“เสื่อสมเด็จ”'],
-      footer: FOOTER,
-    },
-    {
-      th: 'ยูเนสโกยกย่อง',
-      en: 'UNESCO Recognition',
-      lines: ['13 พฤศจิกายน พ.ศ. 2568', 'ร่วมเฉลิมฉลอง', 'พ.ศ. 2569 – 2570'],
-      footer: FOOTER,
-    },
-  ],
+const PLAQUES: Record<Exclude<RoomStyle, 'gallery'>, [string, string]> = {
+  arched: ['birth', 'investiture'],
+  staircase: ['wedding', 'europe'],
+  timber: ['garden', 'unesco'],
 };
 
 // ---------------------------------------------------------------------------
@@ -176,8 +138,9 @@ export function buildHeritage(room: Room, style: RoomStyle, H: number, walls: Wa
   const [north, south, , east] = walls;
   const s16 = room.size_width / 16;
 
-  const place = (obj: THREE.Object3D, w: WallPlacement, u: number, y: number) => {
+  const place = (obj: THREE.Object3D, w: WallPlacement, u: number, y: number, board = false) => {
     const holder = new THREE.Group();
+    if (board) holder.userData.wallBoard = true; // ป้ายนิทรรศการบนผนัง — เปิด/ปิดได้จากการตั้งค่า
     holder.position.set(w.x, 0, w.z);
     holder.rotation.y = w.rot;
     obj.position.x = u;
@@ -187,12 +150,12 @@ export function buildHeritage(room: Room, style: RoomStyle, H: number, walls: Wa
   };
 
   // แผ่นจารึกทองเหลือง 2 แผ่นบนผนังหน้า (ด้านหลังผู้ชมตอนเข้าห้อง) ระหว่างหน้าต่าง
-  const [pa, pb] = PLAQUES[style === 'gallery' ? 'arched' : style];
+  const [pa, pb] = PLAQUES[style === 'gallery' ? 'arched' : style].map(plaqueDef) as [PlaqueDef, PlaqueDef];
   const uPlaque = style === 'staircase' ? 4.0 * s16 : 5.05 * s16;
   // วางเฉพาะที่ว่างที่ไม่ชนหน้าต่าง/ประตู (ถ้าที่ว่างตรงตำแหน่งนั้นไม่พอ จะเลื่อนไปที่ว่างใกล้ที่สุด หรือไม่วาง)
   for (const [def, c] of [[pa, -uPlaque], [pb, uPlaque]] as const) {
     const slot = slotFor ? slotFor('south', c, 0.9, 2.05 - 0.57, 2.05 + 0.57) : { u: c, w: 0.9 };
-    if (slot) place(plaqueMesh(def), south, slot.u, 2.05);
+    if (slot) place(plaqueMesh(def), south, slot.u, 2.05, true);
   }
 
   if (style === 'staircase') {
@@ -209,8 +172,8 @@ export function buildHeritage(room: Room, style: RoomStyle, H: number, walls: Wa
       return mesh;
     };
     const northW = 12.6 * s16;
-    place(mkBand(northW, TIMELINE.slice(0, 4)), north, -north.len / 2 + 0.3 + northW / 2, bandY);
-    place(mkBand(east.len - 0.6, TIMELINE.slice(4)), east, 0, bandY);
+    place(mkBand(northW, TIMELINE_TX[sceneLang()].slice(0, 4)), north, -north.len / 2 + 0.3 + northW / 2, bandY, true);
+    place(mkBand(east.len - 0.6, TIMELINE_TX[sceneLang()].slice(4)), east, 0, bandY, true);
 
     // นาฬิกาแขวนผนังโบราณ กลางผนังหลัง เหนือป้ายชื่อห้อง (ปลายบนป้าย ≈ 3.5 ม.)
     const R = 0.36;

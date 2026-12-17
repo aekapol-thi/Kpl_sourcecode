@@ -99,7 +99,7 @@ export function VirtualPage() {
                             }}
                           />
                         )}
-                        <span className="tp-zone-tag">{ui(HOME_UI.halls.zone)} {zoneTag(room.name, i)}</span>
+                        <span className="tp-zone-tag">{zoneTag(room.name, i, room.slug) ? `${ui(HOME_UI.halls.zone)} ${zoneTag(room.name, i, room.slug)}` : '◈'}</span>
                       </div>
                       <div className="tp-room-body">
                         {typeof room.exhibit_count === 'number' && (

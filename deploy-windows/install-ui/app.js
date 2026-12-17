@@ -1,4 +1,6 @@
-const API = '/api/install';
+// โฟลเดอร์ย่อยของเว็บ (เช่น /kpl) = ส่วนหน้า /install ใน URL ปัจจุบัน
+const PREFIX = location.pathname.replace(/[/]install([/].*)?$/, '');
+const API = PREFIX + '/api/install';
 const state = { db: null, step: 1, reinstall: false, token: null };
 
 async function api(path, opts) {
@@ -94,7 +96,7 @@ function renderAlreadyInstalled() {
       if (report.migrations.length) lines.push(`อัปเดตโครงสร้างฐานข้อมูล ${report.migrations.length} รายการ`);
       report.updated.forEach((u) => lines.push(`อัปเดตเนื้อหา "${u.slug}" เป็นเวอร์ชัน ${u.to}`));
       if (!lines.length) lines.push('ข้อมูลเป็นเวอร์ชันล่าสุดอยู่แล้ว ไม่มีอะไรต้องอัปเดต');
-      document.getElementById('msg').innerHTML = alertBox('success', lines.join('<br/>') + '<br/><a href="/" style="color:inherit">← กลับหน้าเว็บไซต์</a>');
+      document.getElementById('msg').innerHTML = alertBox('success', lines.join('<br/>') + '<br/><a href="'+PREFIX+'/" style="color:inherit">← กลับหน้าเว็บไซต์</a>');
     } catch (err) {
       document.getElementById('msg').innerHTML = alertBox('error', err.message);
     } finally {

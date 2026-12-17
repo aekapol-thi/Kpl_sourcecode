@@ -34,6 +34,15 @@ exports.exhibitInputSchema = zod_1.z.object({
         .array(zod_1.z.string().max(512).regex(/^(\/(?!\/)|https?:\/\/)/, 'ที่อยู่ภาพไม่ถูกต้อง'))
         .min(1, 'ต้องมีภาพอย่างน้อย 1 ภาพ')
         .max(8),
+    // บอร์ดฉบับภาษาอังกฤษ/จีน (ว่าง = ใช้ภาพภาษาไทย) — ผู้ชมเลือกภาษาไหนจะเห็นบอร์ดภาษานั้น
+    image_urls_en: zod_1.z
+        .array(zod_1.z.string().max(512).regex(/^(\/(?!\/)|https?:\/\/)/, 'ที่อยู่ภาพไม่ถูกต้อง'))
+        .max(8)
+        .default([]),
+    image_urls_zh: zod_1.z
+        .array(zod_1.z.string().max(512).regex(/^(\/(?!\/)|https?:\/\/)/, 'ที่อยู่ภาพไม่ถูกต้อง'))
+        .max(8)
+        .default([]),
     video_url: zod_1.z.string().max(512).nullable().optional(),
     layout_wall: zod_1.z.number().int().min(0).max(3).nullable().default(null),
     layout_offset: zod_1.z.number().min(-60).max(60).nullable().default(null),
@@ -49,7 +58,7 @@ const slugify = (s) => s
     .replace(/^-+|-+$/g, '')
     .slice(0, 60);
 async function writeTranslations(trx, id, input) {
-    await trx('translations').where({ entity_type: 'exhibit', entity_id: id }).whereIn('field', ['title', 'description']).del();
+    await trx('translations').where({ entity_type: 'exhibit', entity_id: id }).whereIn('field', ['title', 'description', 'image_urls']).del();
     const rows = [];
     for (const language of LANGS) {
         for (const field of ['title', 'description']) {
@@ -58,6 +67,11 @@ async function writeTranslations(trx, id, input) {
             if (value)
                 rows.push({ id: (0, uuid_1.v4)(), entity_type: 'exhibit', entity_id: id, language, field, value });
         }
+    }
+    for (const language of ['en', 'zh']) {
+        const urls = input[`image_urls_${language}`] ?? [];
+        if (urls.length)
+            rows.push({ id: (0, uuid_1.v4)(), entity_type: 'exhibit', entity_id: id, language, field: 'image_urls', value: JSON.stringify(urls) });
     }
     if (rows.length)
         await trx('translations').insert(rows);
@@ -87,11 +101,20 @@ async function getLayout(exhibitionId) {
         ? await (0, db_1.db)('translations')
             .where({ entity_type: 'exhibit' })
             .whereIn('entity_id', exhibits.map((e) => e.id))
-            .whereIn('field', ['title', 'description'])
+            .whereIn('field', ['title', 'description', 'image_urls'])
         : [];
     const trMap = new Map();
     for (const t of tr)
         trMap.set(`${t.entity_id}|${t.language}|${t.field}`, t.value);
+    const parseUrls = (v) => {
+        try {
+            const a = JSON.parse(v ?? '[]');
+            return Array.isArray(a) ? a : [];
+        }
+        catch {
+            return [];
+        }
+    };
     const pick = (id, field, th) => ({
         th: th ?? '',
         en: trMap.get(`${id}|en|${field}`) ?? '',
@@ -108,6 +131,8 @@ async function getLayout(exhibitionId) {
             title: pick(e.id, 'title', e.title),
             description: pick(e.id, 'description', e.description),
             image_urls: typeof e.image_urls === 'string' ? JSON.parse(e.image_urls) : (e.image_urls ?? []),
+            image_urls_en: parseUrls(trMap.get(`${e.id}|en|image_urls`)),
+            image_urls_zh: parseUrls(trMap.get(`${e.id}|zh|image_urls`)),
             layout_wall: e.layout_wall,
             layout_offset: e.layout_offset,
             layout_width: e.layout_width,

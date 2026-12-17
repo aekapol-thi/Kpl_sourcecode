@@ -3,6 +3,7 @@ import type { Room } from '@/types';
 import { openWalls } from './gallery';
 import { styleOf } from './interiors';
 import { loadFloraModel } from './gardenFlora';
+import { withBase } from '@/utils/base';
 
 const LOD_NEAR = 6; // ม.
 const LOD_FAR = 24; // ม.
@@ -153,7 +154,7 @@ export function buildZoneHedges(rooms: Room[]): THREE.Group {
 
   // โมเดล 3 มิติจริง (hedge.glb: แปลงจาก Meshy ย่อเหลือ ~20k หน้า) เมื่อโหลดเสร็จแทนพุ่มที่สร้างจากโค้ด — ต่อเป็นท่อน ๆ ตามแนวกั้น
   // LOD: ใกล้ (<LOD_NEAR ม.) 80k หน้า · กลาง 20k หน้า · ไกลเกิน LOD_FAR ซ่อน — ไม่งั้นพุ่มทั้งหมดกว่า 2 ล้านหน้าทำให้ภาพกระตุกจนเดินไม่ได้
-  void Promise.all([loadFloraModel('/models/flora/hedge-v2.glb', MODEL_H), loadFloraModel('/models/flora/hedge-lod.glb', MODEL_H)]).then(([m, lo]) => {
+  void Promise.all([loadFloraModel(withBase('/models/flora/hedge-v2.glb'), MODEL_H), loadFloraModel(withBase('/models/flora/hedge-lod.glb'), MODEL_H)]).then(([m, lo]) => {
     if (!m) return;
     const size = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
     // เก็บราวกระถางไม้ + ขอบทองเหลืองไว้เป็นฐาน (procedural[0..1]) เอาเฉพาะพุ่มใบ/ดอกที่สร้างจากโค้ดออก

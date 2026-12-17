@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { adminApi, isTranslated } from '@/services/adminApi';
 import type { HomeHistory, L3Text } from '@/types';
+import { BASE } from '@/utils/base';
 
 const empty = (): L3Text => ({ th: '', en: '', zh: '' });
 const blankHighlight = () => ({ icon: '🏛️', title: empty(), text: empty() });
@@ -197,7 +198,7 @@ export function HomePanel() {
             แก้ไขข้อความส่วน “ประวัติ” ที่แสดงบนหน้าแรก (ไทย / อังกฤษ / จีน) {custom ? '· ตอนนี้ใช้ข้อความที่คุณแก้ไข' : '· ตอนนี้ใช้ข้อความเริ่มต้นจากบอร์ดนิทรรศการ'}
           </p>
         </div>
-        <a className="admin-btn admin-btn-ghost" href="/" target="_blank" rel="noreferrer">👁 ดูหน้าแรก</a>
+        <a className="admin-btn admin-btn-ghost" href={`${BASE}/`} target="_blank" rel="noreferrer">👁 ดูหน้าแรก</a>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}

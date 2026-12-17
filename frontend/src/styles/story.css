@@ -1,0 +1,620 @@
+/* ============================================================================
+ * หน้าข้อมูลแบบ "ห้องมีหมุด": การ์ดนิทรรศการในหน้าแรก (ss-*) · หน้านิทรรศการ (st-*) · ภาพห้องที่ตั้งบอร์ด (sr-*)
+ * โทนเดียวกับเว็บ: ม่วงพลัม + ทอง + ครีม
+ * ========================================================================== */
+:root {
+  --st-gold: #e9c77b;
+  --st-gold-2: #f6e2a8;
+  --st-gold-d: #b8852c;
+  --st-cream: #f7efe3;
+  --st-plum: #5a2340;
+  --st-plum-d: #3f1830;
+}
+
+.st-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 199, 123, 0.5);
+  color: var(--st-gold-2);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.st-3d span {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--st-gold);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+.st-3d:hover {
+  background: rgba(233, 199, 123, 0.12);
+}
+/* ---------- หน้านิทรรศการ ---------- */
+.st-head {
+  max-width: 60rem;
+  margin: 2.2rem auto 1.4rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+.st-head h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  color: var(--st-cream);
+}
+.st-head p {
+  margin: 0;
+  color: var(--text-dim);
+  max-width: 46rem;
+}
+.st-room {
+  max-width: 92rem;
+  margin: 0 auto;
+}
+.st-photos {
+  margin-top: 2.4rem;
+}
+.st-more {
+  max-width: 78rem;
+  margin: 2.6rem auto 0;
+  padding: 0 clamp(0.8rem, 2vw, 1.3rem);
+}
+.st-more h2 {
+  font-size: 1.2rem;
+}
+.st-more-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.8rem;
+}
+.st-more-card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(233, 199, 123, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--st-cream);
+  text-decoration: none;
+}
+.st-more-card small {
+  color: var(--st-gold);
+}
+.st-more-card:hover {
+  border-color: var(--st-gold);
+}
+
+/* ---------- ภาพห้องที่ตั้งบอร์ด ---------- */
+.sr-scroll {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.sr-scene {
+  position: relative;
+  min-width: max(100%, calc(var(--n) * 11.5rem + 4rem));
+  aspect-ratio: 16 / 8.2;
+  min-height: 30rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* ผนัง: บนสีม่วงพลัม (ผนังหลังแบบห้อง 3 มิติ) ขอบทอง · ล่างบัวผนังสีครีม */
+.sr-wall {
+  position: absolute;
+  inset: 0 0 26% 0;
+  background:
+    linear-gradient(180deg, transparent 0 74%, #e9dcc4 74% 75%, #f3e8d4 75% 100%),
+    repeating-linear-gradient(90deg, transparent 0 7.5rem, rgba(0, 0, 0, 0.06) 7.5rem calc(7.5rem + 2px)),
+    linear-gradient(180deg, #6b2a4b, var(--st-plum) 60%, #4a1c35 74%);
+}
+.sr-trim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10%;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, var(--st-gold) 0 14px, transparent 14px 22px);
+  opacity: 0.7;
+  border-top: 2px solid var(--st-gold);
+  border-bottom: 2px solid var(--st-gold);
+}
+.sr-light {
+  position: absolute;
+  top: 0;
+  width: 38%;
+  height: 90%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 236, 200, 0.28), transparent 65%);
+  pointer-events: none;
+}
+.sr-light-1 { left: -4%; }
+.sr-light-2 { left: 31%; }
+.sr-light-3 { left: 66%; }
+.sr-floor {
+  position: absolute;
+  inset: 74% 0 0 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9rem),
+    linear-gradient(180deg, #b98d5f, #9c7148 60%, #7d5634);
+}
+.sr-floor::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 22%;
+  height: 46%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #6e2a46, #5a2038);
+  box-shadow: inset 0 0 0 3px rgba(233, 199, 123, 0.55);
+  opacity: 0.85;
+}
+/* สวนดอกไม้: ผนังเขียวอ่อน พื้นหิน สระบัวกลางห้อง */
+.sr-garden .sr-wall {
+  background:
+    linear-gradient(180deg, transparent 0 74%, #e3e6d2 74% 75%, #eef0e2 75% 100%),
+    linear-gradient(180deg, #4d6b52, #3e5a45 70%, #324a39 74%);
+}
+.sr-garden .sr-floor {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 6rem),
+    linear-gradient(180deg, #d9d2bf, #c7bea7);
+}
+.sr-garden .sr-floor::after {
+  display: none;
+}
+.sr-pond {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: 26%;
+  height: 16%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #3f8f8a, #2a6466 70%);
+  box-shadow: 0 0 0 8px #e8dfc9, 0 10px 24px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+.sr-pond::before,
+.sr-pond::after {
+  content: '❀';
+  position: absolute;
+  color: #f2b6cf;
+  font-size: 1.4rem;
+  top: 22%;
+  left: 30%;
+}
+.sr-pond::after {
+  top: 45%;
+  left: 60%;
+  font-size: 1.1rem;
+}
+/* แถวบอร์ดตั้งพื้น */
+.sr-row {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 9%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(1rem, 3vw, 3.2rem);
+  z-index: 2;
+}
+.sr-garden .sr-row {
+  gap: clamp(0.6rem, 1.6vw, 1.6rem);
+  bottom: 16%;
+}
+.sr-garden .sr-board:nth-child(3) {
+  margin-right: clamp(6rem, 22%, 18rem);
+}
+.sr-board {
+  position: relative;
+  flex: 0 1 15rem;
+  min-width: 9rem;
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  scroll-snap-align: center;
+  color: inherit;
+  font: inherit;
+}
+.sr-garden .sr-board {
+  flex-basis: 10rem;
+  min-width: 7rem;
+}
+.sr-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 6px;
+  background: linear-gradient(160deg, var(--st-gold-2), var(--st-gold) 45%, var(--st-gold-d));
+  border-radius: 4px;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.sr-garden .sr-frame {
+  aspect-ratio: 1240 / 1753;
+}
+.sr-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: var(--st-cream);
+}
+.sr-stand {
+  width: 70%;
+  height: 10px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #3b2a22, #20150f);
+}
+.sr-board:hover .sr-frame,
+.sr-board:focus-visible .sr-frame {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 40px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(246, 226, 168, 0.65);
+}
+/* หมุด: วงกลมทองมีเลข + ป้ายชื่อหัวข้อแบบกระจก ลอยเหนือบอร์ด */
+.sr-pin {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: calc(100% + 0.8rem);
+  pointer-events: none;
+}
+.sr-pin b {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  border: 2px solid #fff6dc;
+  font-size: 1rem;
+  background: linear-gradient(140deg, var(--st-gold-2), var(--st-gold) 55%, var(--st-gold-d));
+  color: var(--st-plum-d);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  animation: sr-bob 2.6s ease-in-out infinite;
+}
+.sr-pin em {
+  order: -1;
+  font-style: normal;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  padding: 0.35rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(40, 14, 28, 0.72);
+  border: 1px solid rgba(233, 199, 123, 0.5);
+  color: var(--st-cream);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sr-garden .sr-pin em {
+  font-size: 0.74rem;
+}
+@keyframes sr-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+.sr-hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin: 0.8rem 0 0;
+}
+.sr-hint-narrow { display: none; }
+@media (max-width: 900px) {
+  .sr-hint-wide { display: none; }
+  .sr-hint-narrow { display: inline; }
+  .sr-scene { min-height: 26rem; }
+}
+
+/* ---------- หน้าต่างอ่านเนื้อหาบอร์ด ---------- */
+.sr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.5rem, 3vw, 2rem);
+  background: rgba(20, 6, 14, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.sr-sheet {
+  position: relative;
+  width: min(72rem, 100%);
+  max-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fbf6ee;
+  color: #3a2230;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+.sr-x {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: rgba(58, 34, 48, 0.85);
+  color: #fff;
+  cursor: pointer;
+}
+.sr-fig {
+  margin: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--st-plum);
+}
+.sr-fig-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.sr-fig img {
+  width: 100%;
+  max-height: calc(100vh - 8rem);
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+.sr-fig figcaption {
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.sr-text {
+  padding: 1.6rem 1.6rem 1.2rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 4rem);
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+}
+.sr-num {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: #855a1f;
+}
+.sr-text h2 {
+  margin: 0;
+  padding-right: 2.2rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  color: var(--st-plum);
+}
+.sr-desc {
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 0.98rem;
+}
+.sr-video {
+  color: var(--st-plum);
+  font-weight: 600;
+}
+.sr-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(90, 35, 64, 0.15);
+}
+.sr-nav button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 35, 64, 0.3);
+  background: none;
+  color: var(--st-plum);
+  font: inherit;
+  cursor: pointer;
+}
+.sr-nav button:hover {
+  background: rgba(90, 35, 64, 0.08);
+}
+.sr-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: auto;
+  background: rgba(10, 3, 8, 0.94);
+  cursor: zoom-out;
+  display: grid;
+  place-items: start center;
+}
+.sr-zoom img {
+  width: min(100%, 1600px);
+  display: block;
+}
+@media (max-width: 800px) {
+  .sr-sheet {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 100%;
+    overflow-y: auto;
+  }
+  .sr-fig img {
+    max-height: 55vh;
+  }
+  .sr-text {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* ---------- หน้าแรก: การ์ดเลือกชมนิทรรศการ (ผนังห้องย่อส่วนพร้อมบอร์ดจริง) ---------- */
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.ss-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(233, 199, 123, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--st-cream);
+  text-decoration: none;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.ss-card:hover,
+.ss-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--st-gold);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.ss-wall {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(180deg, #6b2a4b, var(--st-plum) 70%, #4a1c35 78%);
+}
+.ss-garden .ss-wall {
+  background: linear-gradient(180deg, #4d6b52, #3e5a45 70%, #324a39 78%);
+}
+.ss-trim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10%;
+  height: 6px;
+  border-top: 1.5px solid var(--st-gold);
+  border-bottom: 1.5px solid var(--st-gold);
+  opacity: 0.7;
+}
+.ss-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, #b98d5f, #7d5634);
+}
+.ss-garden .ss-floor {
+  background: linear-gradient(180deg, #d9d2bf, #c7bea7);
+}
+.ss-boards {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 12%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5%;
+}
+.ss-board {
+  position: relative;
+  flex: 0 1 20%;
+  aspect-ratio: 3 / 4;
+  padding: 3px;
+  border-radius: 2px;
+  background: linear-gradient(160deg, var(--st-gold-2), var(--st-gold) 45%, var(--st-gold-d));
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s;
+}
+.ss-garden .ss-board {
+  flex-basis: 13%;
+}
+.ss-card:hover .ss-board {
+  transform: translateY(-3px);
+}
+.ss-board img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: var(--st-cream);
+}
+.ss-board i {
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--st-plum-d);
+  background: linear-gradient(140deg, var(--st-gold-2), var(--st-gold));
+  border: 1.5px solid #fff6dc;
+}
+.ss-body {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+.ss-body small {
+  color: var(--st-gold);
+  letter-spacing: 0.08em;
+}
+.ss-body b {
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+.ss-lead {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ss-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  color: var(--st-gold-2);
+  margin-top: 0.2rem;
+}
+.ss-cta {
+  margin-top: 0.4rem;
+  justify-self: start;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--st-gold-2), var(--st-gold) 55%, var(--st-gold-d));
+  color: var(--st-plum-d);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+@media (max-width: 980px) {
+  .ss-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { api } from '@/services/api';
 import { SURVEY_UI } from '@/data/surveyUi';
 import type { L3Text, Survey, SurveyAnswers, SurveyQuestion } from '@/types';
@@ -115,7 +114,6 @@ export function SurveyPage() {
         <Link to="/" className="mg-back">
           ← {ui('home')}
         </Link>
-        <LanguageSwitcher />
       </div>
 
       {loadError && <p className="sv-note">{ui('error')}</p>}

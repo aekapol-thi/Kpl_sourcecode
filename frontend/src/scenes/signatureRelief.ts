@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { withBase } from '@/utils/base';
 
 /**
  * ลายพระหัตถ์ (ลายพระนาม) สมเด็จพระนางเจ้ารำไพพรรณี — ทองนูนติดผนัง
@@ -7,7 +8,7 @@ import * as THREE from 'three';
  *  - อบเงาแสงคงที่ (ไฮไลต์ซ้ายบน เงาขวาล่าง) ลงในสีทอง ให้อ่านเป็นนูนแม้แสงน้อย
  *  - เงาตกกระทบบนผนังเป็นแผ่นแยกด้านหลังเล็กน้อย
  */
-export const SIGNATURE_URL = '/models/statue/signature.png';
+export const SIGNATURE_URL = withBase('/models/statue/signature.png');
 
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((res, rej) => {

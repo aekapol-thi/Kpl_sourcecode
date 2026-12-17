@@ -93,6 +93,17 @@ const surveyLimiter = (0, express_rate_limit_1.default)({
     message: { success: false, error: { code: 'RATE_LIMITED', message: 'ส่งแบบสอบถามถี่เกินไป กรุณารอสักครู่' } },
 });
 exports.router.post('/survey/responses', surveyLimiter, (0, errorHandler_1.asyncHandler)(surveyCtl.submit));
+// ตารางคะแนนเกม (10 อันดับ): ส่งคะแนนจำกัดต่อ IP 30 ครั้ง/10 นาที
+const gameScores = require("../services/gameScoreService");
+const gameLimiter = (0, express_rate_limit_1.default)({
+    windowMs: 10 * 60_000,
+    limit: 30,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { success: false, error: { code: 'RATE_LIMITED', message: 'ส่งคะแนนถี่เกินไป กรุณารอสักครู่' } },
+});
+exports.router.post('/games/:game/scores', gameLimiter, (0, errorHandler_1.asyncHandler)(async (req, res) => (0, response_1.ok)(res, await gameScores.submitScore(req.params.game, req.body, req.ip), undefined, 201)));
+exports.router.get('/games/:game/leaderboard', (0, errorHandler_1.asyncHandler)(async (req, res) => (0, response_1.ok)(res, await gameScores.leaderboard(req.params.game, String(req.query.level ?? '')))));
 exports.router.use(rateLimit_1.publicLimiter);
 exports.router.get('/survey', (0, errorHandler_1.asyncHandler)(surveyCtl.publicSurvey));
 exports.router.get('/visits/summary', (0, errorHandler_1.asyncHandler)(visitCtl.publicSummary));

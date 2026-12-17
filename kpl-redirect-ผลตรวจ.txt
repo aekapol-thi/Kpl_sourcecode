@@ -1,0 +1,62 @@
+ผลดิบการตรวจ redirect ของ kpl.thcodecraft.com — 17 ธ.ค. 2026 ~03:56 GMT (ตรวจจากภายนอก อ่านอย่างเดียว ตรวจ TLS ตามปกติ)
+หมายเหตุ: ตัด header Report-To / Nel / CF-RAY / Alt-Svc ออก
+
+1) curl -sI
+---------------------------------------------------------------
+http://kpl.thcodecraft.com/
+  301 · Server: nginx · Content-Type: text/html · Content-Length: 162 · Location: https://kpl.thcodecraft.com/
+https://kpl.thcodecraft.com/
+  301 · Server: nginx · Content-Type: text/html; charset=iso-8859-1 · Location: https://rayoflightqueen.kpi.ac.th/index.html
+https://kpl.thcodecraft.com/index.html
+  301 → https://rayoflightqueen.kpi.ac.th/index.html
+https://kpl.thcodecraft.com/exhibition/rambhai-exhibition
+  301 → https://rayoflightqueen.kpi.ac.th/exhibition/rambhai-exhibition
+https://kpl.thcodecraft.com/api/health
+  301 → https://rayoflightqueen.kpi.ac.th/api/health
+https://kpl.thcodecraft.com/{version.txt, robots.txt, favicon.svg, sw.js, kpl/, dist/x, khong-mee-file-xyz}
+  301 → path เดิมบน rayoflightqueen.kpi.ac.th
+https://kpl.thcodecraft.com/a/b?x=1
+  301 → https://rayoflightqueen.kpi.ac.th/a/b?x=1   (query string คงอยู่)
+https://kpl.thcodecraft.com/icons/icon-192.png
+  404 · Content-Type: text/html · Last-Modified: Thu, 23 Apr 2026 16:36:18 GMT
+https://kpl.thcodecraft.com/.well-known/acme-challenge/test
+  404
+
+http://rayoflightqueen.kpi.ac.th/
+  301 · Server: cloudflare · CF-Cache-Status: DYNAMIC · Location: https://rayoflightqueen.kpi.ac.th/index.html
+https://rayoflightqueen.kpi.ac.th/
+  301 · Server: cloudflare · Location: https://rayoflightqueen.kpi.ac.th/index.html
+https://rayoflightqueen.kpi.ac.th/index.html
+  301 · Server: cloudflare · Location: https://rayoflightqueen.kpi.ac.th/index.html   <-- ชี้กลับหาตัวเอง
+ไม่พบ Set-Cookie ในคำตอบใดเลย
+
+เนื้อหาคำตอบ (เหมือนกันทั้ง kpl/ และ rayoflightqueen/index.html)
+  <p>The document has moved <a href="https://rayoflightqueen.kpi.ac.th/index.html">here</a>.</p>
+  <address>Apache Server at kpl.thcodecraft.com Port 443</address>
+
+ตาม redirect สูงสุด 5 ครั้ง:
+  curl: (47) Maximum (5) redirects followed — final https://rayoflightqueen.kpi.ac.th/index.html 301
+
+ยิงตรงไปที่โฮสต์ (--resolve ...:203.146.252.147)
+  http  : 200 · Server: nginx · Content-Length: 1658 (ขนาดเท่าหน้า default ของ Plesk ที่เคยเห็น 11 ธ.ค.)
+  https : curl (60) SEC_E_WRONG_PRINCIPAL — ใบรับรองบนโฮสต์ไม่ครอบคลุมชื่อ rayoflightqueen.kpi.ac.th
+
+2) DNS (ถาม 8.8.8.8)
+---------------------------------------------------------------
+kpl.thcodecraft.com        A 203.146.252.147 · AAAA ไม่มี · CNAME ไม่มี
+thcodecraft.com            A 203.146.252.147 (NS: ns2.thcodecraft.com)
+rayoflightqueen.kpi.ac.th  A 172.67.153.204, 104.21.90.75
+                           AAAA 2606:4700:3036::6815:5a4b, 2606:4700:3034::ac43:99cc · CNAME ไม่มี
+kpi.ac.th                  NS brianna.ns.cloudflare.com, sullivan.ns.cloudflare.com
+
+3) ไฟล์บนเซิร์ฟเวอร์
+---------------------------------------------------------------
+ไม่ได้ตรวจ — ไม่มีสิทธิ์ FTP / SSH / Plesk
+ตรวจเฉพาะแพ็กเกจในเครื่อง (deploy-hostatom/rambhai-exhibition): ไม่พบกฎที่ชี้ไป rayoflightqueen หรือกฎ 301
+
+4) ตรวจแพ็กเกจที่ผู้ใช้ระบุว่าเป็นชุดปัจจุบัน: deploy-hostatom/rambhai-hostatom-2026-12-03-v83
+---------------------------------------------------------------
+.htaccess (บรรทัด 7): RedirectMatch 404 ^/(dist|node_modules|knowledge|...)  — ตอบ 404 ไม่ใช่ 301
+public/.htaccess (บรรทัด 34): RewriteRule ^uploads/.*\.(php|...)$ - [F]      — ตอบ 403 ไม่ใช่ 301
+ไม่พบ rayoflightqueen, R=301 หรือ meta refresh  → กฎ redirect ไม่ได้มาจากแพ็กเกจนี้
+public/icons มีแค่ README.txt → 404 ของ /icons/icon-192.png เป็นเพราะแพ็กเกจไม่มีไฟล์ (ไม่เกี่ยวกับ Document Root)

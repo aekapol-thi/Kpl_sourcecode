@@ -8,6 +8,7 @@ require('module').Module._initPaths();
 const express = require('express');
 const app = express();
 app.use(express.json());
+app.use((q, _r, n) => { if (q.url.startsWith('/kpl/api/')) q.url = q.url.slice(4); n(); }); // /kpl/api → /api
 const ok = (res, data) => res.json({ success: true, data });
 const now = new Date().toISOString();
 const days = Array.from({ length: 14 }, (_, i) => {
@@ -87,20 +88,53 @@ const RB = require(path.join(ROOT, 'deploy-windows', 'dist', 'src', 'content', '
 const built = RB.buildExhibitionDef();
 const laid = RB.layoutRooms(built).map((r, i) => ({ ...r, id: 'r' + i }));
 const boardsN = built.zones.reduce((s, z) => s + z.boards.length, 0);
-const one = { id: 'ex1', slug: built.slug, title: built.title.th, description: built.description.th, floor_plan_url: null, is_published: true, room_count: built.zones.length, exhibit_count: boardsN, floor_count: 2 };
+const one = { id: 'ex1', slug: built.slug, title: built.title.th, description: built.description.th, floor_plan_url: null, is_published: true, room_count: built.zones.length, exhibit_count: boardsN, floor_count: new Set(laid.map((r) => r.floor)).size };
 const doorDefs = RB.layoutDoors(laid);
 const roomsPub = laid.map((r) => ({ doors: doorDefs.filter((d) => laid[d.from].id === r.id).map((d, k) => ({ id: 'd' + k, wall: d.wall, offset: d.offset, to_room_id: laid[d.to].id })), id: r.id, exhibition_id: 'ex1', slug: r.zone.slug, name: r.zone.name.th, description: r.zone.group.th, floor_level: r.floor, position_x: r.x, position_y: 0, position_z: r.z, size_width: r.w, size_height: r.h, thumbnail_url: r.zone.thumbnail, display_order: r.order, exhibit_count: r.zone.boards.length }));
 const exhibitsPub = laid.flatMap((r) => RB.layoutBoards(r).map((b, k) => ({ id: r.id + '-b' + k, room_id: r.id, slug: b.slug, title: b.title.th, description: b.description.th, category: b.category, image_urls: b.images, model_3d_url: null, audio_url: null, video_url: b.video || null, position_x: b.x, position_y: 1.6, position_z: b.z, display_order: b.order, layout_wall: b.wall, layout_offset: b.offset, layout_width: b.width, layout_mount: b.mount || 'standee', layout_height: b.centerY ?? null, hidden_in_room: false })));
 const pub = [one];
 app.get('/api/exhibitions', (_q, r) => ok(r, pub));
-app.get('/api/exhibitions/:id/exhibits', (_q, r) => ok(r, exhibitsPub));
+// ภาษา: X-Language = en/zh → ใช้ภาพบอร์ดฉบับอังกฤษ (imagesEn) ถ้ามี (zh ใช้ชุดเดียวกับ en ในข้อมูลตัวอย่าง)
+const imgEn = new Map(laid.flatMap((r) => RB.layoutBoards(r).map((b, k) => [r.id + '-b' + k, b.imagesEn])));
+app.get('/api/exhibitions/:id/exhibits', (q, r) => {
+  const lang = q.get('x-language') || 'th';
+  ok(r, exhibitsPub.map((e) => (lang !== 'th' && imgEn.get(e.id) ? { ...e, image_urls: imgEn.get(e.id) } : e)));
+});
 app.get('/api/exhibitions/:id/hotspots', (_q, r) => ok(r, []));
 app.get('/api/exhibits/:id', (q, r) => { const e = exhibitsPub.find((x) => x.id === q.params.id) || exhibitsPub[0]; ok(r, { ...e, hotspots: [], related_exhibits: [] }); });
 // ทดสอบสไตล์ห้อง: /api/dev/style/r0/arched (gallery · arched · timber) — เปลี่ยนสไตล์ห้องในข้อมูลจำลอง
 app.get('/api/dev/style/:room/:style', (q, r) => { const rm = roomsPub.find((x) => x.id === q.params.room); if (rm) rm.room_style = q.params.style === 'gallery' ? null : q.params.style; ok(r, rm ?? null); });
 app.get('/api/exhibitions/:id', (q, r) => ok(r, { ...one, rooms: roomsPub, floors: [...new Set(roomsPub.map((r) => r.floor_level))].sort() }));
+// แบบสอบถามฝั่งผู้เข้าชม (ตัวอย่างสำหรับทดสอบหน้าจอ)
+app.get('/api/survey', (_q, r) => ok(r, { enabled: true, title: l3('แบบสอบถามความพึงพอใจ'), intro: l3('ขอเชิญตอบแบบสอบถามสั้น ๆ'), thanks: l3('ขอบคุณที่ตอบ'), questions: [q('q1', 'rating', 'ความพึงพอใจโดยรวม'), q('q2', 'single', 'ท่านทราบข้อมูลจากช่องทางใด', ['เว็บไซต์', 'โซเชียล']), q('q3', 'text', 'ข้อเสนอแนะ')] }));
 app.get('/api/home/history', (_q, r) => ok(r, require('./history.json')));
 app.get('/api/visits/summary', (_q, r) => ok(r, { enabled: true, total: 5230 }));
+// ตารางคะแนนเกม (จำลองในหน่วยความจำ — สูตรเดียวกับ gameScoreService)
+const scores = []; let scoreId = 1;
+const PAIRS = { easy: 4, normal: 6, hard: 8 };
+const topOf = (game, level) => scores.filter((s) => s.game === game && s.level === level).sort((a, b) => b.points - a.points || a.seconds - b.seconds || a.id - b.id).slice(0, 10).map((s, i) => ({ ...s, rank: i + 1 }));
+[['มะลิ', 6, 25], ['ต้นกล้า', 8, 40], ['ใบเตย', 9, 55]].forEach(([name, moves, seconds]) => scores.push({ id: scoreId++, game: 'match', level: 'normal', name, moves, correct: null, seconds, points: Math.max(10, 720 - (moves - 6) * 15 - seconds * 2), at: now }));
+scores.push({ id: scoreId++, game: 'quiz', level: '', name: 'ครูนก', moves: null, correct: 7, seconds: 70, points: 870, at: now });
+app.get('/api/games/:game/leaderboard', (q, r) => { const level = q.params.game === 'quiz' ? '' : String(q.query.level || 'normal'); ok(r, { game: q.params.game, level, top: topOf(q.params.game, level) }); });
+app.post('/api/games/:game/scores', (q, r) => {
+  const game = q.params.game; const b = q.body || {}; const name = String(b.name || '').trim().slice(0, 24);
+  if (!name) return r.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: 'กรุณาใส่ชื่อ' } });
+  const level = game === 'quiz' ? '' : b.level || 'normal';
+  const points = game === 'quiz' ? b.correct * 100 + Math.max(0, 240 - b.seconds) + Math.max(0, Math.min(b.combo || 0, b.correct) - 1) * 30 : Math.max(10, PAIRS[level] * 120 - (b.moves - PAIRS[level]) * 15 - b.seconds * 2 + Math.max(0, Math.min(b.combo || 1, PAIRS[level]) - 1) * 40);
+  const row = { id: scoreId++, game, level, name, moves: b.moves ?? null, correct: b.correct ?? null, seconds: b.seconds, points, at: new Date().toISOString() };
+  scores.push(row); const top = topOf(game, level); const mine = top.find((s) => s.id === row.id);
+  r.status(201).json({ success: true, data: { points, rank: mine ? mine.rank : null, top } });
+});
 app.use('/api', (_q, r) => ok(r, []));
 const PORT = Number(process.env.MOCK_PORT || 5000);
+// ทดสอบโฟลเดอร์ย่อย: SERVE_DIST=1 → เสิร์ฟ frontend/dist (build ด้วย base /kpl/) ที่ /kpl/ พร้อม SPA fallback
+if (process.env.SERVE_DIST) {
+  const path = require('path');
+  const dist = path.join(__dirname, '..', 'frontend', 'dist');
+  app.use('/kpl', express.static(dist));
+  // จำลองการเปิดที่รากโดเมน (เช่น kpl.thcodecraft.com/exhibition/...)
+  app.use(express.static(dist, { index: false }));
+  app.get(['/', '/exhibition/*'], (q, r) => r.sendFile(path.join(dist, 'index.html')));
+  app.get('/kpl/*', (q, r, n) => (path.extname(q.path) ? n() : r.sendFile(path.join(dist, 'index.html'))));
+}
 app.listen(PORT, () => console.log('mock API on http://localhost:' + PORT));

@@ -13,16 +13,17 @@ import {
 } from '@/services/adminApi';
 import { SourcesPanel } from './AdminSources';
 import { VisitorsPanel } from './AdminVisitors';
-import { LayoutPanel } from './AdminLayout';
-import { RoomsPanel } from './AdminRooms';
 import { HomePanel } from './AdminHome';
 import { SurveyPanel } from './AdminSurvey';
 import { DashboardPanel, type AdminTab, type HealthInfo } from './AdminDashboard';
 import { ChangePasswordModal, ForcePasswordChange, UsersPanel, canManageUsers } from './AdminUsers';
 import { NewsPanel } from './AdminNews';
+import { withBase } from '@/utils/base';
+import { BASE } from '@/utils/base';
 import '@/styles/admin.css';
 import '@/styles/admin-vuexy.css';
 import '@/styles/admin-login.css';
+import '@/styles/admin-hall.css';
 
 /**
  * Admin Portal (/admin) — สำหรับผู้ดูแลระบบ (Superadmin ที่สร้างตอนติดตั้ง)
@@ -37,8 +38,6 @@ const BASE_NAV_GROUPS: { label: string; items: { key: AdminTab; label: string; i
       { key: 'exhibitions', label: 'นิทรรศการ', icon: '🏛' },
       { key: 'home', label: 'หน้าแรก', icon: '🏠' },
       { key: 'news', label: 'ข่าวสาร', icon: '📰' },
-      { key: 'rooms', label: 'ห้องและประตู', icon: '🚪' },
-      { key: 'layout', label: 'จัดวางภาพ', icon: '🖼' },
     ],
   },
   {
@@ -70,8 +69,8 @@ const allItemsFor = (role?: StaffRole | null) => [{ key: 'dashboard' as AdminTab
 
 const QUICK_CREATE_USER = { key: 'users' as AdminTab, label: 'เพิ่มผู้ใช้งาน', hint: 'สร้างบัญชีและกำหนดบทบาท', icon: '👥' };
 const QUICK_CREATE: { key: AdminTab; label: string; hint: string; icon: string }[] = [
-  { key: 'rooms', label: 'เพิ่มห้องจัดแสดง', hint: 'สร้างห้องและกำหนดประตู', icon: '🚪' },
-  { key: 'layout', label: 'เพิ่มบอร์ดนิทรรศการ', hint: 'อัปโหลดภาพและวางในห้อง', icon: '🖼' },
+  { key: 'news', label: 'เพิ่มข่าวสาร', hint: 'ประกาศข่าวและกิจกรรม', icon: '📰' },
+  { key: 'survey', label: 'แก้แบบสอบถาม', hint: 'คำถามและสรุปผล', icon: '📝' },
   { key: 'home', label: 'แก้ข้อความหน้าแรก', hint: 'ชื่อ ประวัติ เส้นเวลา', icon: '🏠' },
 ];
 
@@ -164,11 +163,11 @@ export function AdminPage() {
     if (!user) return;
     let alive = true;
     const load = () => {
-      fetch('/api/health')
+      fetch(`${BASE}/api/health`)
         .then((r) => r.json())
         .then((h) => alive && setHealth(h as HealthInfo))
         .catch(() => alive && setHealth({ status: 'down', db: 'down', redis: 'down', uptime_seconds: 0 }));
-      fetch('/version.txt', { cache: 'no-store' })
+      fetch(`${BASE}/version.txt`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.text() : null))
         .then((v) => alive && setVersion(v ? v.trim() : null))
         .catch(() => undefined);
@@ -218,16 +217,12 @@ export function AdminPage() {
         </div>
 
         <div className="ad-side-scroll">
-          <div className="ad-tiles">
-            <button type="button" className={`ad-tile${tab === 'dashboard' ? ' is-on' : ''}`} onClick={() => go('dashboard')}>
-              <span aria-hidden="true">▦</span>
-              <b>ภาพรวม</b>
+          <nav className="ad-group" aria-label="ภาพรวม">
+            <button type="button" className={`ad-item${tab === 'dashboard' ? ' is-on' : ''}`} onClick={() => go('dashboard')} aria-current={tab === 'dashboard' ? 'page' : undefined} title="ภาพรวม">
+              <span className="ad-item-ico" aria-hidden="true">▦</span>
+              <span className="ad-item-label">ภาพรวม</span>
             </button>
-            <Link to="/" className="ad-tile">
-              <span aria-hidden="true">↗</span>
-              <b>ดูเว็บไซต์</b>
-            </Link>
-          </div>
+          </nav>
 
           {navFor(user.role).map((g) => (
             <nav className="ad-group" key={g.label} aria-label={g.label}>
@@ -346,6 +341,13 @@ export function AdminPage() {
             <button type="button" className="ad-icon-btn" onClick={toggleFullscreen} aria-label="เต็มจอ" title="เต็มจอ">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
             </button>
+            <div className="ad-user">
+              <span className="ad-avatar" aria-hidden="true">{(user.display_name || user.email).slice(0, 1).toUpperCase()}</span>
+              <div>
+                <b>{user.display_name || user.email}</b>
+                <small>{user.role_label ?? 'ผู้ดูแลระบบ'}</small>
+              </div>
+            </div>
           </div>
         </header>
 
@@ -362,14 +364,12 @@ export function AdminPage() {
             </ol>
           </div>
 
-          <section className={['dashboard', 'layout', 'rooms', 'home', 'users'].includes(tab) ? 'admin-content admin-content-wide' : 'admin-content'}>
-            {tab === 'dashboard' && <DashboardPanel onGo={go} health={health} version={version} />}
+          <section className={['dashboard', 'home', 'users'].includes(tab) ? 'admin-content admin-content-wide' : 'admin-content'}>
+            {tab === 'dashboard' && <DashboardPanel onGo={go} health={health} version={version} user={user} />}
             {tab === 'exhibitions' && <ExhibitionsPanel />}
             {tab === 'home' && <HomePanel />}
             {tab === 'news' && <NewsPanel />}
-            {tab === 'rooms' && <RoomsPanel />}
-            {tab === 'layout' && <LayoutPanel />}
-            {tab === 'visitors' && <VisitorsPanel adminName={user.display_name || user.email} />}
+            {tab === 'visitors' && <VisitorsPanel adminName={user.display_name || user.email} isSuper={isSuper} />}
             {tab === 'ai' && isSuper && <AiSettingsPanel />}
             {tab === 'sources' && isSuper && <SourcesPanel />}
             {AI_TABS.includes(tab) && !isSuper && <p className="admin-alert admin-alert-error">เมนูนี้สำหรับ Superadmin เท่านั้น</p>}
@@ -416,7 +416,7 @@ function LoginView({ onLogin }: { onLogin: (u: AdminUser) => void }) {
       <section className="al-art" aria-hidden="true">
         <div className="al-glow" />
         <figure className="al-portrait">
-          <img src="/images/exhibits/rambhai/boards/portrait.webp" alt="" />
+          <img src={withBase('/images/exhibits/rambhai/boards/portrait.webp')} alt="" />
         </figure>
         <div className="al-sign" />
         <div className="al-art-text">
@@ -430,7 +430,7 @@ function LoginView({ onLogin }: { onLogin: (u: AdminUser) => void }) {
       <section className="al-panel">
         <form className="al-form" onSubmit={submit}>
           <div className="al-head">
-            <img className="al-logo" src="/images/brand/king.png" alt="ตราสถาบันพระปกเกล้า" width="300" height="300" decoding="async" />
+            <img className="al-logo" src={withBase('/images/brand/king.png')} alt="ตราสถาบันพระปกเกล้า" width="300" height="300" decoding="async" />
             <div>
               <h1>Admin Portal</h1>
               <p>ระบบจัดการนิทรรศการเสมือนจริง</p>
@@ -584,14 +584,17 @@ function ExhibitionsPanel() {
       <div className="admin-ex-list">
         {items?.map((ex) => (
           <article key={ex.id} className={ex.is_published ? 'admin-ex' : 'admin-ex is-hidden'}>
-            <div className="admin-ex-banner" aria-hidden="true" />
+            <div className="admin-ex-banner">
+              <img src={withBase('/images/slides/p1-01.webp')} alt="" />
+              <span className={ex.is_published ? 'admin-status is-on' : 'admin-status'}>
+                {ex.is_published ? '● แสดงบนเว็บไซต์' : '○ ซ่อนอยู่'}
+              </span>
+            </div>
             <div className="admin-ex-body">
               <div className="admin-ex-title">
                 <h3>{ex.title}</h3>
-                <span className={ex.is_published ? 'admin-status is-on' : 'admin-status'}>
-                  {ex.is_published ? '● แสดงบนเว็บไซต์' : '○ ซ่อนอยู่'}
-                </span>
               </div>
+              <span className="admin-ex-slug">/{ex.slug}</span>
               {ex.description && <p className="admin-ex-desc">{ex.description}</p>}
               <div className="admin-ex-meta">
                 <span>
@@ -603,9 +606,7 @@ function ExhibitionsPanel() {
                 <span>
                   <b>{ex.floor_count}</b> ชั้น
                 </span>
-                <span className="admin-ex-slug">/{ex.slug}</span>
               </div>
-            </div>
             <div className="admin-ex-actions">
               <label className="admin-switch" title={ex.is_published ? 'คลิกเพื่อซ่อน' : 'คลิกเพื่อแสดง'}>
                 <input
@@ -629,6 +630,7 @@ function ExhibitionsPanel() {
                   เปิดดู ↗
                 </span>
               )}
+            </div>
             </div>
           </article>
         ))}

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Room } from '@/types';
-import { openWalls } from './gallery';
+import { neighbourRooms } from './gallery';
 
 /**
  * เส้นทางนำชมเรืองแสงบนพื้น: ลูกศรทองไหลไปตามลำดับโซน (ชั้น 1 → ขึ้นบันได → ชั้น 2) พร้อมวงแหวนที่ศูนย์กลางแต่ละโซน
@@ -57,26 +57,24 @@ type P = [number, number];
 /** จุดผ่านของเส้นทางภายในชั้นเดียว: ศูนย์กลางห้องตามลำดับ ปลายทางชั้นล่างไปจบที่ประตู "ขึ้นชั้น 2" */
 function waypoints(rooms: Room[]): P[][] {
   const levels = [...new Set(rooms.map((r) => r.floor_level))].sort((a, b) => a - b);
-  return levels.map((lv) => {
+  return levels.flatMap((lv) => {
     const list = rooms.filter((r) => r.floor_level === lv).sort((a, b) => a.display_order - b.display_order);
-    const pts: P[] = [];
+    const centre = (r: Room): P => [r.position_x, r.position_z];
+    const lines: P[][] = [];
     list.forEach((r, i) => {
-      const isGarden = /garden/.test(r.slug);
       const door = r.doors?.[0];
       // เริ่มต้นชั้นบนจากประตูที่ขึ้นมา
-      if (i === 0 && door) pts.push(doorPoint(r, door.wall));
-      if (isGarden) {
-        // เกาะกลางสวนอยู่ตรงกลางห้อง: เดินอ้อมด้านเหนือ-ตะวันตก
-        const open = openWalls(r, rooms);
-        const dz = open[0] ? -r.size_height / 2 + 1.4 : 0;
-        pts.push([r.position_x, r.position_z + dz], [r.position_x - r.size_width / 2 + 3.4, r.position_z + dz], [r.position_x - r.size_width / 2 + 3.4, r.position_z]);
-      } else {
-        pts.push([r.position_x, r.position_z]);
+      if (i === 0 && door) lines.push([doorPoint(r, door.wall), centre(r)]);
+      if (i > 0) {
+        // ผังแตกแขนง (โซน 1 | ห้องแสดงหลัก | โซน 2 / ห้องเกมใต้ห้องแสดงหลัก): ต่อกับห้องก่อนหน้าที่ผนังติดกัน เส้นผ่านกึ่งกลางประตูโค้งพอดี
+        const touching = neighbourRooms(r, rooms).filter(Boolean) as Room[];
+        const prev = [...list.slice(0, i)].reverse().find((p) => touching.some((n) => n.id === p.id)) ?? list[i - 1];
+        lines.push([centre(prev), centre(r)]);
       }
       // จบชั้นที่ประตู (ถ้ามี)
-      if (i === list.length - 1 && door) pts.push(doorPoint(r, door.wall));
+      if (i === list.length - 1 && door) lines.push([centre(r), doorPoint(r, door.wall)]);
     });
-    return pts;
+    return lines;
   });
 }
 

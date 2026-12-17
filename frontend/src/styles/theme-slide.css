@@ -1,0 +1,229 @@
+/* ============================================================================
+ * ธีมหน้าเว็บและแบบสอบถาม "พื้นหลังเดียวกับสไลด์" (โหลดท้ายสุด ทับ theme-page.css)
+ *  พื้นชมพูอ่อนไล่สี + ดอกไม้จาง · การ์ดขาวขอบทอง · ตัวอักษรม่วงพลัม
+ * ========================================================================== */
+:root {
+  --sl-bg: radial-gradient(circle at 92% 4%, rgba(255, 255, 255, 0.85), transparent 30%), linear-gradient(135deg, #fdf0f4 0%, #f9dbe6 55%, #f2c2d4 100%);
+  --sl-ink: #4a1a30;
+  --sl-ink-2: #7d4a62;
+  --sl-title: #7d1d49;
+  --sl-gold: rgba(217, 178, 102, 0.6);
+  --sl-card: linear-gradient(160deg, rgba(255, 255, 255, 0.93), rgba(255, 244, 248, 0.86));
+  --sl-shadow: 0 18px 40px rgba(120, 30, 70, 0.14);
+}
+
+/* ---------- พื้นหลัง + ดอกไม้ ---------- */
+.home.hm.hm,
+.sv {
+  background: var(--sl-bg) fixed;
+  color: var(--sl-ink);
+}
+.home.hm.hm::before,
+.home.hm.hm::after,
+.sv::before,
+.sv::after {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  aspect-ratio: 1;
+  background: center / cover no-repeat;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+}
+.home.hm.hm::before,
+.sv::before {
+  width: 36vw;
+  right: -9vw;
+  bottom: -8vh;
+  background-image: url('../assets/slides/fl-lotus-a.jpg');
+}
+.home.hm.hm::after,
+.sv::after {
+  width: 24vw;
+  left: -7vw;
+  bottom: -6vh;
+  background-image: url('../assets/slides/fl-orchid-pink.jpg');
+}
+.home.hm.hm .home-glow,
+.home.hm.hm .home-pattern {
+  display: none;
+}
+
+/* ---------- การ์ดทุกชนิดบนหน้าเว็บ: ขาวขอบทอง ---------- */
+.home.hm.hm :is(.tp-header, .tp-panel, .hm-card, .ss-card, .mb-card, .mb-home-card, .st-more-card, .mb-step, .mb-eras li, .tp-room, .tp-footer, .sp-foot, .tl-card, .news-card) {
+  background: var(--sl-card);
+  border-color: var(--sl-gold);
+  box-shadow: var(--sl-shadow);
+  color: var(--sl-ink);
+}
+.home.hm.hm :is(.tp-header, .tp-panel, .hm-card, .ss-card, .mb-card, .mb-home-card, .st-more-card, .mb-step, .mb-eras li, .tp-room, .tp-footer, .sp-foot, .tl-card, .news-card)
+  :is(h1, h2, h3, h4, p, span, small, b, strong, em, li, dt, dd, a, label, div, i):not(.hm-cta, .hm-cta *, .ss-wall *, .hm-ar-art *, .tp-nav-item.is-on, .hm-badge, .tl-year-label, .gm *, .ss-cta, .ss-cta *, .mb-home-img *) {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+.home.hm.hm :is(.hm-card, .ss-card, .mb-card, .mb-home-card, .tp-panel, .tp-footer, .tl-card) :is(h1, h2, h3, h4):not(.ss-wall *) {
+  color: var(--sl-title);
+  background: none;
+}
+.home.hm.hm :is(.hm-card, .ss-card, .mb-card, .mb-home-card, .tp-panel, .tp-footer, .tl-card) p {
+  color: var(--sl-ink-2);
+}
+.home.hm.hm .hm-card::after {
+  opacity: 0.25;
+}
+.home.hm.hm :is(.hm-feature, .hm-stat, .tp-foot-pill, .tp-online) {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--sl-gold);
+}
+.home.hm.hm .home-kicker,
+.home.hm.hm .tp-kicker {
+  color: var(--sl-title);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--sl-gold);
+}
+
+/* แถบเมนูบนและปุ่ม */
+.home.hm.hm .tp-nav {
+  background: rgba(125, 29, 73, 0.06);
+}
+.home.hm.hm .tp-nav-item {
+  color: var(--sl-title);
+}
+.home.hm.hm .tp-nav-item.is-on {
+  color: #fff;
+  background: linear-gradient(135deg, #c2467a, #7d1d49);
+}
+.home.hm.hm :is(.sv-pill, .tp-admin, .gm-btn) {
+  color: var(--sl-title);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--sl-gold);
+}
+.home.hm.hm .gm:not(.is-open) .gm-btn {
+  color: var(--sl-title);
+}
+.home.hm.hm .tp-admin svg {
+  fill: var(--sl-title);
+}
+.home.hm.hm :is(.hm-cta, .ss-cta) {
+  color: #fff;
+  background: linear-gradient(135deg, #c2467a, #7d1d49);
+}
+.home.hm.hm :is(.hm-cta, .ss-cta) * {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+
+/* หัวข้อบนพื้นโดยตรง */
+.home.hm.hm :is(.tp-section-head h2, .sp-h1, .st-head h1, .st-more h2, .tp-ex-title, .hm-history-head h2, .hm-sub) {
+  color: var(--sl-title);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+.home.hm.hm :is(.hm-intro, .hm-source, .hm-source a, .hm-history-head small) {
+  color: var(--sl-ink-2);
+}
+
+/* ---------- แบบสอบถาม ---------- */
+.sv > * {
+  position: relative;
+  z-index: 1;
+}
+.sv :is(.sv-card, .sv-head, .sv-q) {
+  background: var(--sl-card);
+  border: 1px solid var(--sl-gold);
+  border-radius: 20px;
+  box-shadow: var(--sl-shadow);
+  color: var(--sl-ink);
+}
+.sv .sv-head {
+  padding: 1.3rem 1.5rem;
+}
+.sv :is(.sv-head h1, .sv-card h1) {
+  color: var(--sl-title);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+.sv :is(.sv-intro, .sv-meta, .sv-hint, .sv-rate-end, .sv-count, .sv-q legend, .sv-q legend small) {
+  color: var(--sl-ink-2);
+}
+.sv .sv-q legend {
+  color: var(--sl-ink);
+}
+.sv .sv-q legend small.is-req {
+  color: #b01f5c;
+}
+.sv .sv-bar {
+  background: rgba(125, 29, 73, 0.12);
+}
+.sv .sv-bar i {
+  background: linear-gradient(90deg, #c2467a, #c99a3a);
+}
+.sv .sv-no {
+  color: #7d1d49;
+  background: #fff8e8;
+  border: 1.5px solid #c99a3a;
+}
+.sv .sv-star {
+  color: rgba(125, 29, 73, 0.22);
+  background: none;
+}
+.sv .sv-star.is-on {
+  color: #e0a52e;
+}
+.sv .sv-choice {
+  color: var(--sl-ink);
+  background: #fff;
+  border: 1px solid #e7b4c7;
+}
+.sv .sv-choice.is-on {
+  border-color: #a52f63;
+  background: #fbe3ec;
+}
+.sv .sv-choice i {
+  border-color: #a52f63;
+}
+.sv .sv-choice.is-on i {
+  background: #a52f63;
+}
+.sv .sv-text {
+  color: var(--sl-ink);
+  background: #fff;
+  border: 1px solid #e7b4c7;
+}
+.sv :is(.sv-btn, .sv-top a) {
+  color: var(--sl-title);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--sl-gold);
+}
+.sv .sv-btn-main {
+  color: #fff;
+  border: 0;
+  background: linear-gradient(135deg, #c2467a, #7d1d49);
+  box-shadow: 0 10px 24px rgba(125, 29, 73, 0.3);
+}
+.sv .sv-note {
+  color: var(--sl-ink);
+}
+.sv .sv-note-err {
+  color: #b01f3c;
+}
+
+@media (max-width: 700px) {
+  .home.hm.hm::after,
+  .sv::after {
+    display: none;
+  }
+}
+
+/* ช่อง "รวมเวลา" ของเส้นเวลา: พื้นเข้ม ตัวอักษรขาว */
+.home.hm.hm .tl-stats-mid {
+  background: linear-gradient(135deg, #c2467a, #7d1d49);
+}
+.home.hm.hm .tl-stats-mid :is(small, b, em) {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}

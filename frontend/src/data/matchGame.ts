@@ -1,4 +1,5 @@
 import type { L3Text } from '@/types';
+import { withBase } from '@/utils/base';
 
 const t = (th: string, en: string, zh: string): L3Text => ({ th, en, zh });
 
@@ -9,6 +10,8 @@ const t = (th: string, en: string, zh: string): L3Text => ({ th, en, zh });
  */
 export interface MatchPair {
   id: string;
+  /** ภาพประกอบบนการ์ดหัวข้อ (ภาพจริงจากนิทรรศการ) */
+  image?: string;
   term: L3Text;
   meaning: L3Text;
 }
@@ -16,6 +19,7 @@ export interface MatchPair {
 export const MATCH_PAIRS: MatchPair[] = [
   {
     id: 'birth-120',
+    image: withBase('/images/exhibits/rambhai/photos/c1-01.webp'),
     term: t('20 ธันวาคม 2567', '20 December 2024 (B.E. 2567)', '2024年12月20日（佛历2567年）'),
     meaning: t(
       'ครบรอบ 120 ปี แห่งวันพระราชสมภพ',
@@ -25,6 +29,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'investiture-100',
+    image: withBase('/images/exhibits/rambhai/photos/c1-21.webp'),
     term: t('25 กุมภาพันธ์ 2569', '25 February 2026 (B.E. 2569)', '2026年2月25日（佛历2569年）'),
     meaning: t(
       'ครบรอบ 100 ปี แห่งวันสถาปนาเป็นสมเด็จพระบรมราชินี ในพระราชพิธีบรมราชาภิเษก',
@@ -34,6 +39,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'unesco-resolution',
+    image: withBase('/images/exhibits/rambhai/photos/c2-02.webp'),
     term: t('13 พฤศจิกายน 2568', '13 November 2025 (B.E. 2568)', '2025年11月13日（佛历2568年）'),
     meaning: t(
       'ยูเนสโกในการประชุมสามัญ มีมติรับรองการประกาศยกย่องและร่วมเฉลิมฉลอง ปี 2569 – 2570',
@@ -43,6 +49,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'teachers-college',
+    image: withBase('/images/exhibits/rambhai/photos/c2-05.webp'),
     term: t('วิทยาลัยครูจันทบุรี', 'Chanthaburi Teachers College', '尖竹汶师范学院'),
     meaning: t(
       'ตั้งบนพื้นที่สวนบ้านแก้ว ที่ทรงขายในราคาย่อมเยาให้กระทรวงศึกษาธิการ',
@@ -52,6 +59,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'suan-ban-kaeo',
+    image: withBase('/images/exhibits/rambhai/photos/c1-40.webp'),
     term: t('สวนบ้านแก้ว', 'Suan Ban Kaeo', '班乔花园'),
     meaning: t(
       'ที่ประทับในจังหวัดจันทบุรี ทรงทำสวนทำไร่เป็นนักพัฒนาการเกษตร',
@@ -61,6 +69,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'wwii-scholarships',
+    image: withBase('/images/exhibits/rambhai/photos/c2-03.webp'),
     term: t('สงครามโลกครั้งที่สอง · ประทับอยู่อังกฤษ', 'The Second World War · living in England', '二战期间 · 旅居英国'),
     meaning: t(
       'ยังพระราชทานทุนการศึกษาแก่ผู้เยาว์ชาวไทยอยู่เสมอ',
@@ -70,6 +79,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'return-1949',
+    image: withBase('/images/exhibits/rambhai/photos/c1-37.webp'),
     term: t('พ.ศ. 2492', 'B.E. 2492 (1949)', '佛历2492年（公元1949年）'),
     meaning: t(
       'เสด็จนิวัตประเทศไทย และทรงปรับพระองค์ตามพระราชสถานะ',
@@ -79,6 +89,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'visits-abroad',
+    image: withBase('/images/exhibits/rambhai/photos/c1-35.webp'),
     term: t('อียิปต์ · ฝรั่งเศส · ฮังการี · ญี่ปุ่น · เวียดนาม', 'Egypt · France · Hungary · Japan · Vietnam', '埃及 · 法国 · 匈牙利 · 日本 · 越南'),
     meaning: t(
       'ต่างประเทศที่เสด็จเยือนเคียงข้างพระบรมราชสวามี',
@@ -88,6 +99,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'investiture-ceremony',
+    image: withBase('/images/exhibits/rambhai/photos/c1-20.webp'),
     term: t('พิธีสถาปนาพระบรมราชินี', 'The investiture of the Queen Consort', '王后册封仪式'),
     meaning: t(
       'จัดในพระราชพิธีบรมราชาภิเษก ครั้งแรกในรัตนโกสินทร์',
@@ -97,6 +109,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'unesco-works',
+    image: withBase('/images/exhibits/rambhai/photos/c2-13.webp'),
     term: t('วาระ 100 ปี พระราชกรณียกิจ (ยูเนสโก)', 'Centenary of royal works (UNESCO)', '事迹百年（联合国教科文组织）'),
     meaning: t(
       'ด้านการศึกษา การพัฒนาสังคม และความเสมอภาคทางเพศ',
@@ -106,6 +119,7 @@ export const MATCH_PAIRS: MatchPair[] = [
   },
   {
     id: 'prajadhipok-love',
+    image: withBase('/images/exhibits/rambhai/photos/c1-13.webp'),
     term: t('เจ้าฟ้าประชาธิปก', 'Prince Prajadhipok', '巴差提帕亲王'),
     meaning: t(
       'ทรงมีความรักกับหม่อมเจ้าหญิงรำไพพรรณี ก่อนวันอภิเษกสมรส',

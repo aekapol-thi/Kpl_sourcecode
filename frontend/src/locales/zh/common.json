@@ -25,7 +25,7 @@
     "ar": {
       "badge": "AR · 3D",
       "title": "进入展览",
-      "desc": "通过两个展览、十个展区（分布于两层），了解兰芭碧王后的生平、事迹与风范。",
+      "desc": "通过两个展览、五个展区，了解兰芭碧王后的生平、事迹与风范。",
       "cta": "开始参观",
       "others": "其他展览"
     },
@@ -79,7 +79,8 @@
     "quality": "画质",
     "qualityLow": "低",
     "qualityMedium": "中",
-    "qualityHigh": "高"
+    "qualityHigh": "高",
+    "wallBoards": "墙面展板"
   },
   "exhibit": {
     "details": "详情",

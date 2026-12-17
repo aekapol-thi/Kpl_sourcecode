@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { adminApi, type AdminExhibition, type VisitSummary } from '@/services/adminApi';
+import { adminApi, type AdminExhibition, type AdminUser, type VisitSummary } from '@/services/adminApi';
 
 export type AdminTab = 'dashboard' | 'exhibitions' | 'home' | 'rooms' | 'layout' | 'visitors' | 'ai' | 'sources' | 'users' | 'survey' | 'news';
 
@@ -25,7 +25,7 @@ const shortDay = (d: string) => {
 };
 
 /** หน้าภาพรวมของ Admin: สถิติ, ผู้เข้าชม 7 วัน, สถานะระบบ, รายการนิทรรศการ, ทางลัด */
-export function DashboardPanel({ onGo, health, version }: { onGo: (tab: AdminTab) => void; health: HealthInfo | null; version: string | null }) {
+export function DashboardPanel({ onGo, health, version, user }: { onGo: (tab: AdminTab) => void; health: HealthInfo | null; version: string | null; user: AdminUser }) {
   const [exhibitions, setExhibitions] = useState<AdminExhibition[] | null>(null);
   const [visits, setVisits] = useState<VisitSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -51,9 +51,24 @@ export function DashboardPanel({ onGo, health, version }: { onGo: (tab: AdminTab
   const daily = (visits?.daily ?? []).slice(-7);
   const maxDay = Math.max(1, ...daily.map((d) => d.visitors));
 
+  const name = user.display_name || user.email;
+  const donuts = [
+    { label: 'เผยแพร่แล้ว', value: exhibitions?.length ? Math.round((published / exhibitions.length) * 100) : 0, color: '#c99a3a' },
+    { label: 'วันนี้/สูงสุด', value: visits ? Math.min(100, Math.round((visits.stats.today.visitors / maxDay) * 100)) : 0, color: '#7a2f4e' },
+    { label: 'ระบบปกติ', value: health?.status === 'ok' ? 100 : 0, color: '#2f9e6b' },
+  ];
+  const links: { tab: AdminTab; icon: string; label: string; color: string }[] = [
+    { tab: 'home', icon: '🏠', label: 'แก้ข้อความหน้าแรก', color: '#f5e8d2' },
+    { tab: 'news', icon: '📰', label: 'ข่าวสารและกิจกรรม', color: '#f9dbe6' },
+    { tab: 'survey', icon: '📝', label: 'แบบสอบถาม', color: '#e8e0f5' },
+    { tab: 'visitors', icon: '📊', label: 'สถิติผู้เข้าชม', color: '#dcefe6' },
+  ];
+
   return (
     <div className="dsh">
       {error && <p className="admin-error">{error}</p>}
+      <div className="dsh-layout">
+      <div className="dsh-main">
 
       <section className="dsh-stats">
         <article className="dsh-stat">
@@ -170,31 +185,52 @@ export function DashboardPanel({ onGo, health, version }: { onGo: (tab: AdminTab
         )}
       </section>
 
-      <section className="dsh-quick">
-        <h3>ทางลัด</h3>
-        <div className="dsh-quick-grid">
-          <button type="button" onClick={() => onGo('home')}>
-            <span>🏠</span>
-            <b>แก้ข้อความหน้าแรก</b>
-            <small>ชื่อ ประวัติ เส้นเวลา</small>
-          </button>
-          <button type="button" onClick={() => onGo('layout')}>
-            <span>🖼</span>
-            <b>จัดวางภาพ</b>
-            <small>อัปโหลดและวางบอร์ด</small>
-          </button>
-          <button type="button" onClick={() => onGo('rooms')}>
-            <span>🚪</span>
-            <b>ห้องและประตู</b>
-            <small>เพิ่มห้อง ภาพผนัง</small>
-          </button>
-          <button type="button" onClick={() => onGo('visitors')}>
-            <span>📊</span>
-            <b>สถิติผู้เข้าชม</b>
-            <small>รายวัน รายเดือน</small>
-          </button>
-        </div>
-      </section>
+      </div>
+
+      <aside className="dsh-aside">
+        <article className="dsh-card dsh-profile">
+          <div className="dsh-ring" aria-hidden="true">
+            <span>{name.slice(0, 1).toUpperCase()}</span>
+          </div>
+          <h3>{name}</h3>
+          <small>{user.role_label ?? 'ผู้ดูแลระบบ'}</small>
+          <div className="dsh-duo">
+            <div>
+              <b>{exhibitions ? nf(rooms) : '…'}</b>
+              <span>ห้องจัดแสดง</span>
+            </div>
+            <div>
+              <b>{visits ? nf(visits.total) : '…'}</b>
+              <span>ผู้เข้าชม</span>
+            </div>
+          </div>
+          <div className="dsh-contact">
+            <i aria-hidden="true">✉</i>
+            {user.email}
+          </div>
+          <div className="dsh-donuts">
+            {donuts.map((d) => (
+              <figure key={d.label}>
+                <div style={{ '--v': d.value, '--c': d.color } as CSSProperties}>
+                  <b>{d.value}%</b>
+                </div>
+                <figcaption>{d.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </article>
+
+        <article className="dsh-card dsh-links">
+          <h3>ทางลัด</h3>
+          {links.map((l) => (
+            <button key={l.tab} type="button" onClick={() => onGo(l.tab)}>
+              <i aria-hidden="true" style={{ '--c': l.color } as CSSProperties}>{l.icon}</i>
+              {l.label}
+            </button>
+          ))}
+        </article>
+      </aside>
+      </div>
     </div>
   );
 }

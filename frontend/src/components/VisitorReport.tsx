@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { VisitSummary } from '@/services/adminApi';
+import { withBase } from '@/utils/base';
 import '@/styles/report.css';
 
 const nf = (n: number) => n.toLocaleString('th-TH');
@@ -174,7 +175,7 @@ export function VisitorReport({ data, longData, adminName, onDone }: Props) {
           <tr>
             <td>
               <div className="vr-head">
-                <img ref={logoRef} className="vr-logo" src="/images/brand/codecraft-logo.png" alt="CodeCraft Thailand" />
+                <img ref={logoRef} className="vr-logo" src={withBase('/images/brand/codecraft-logo.png')} alt="CodeCraft Thailand" />
                 <div className="vr-head-r">
                   <b>รายงานสถิติผู้เข้าชม</b>
                   ระบบนิทรรศการเสมือนจริง

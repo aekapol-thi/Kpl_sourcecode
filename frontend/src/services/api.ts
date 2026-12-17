@@ -1,10 +1,11 @@
 import axios, { type AxiosInstance } from 'axios';
 import i18n from '@/i18n';
-import type { ChatResponse, Exhibit, Exhibition, ExhibitionSummary, HomeHistory, Hotspot, Room, Survey, SurveyAnswers, Tour } from '@/types';
+import type { ChatResponse, Exhibit, Exhibition, ExhibitionSummary, GameKey, HomeHistory, Hotspot, LeaderEntry, Leaderboard, Room, Survey, SurveyAnswers, Tour } from '@/types';
 
 import type { NewsItem } from '@/data/newsDefault';
+import { BASE, addBase } from '@/utils/base';
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? '/api';
+const BASE_URL = import.meta.env.VITE_API_URL ?? `${BASE}/api`;
 
 /** session id ต่อผู้เข้าชมหนึ่งคน — ใช้ผูกประวัติแชทและ analytics */
 export function getSessionId(): string {
@@ -18,6 +19,12 @@ export function getSessionId(): string {
 }
 
 const http: AxiosInstance = axios.create({ baseURL: BASE_URL, timeout: 15_000 });
+
+// พาธไฟล์สาธารณะในข้อมูล (/images/... /uploads/...) → เติมโฟลเดอร์ย่อยของเว็บ (เช่น /kpl)
+http.interceptors.response.use((res) => {
+  res.data = addBase(res.data);
+  return res;
+});
 
 http.interceptors.request.use((cfg) => {
   cfg.headers['X-Language'] = i18n.language?.split('-')[0] ?? 'th';
@@ -45,6 +52,10 @@ export const api = {
   getSurvey: () => unwrap<Survey | { enabled: false }>(http.get('/survey')),
   submitSurvey: (answers: SurveyAnswers, lang: string) => unwrap<{ saved: boolean }>(http.post('/survey/responses', { answers, lang })),
   getChatConfig: () => unwrap<{ enabled: boolean }>(http.get('/chat/config')),
+  /** ตารางคะแนนเกม 10 อันดับ (match แยกระดับ · quiz) */
+  getLeaderboard: (game: GameKey, level = '') => unwrap<Leaderboard>(http.get(`/games/${game}/leaderboard`, { params: { level } })),
+  submitScore: (game: GameKey, body: { level?: string; name: string; moves?: number; correct?: number; seconds: number; combo?: number }) =>
+    unwrap<{ points: number; rank: number | null; top: LeaderEntry[] }>(http.post(`/games/${game}/scores`, body)),
   getExhibition: (idOrSlug: string) => unwrap<Exhibition>(http.get(`/exhibitions/${idOrSlug}`)),
   getExhibitionHotspots: (id: string) => unwrap<Hotspot[]>(http.get(`/exhibitions/${id}/hotspots`)),
   getExhibitionExhibits: (id: string) => unwrap<Exhibit[]>(http.get(`/exhibitions/${id}/exhibits`)),

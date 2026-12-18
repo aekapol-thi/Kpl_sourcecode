@@ -1,1561 +1,1545 @@
 {
- "zone-1-100-years": {
-  "title": {
-   "th": "100 ปี สถาปนาบรมราชินี",
-   "en": "100th Anniversary of the Investiture",
-   "zh": "册封王后100周年"
+  "zone-1-100-years": {
+    "title": {
+      "th": "100 ปี สถาปนาบรมราชินี",
+      "en": "100th Anniversary of the Investiture",
+      "zh": "册封王后100周年"
+    },
+    "slides": [
+      {
+        "section": {
+          "th": "โซนที่ 1 · หม่อมเจ้าหญิงรำไพพรรณี",
+          "en": "Part 1 · Princess Rambhai Barni",
+          "zh": "第一部分 · 兰派帕妮公主"
+        },
+        "title": {
+          "th": "1.1 แรกรุ่งอรุณ",
+          "en": "1.1 The First Light of Dawn",
+          "zh": "1.1 黎明初现"
+        },
+        "body": {
+          "th": [
+            "หม่อมเจ้าหญิงรำไพพรรณี เป็นพระธิดาของ สมเด็จพระเจ้าบรมวงศ์เธอ กรมพระสวัสดิวัดนวิศิษฎ์ (ต้นราชสกุลสวัสดิวัตน์) พระองค์เจ้าอาภาพรรณี (พระธิดาในพระเจ้าบรมวงศ์เธอ พระองค์เจ้าคัคณางคยุคล กรมหลวงพิชิตปรีชากร) ทรงพระราชสมภพเมื่อย่ำรุ่งวันอังคารที่ 20 ธันวาคม 2447 ในรัชกาลพระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว พระนาม “รำไพพรรณี” บ่งบอกถึงเวลารุ่งอรุณแห่งกาลพระราชสมภพ และมีพระนามลำลองว่า “ท่านหญิงนา” ทรงมีพระเชษฐาและพระอนุชาร่วมพระมารดา ที่เจริญชันษาเป็นวัยผู้ใหญ่ 5 พระองค์ ได้แก่",
+            "หม่อมเจ้าโสภณภราไดย สวัสดิวัตน์",
+            "หม่อมเจ้ารำไพพรรณี สวัสดิวัตน์",
+            "หม่อมเจ้านนทิยาวัด สวัสดิวัตน์",
+            "หม่อมเจ้าอรชุนชิษณุ สวัสดิวัตน์",
+            "หม่อมเจ้ายุธิษเฐียร สวัสดิวัตน์"
+          ],
+          "en": [
+            "Princess Rambhai Barni was a daughter of Prince Svasti Sobhana, Prince Svastivatana Visishta (founder of the Svastivatana family) and Princess Abha Barni (daughter of Prince Gaganang Yugala, Prince Bijit Prijakara). She was born at daybreak on Tuesday, 20 December 1904, in the reign of King Chulalongkorn. Her name “Rambhai Barni” evokes the dawn hour of her birth; her nickname was “Than Ying Na”. Five of the brothers and sisters born to the same mother lived to adulthood:",
+            "Prince Sobhana Bharadaya Svastivatana",
+            "Princess Rambhai Barni Svastivatana",
+            "Prince Nandiyavat Svastivatana",
+            "Prince Arjuna Jisnu Svastivatana",
+            "Prince Yudhisthira Svastivatana"
+          ],
+          "zh": [
+            "兰派帕妮公主是帕萨瓦王子（Svastivatana家族始祖）与阿帕帕妮公主（比七亲王之女）的女儿。她于1904年12月20日（星期二）拂晓时分诞生于朱拉隆功国王（拉玛五世）在位期间。“兰派帕妮”之名即象征她降生时的黎明时光，昵称为“娜公主”。与她同母、长大成人的兄弟姐妹共五位：",
+            "索帕纳·帕拉代亲王",
+            "兰派帕妮公主",
+            "南提亚瓦亲王",
+            "阿周那·奇沙努亲王",
+            "育提沙提亲王"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-01.webp",
+              "en": "/images/slides/board-en-01.webp",
+              "zh": "/images/slides/board-en-01.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: ประสูติและอภิเษกสมรส",
+              "en": "Board: Birth and Royal Wedding",
+              "zh": "展板：诞辰与婚礼"
+            }
+          },
+          {
+            "src": "/images/slides/p1-01.webp",
+            "caption": {
+              "th": "หม่อมเจ้าหญิงรำไพพรรณี",
+              "en": "Princess Rambhai Barni",
+              "zh": "兰派帕妮公主"
+            }
+          },
+          {
+            "src": "/images/slides/p1-02.webp",
+            "caption": {
+              "th": "กรมพระสวัสดิวัดนวิศิษฎ์ กับพระองค์เจ้าอาภาพรรณี",
+              "en": "Her parents, Prince Svasti and Princess Abha Barni",
+              "zh": "其父母帕萨瓦亲王与阿帕帕妮公主"
+            }
+          },
+          {
+            "src": "/images/slides/p1-03.webp",
+            "caption": {
+              "th": "พระองค์เจ้าอาภาพรรณี",
+              "en": "Princess Abha Barni",
+              "zh": "阿帕帕妮公主"
+            }
+          },
+          {
+            "src": "/images/slides/p1-04.webp",
+            "caption": {
+              "th": "พระเชษฐาและพระอนุชาร่วมพระมารดา",
+              "en": "With her brothers",
+              "zh": "与同母兄弟"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2447",
+              "en": "1904",
+              "zh": "1904年"
+            },
+            "text": {
+              "th": "พระราชสมภพ 20 ธันวาคม",
+              "en": "Born on 20 December",
+              "zh": "12月20日诞生"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 1 · หม่อมเจ้าหญิงรำไพพรรณี",
+          "en": "Part 1 · Princess Rambhai Barni",
+          "zh": "第一部分 · 兰派帕妮公主"
+        },
+        "title": {
+          "th": "1.2 ร่มพระบารมีสมเด็จป้า",
+          "en": "1.2 Under the Care of the Queen, Her Aunt",
+          "zh": "1.2 王后姑母的庇护下"
+        },
+        "body": {
+          "th": [
+            "พ.ศ. 2449 สมเด็จพระศรีพัชรินทรา บรมราชินีนาถ ทรงรับเจ้านายเล็ก ๆ และบุตรหลานข้าราชบริพารจำนวนมากไว้ในพระบรมราชินูปถัมภ์ ด้วยมีพระราชอัชฌาศัยทรงพระเมตตาเด็ก ๆ หม่อมเจ้ารำไพพรรณี พระชันษา 2 ปี  เป็นพระนัดดาใกล้ชิดสมเด็จพระศรีพัชรินทรา จึงโปรดให้เสด็จมาประทับ ณ พระตำหนักสวนสี่ฤดู พระราชวังดุสิต ให้ทรงหัดเรียนเขียนอ่าน ทรงฝึกฝนการเย็บปักถักร้อยงานผ้า ดอกไม้ และอาหาร เป็นความรู้สำหรับราชกุมารีตามราชประเพณี",
+            "เมื่อหม่อมเจ้ารำไพพรรณีประทับที่พระตำหนักสวนสี่ฤดูเป็นช่วงเวลาที่พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว และสมเด็จพระศรีพัชรินทรา บรมราชินีนาถ โปรดทรงงานเกษตรกรรม ทรงทดลองการเลี้ยงสัตว์ ปลูกพืชผักทำนาในแปลงนาส่วนพระองค์ ที่ทุ่งพญาไท",
+            "บางโอกาส หม่อมเจ้ารำไพพรรณีตามเสด็จพระบิดามารดาไปประทับร่วมกับเจ้าพี่เจ้าน้อง ทรงพระสำราญด้วยสภาพแวดล้อมแปลกแตกต่างจากในราชสำนัก บางครั้งทรงลงสรงน้ำในแม่น้ำเจ้าพระยากับเจ้านายพี่น้องฝ่ายชาย นับเป็นวีรกรรมตั้งแต่ทรงพระเยาว์ ทั้งสองบรรยากาศเป็นพระประสบการณ์และพื้นฐานสำหรับพระราชกรณียกิจต่อมา"
+          ],
+          "en": [
+            "In 1906 Queen Saovabha Phongsri took many young royals and courtiers’ children under her royal patronage, out of her love for children. Princess Rambhai Barni, then two years old, was a close niece of the Queen, who had her live at the Four Seasons Mansion in Dusit Palace, where she learned to read and write and practised needlework, flower arranging and cooking, as befitted a royal daughter.",
+            "While she lived there, King Chulalongkorn and Queen Saovabha took up farming, raising animals, growing vegetables and planting rice in the royal fields at Phya Thai.",
+            "At times she accompanied her parents to stay with her brothers and sisters, enjoying surroundings unlike court life, and sometimes swimming in the Chao Phraya River with the young princes. Both worlds became the experience and foundation for her later royal work."
+          ],
+          "zh": [
+            "1906年，邵瓦帕王后出于对儿童的喜爱，将许多年幼的王室成员和侍臣子女收入庇护之下。两岁的兰派帕妮公主是王后亲近的侄女，王后让她住进杜实宫的四季宫，学习读写，练习针线、插花与烹饪，这是公主应具备的传统修养。",
+            "公主居住期间，朱拉隆功国王与邵瓦帕王后热衷农事，在帕雅泰的王室田地上尝试畜牧、种菜和种稻。",
+            "公主有时随父母与兄弟姐妹同住，享受与宫廷迥异的环境，甚至与年幼的王子们一起在湄南河游泳。这两种生活都为她日后的王室事业打下了基础。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-05.webp",
+            "caption": {
+              "th": "เมื่อพระชันษา 2 ปี ทรงถวายตัวแด่สมเด็จพระศรีพัชรินทรา",
+              "en": "Presented to Queen Saovabha at the age of two",
+              "zh": "两岁时觐见邵瓦帕王后"
+            }
+          },
+          {
+            "src": "/images/slides/p1-06.webp",
+            "caption": {
+              "th": "สมเด็จพระศรีพัชรินทรา บรมราชินีนาถ",
+              "en": "Queen Saovabha Phongsri",
+              "zh": "邵瓦帕王后"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2449",
+              "en": "1906",
+              "zh": "1906年"
+            },
+            "text": {
+              "th": "ทรงอยู่ในพระบรมราชินูปถัมภ์สมเด็จพระศรีพัชรินทรา",
+              "en": "Under the patronage of Queen Saovabha",
+              "zh": "受邵瓦帕王后庇护"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 1 · หม่อมเจ้าหญิงรำไพพรรณี",
+          "en": "Part 1 · Princess Rambhai Barni",
+          "zh": "第一部分 · 兰派帕妮公主"
+        },
+        "title": {
+          "th": "1.3 การศึกษาและพระราชพิธีเกศากันต์",
+          "en": "1.3 Schooling and the Tonsure Ceremony",
+          "zh": "1.3 求学与剃髻礼"
+        },
+        "body": {
+          "th": [
+            "23 ตุลาคม 2453 พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัวเสด็จสวรรคต สมเด็จพระบรมราชินีนาถเสด็จฯ ไปประทับเพื่อทรงจัดการงานพระบรมศพ ณ พระบรมมหาราชวัง หม่อมเจ้ารำไพพรรณี พระชันษา 6 ปี ตามเสด็จไปด้วย จึงโปรดให้ทรงเริ่มต้นการศึกษา ณ โรงเรียนราชินี",
+            "รัชสมัยพระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว สมเด็จพระศรีพัชรินทราบรมราชินีนาถ พระบรมราชชนนี เสด็จประทับ ณ พระตำหนักวังพญาไทจึงโปรดเกล้าฯ ให้จัดครูถวายการสอนหม่อมเจ้าหญิงรำไพพรรณีที่พระตำหนัก เนื่องจากวังพญาไทอยู่ห่างจากไกลโรงเรียนราชินี",
+            "29 มีนาคม 2459 พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัวทรงพระกรุณาโปรดเกล้าฯ ให้จัดพระราชพิธีเกศากันต์พระราชทานพร้อมเจ้านายพี่น้องหลายพระองค์ เมื่อเกศากันต์แล้วยังคงประทับที่วังพญาไท โปรดเกล้าฯ ให้ทรงศึกษาวิชาความรู้สำหรับราชกุมารีและวิชาตามพระอัธยาศัย"
+          ],
+          "en": [
+            "On 23 October 1910 King Chulalongkorn passed away. The Queen moved to the Grand Palace to arrange the royal funeral; Princess Rambhai Barni, aged six, went with her and began her studies at Rajini School.",
+            "In the reign of King Vajiravudh, the Queen Mother lived at Phya Thai Palace. As the palace was far from Rajini School, she had teachers come to instruct the princess there.",
+            "On 29 March 1917 (B.E. 2459) King Vajiravudh held the royal tonsure ceremony for her together with other young royals. Afterwards she continued to live at Phya Thai Palace, studying the accomplishments of a royal daughter and subjects of her own interest."
+          ],
+          "zh": [
+            "1910年10月23日，朱拉隆功国王驾崩。王后移居大王宫办理国丧，六岁的兰派帕妮公主随行，并开始在王后学校（Rajini School）就读。",
+            "拉玛六世时期，王太后居于帕雅泰宫。由于离王后学校较远，王太后安排教师到宫中为公主授课。",
+            "1917年3月29日，拉玛六世为公主与其他王室子弟举行剃髻礼。此后她仍住在帕雅泰宫，学习公主应有的知识与自己喜爱的学问。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-07.webp",
+            "caption": {
+              "th": "ณ พระตำหนักวังพญาไท",
+              "en": "At Phya Thai Palace",
+              "zh": "在帕雅泰宫"
+            }
+          },
+          {
+            "src": "/images/slides/p1-08.webp",
+            "caption": {
+              "th": "ท่านหญิงนาและท่านหญิงพวง เตรียมการเกศากันต์",
+              "en": "Preparing for the tonsure ceremony",
+              "zh": "剃髻礼前的准备"
+            }
+          },
+          {
+            "src": "/images/slides/p1-09.webp",
+            "caption": {
+              "th": "พระราชพิธีเกศากันต์",
+              "en": "Royal tonsure ceremony",
+              "zh": "剃髻礼"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2453",
+              "en": "1910",
+              "zh": "1910年"
+            },
+            "text": {
+              "th": "ทรงเริ่มการศึกษา ณ โรงเรียนราชินี",
+              "en": "Began studies at Rajini School",
+              "zh": "入读王后学校"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2459",
+              "en": "1917",
+              "zh": "1917年"
+            },
+            "text": {
+              "th": "พระราชพิธีเกศากันต์ 29 มีนาคม",
+              "en": "Royal tonsure ceremony, 29 March",
+              "zh": "3月29日举行剃髻礼"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 2 · พระมิ่งขวัญ",
+          "en": "Part 2 · The Beloved Consort",
+          "zh": "第二部分 · 挚爱的王妃"
+        },
+        "title": {
+          "th": "2.1 แรกพบผูกพระราชสัมพันธ์",
+          "en": "2.1 First Meeting and Royal Bond",
+          "zh": "2.1 初识与结缘"
+        },
+        "body": {
+          "th": [
+            "เมื่อสมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้าประชาธิปกศักดิเดชน์ กรมขุนศุโขทัยธรรมราชา ทรงสำเร็จการศึกษาวิชาทหารจากอังกฤษแล้ว เสด็จกลับเมืองไทย ทรงรับราชการทหาร  เมื่อเสด็จฯ มาเฝ้าสมเด็จแม่ที่วังพญาไท สมเด็จพระศรีพัชรินทรา บรมราชินีนาถโปรดให้หม่อมเจ้ารำไพพรรณีทรงรับใช้ใกล้ชิดจนสองพระองค์มีพระหฤทัยผูกพัน เมื่อใดที่สมเด็จพระบรมราชชนนี เสด็จฯ แปรพระราชฐานไปประทับแรม ณ พระตำหนักชายทะเลที่หัวหิน ก็โปรดเกล้าฯ ให้ทั้งสมเด็จพระเจ้าน้องยาเธอเจ้าฟ้าฯ กรมขุนศุโขทัยธรรมราชา และหม่อมเจ้าหญิงรำไพพรรณี โดยเสด็จพระราชดำเนินด้วย",
+            "ทั้งสองพระองค์พร้อมด้วยเจ้าพี่เจ้าน้ององค์อื่น ๆ ทรงโปรดที่จะเสด็จไปทรงสำราญพระอิริยาบถและจัดงานการละเล่นที่ตำหนักแสนสำราญของพระเจ้าบรมวงศ์เธอ กรมพระนเรศวรฤทธิ์ ซึ่งมีบริเวณติดกันกับพระตำหนักของสมเด็จพระบรมราชชนนีอยู่เสมอ ๆ เป็นเหตุให้ทั้งสองพระองค์ทรงสนิทสนมคุ้นเคยกันมากยิ่งขึ้น ภายหลังพระองค์ทรงผนวชเป็นพระภิกษุในพระบวรพุทธศาสนาแล้ว จึงกราบบังคมทูลพระกรุณาขอพระราชทานพระบรมราชานุญาตเสกสมรส"
+          ],
+          "en": [
+            "After completing his military studies in England, Prince Prajadhipok of Sukhothai returned to Siam and served in the army. When he visited his mother at Phya Thai Palace, the Queen had Princess Rambhai Barni attend him closely, and the two grew attached. Whenever the Queen Mother went to stay at the seaside residence in Hua Hin, she had both of them accompany her.",
+            "With other young royals they enjoyed outings and games at the Saen Samran residence of Prince Naret Worarit, next to the Queen Mother’s, and grew ever closer. After serving as a Buddhist monk, the Prince asked for royal permission to marry."
+          ],
+          "zh": [
+            "从英国完成军事学业后，素可泰亲王巴差提朴回到暹罗从军。当他到帕雅泰宫拜见母后时，王后让兰派帕妮公主在旁侍奉，两人渐生情意。每当王太后前往华欣海滨行宫小住，都让两人随行。",
+            "两人常与其他王室成员在王太后行宫旁的“乐园”别墅游玩嬉戏，感情日深。亲王出家为僧修行之后，向国王请求恩准成婚。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-10.webp"
+          },
+          {
+            "src": "/images/slides/p1-11.webp"
+          },
+          {
+            "src": "/images/slides/p1-12.webp",
+            "caption": {
+              "th": "ตามเสด็จแปรพระราชฐาน ณ หัวหิน",
+              "en": "With the royal party at Hua Hin",
+              "zh": "随驾华欣"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 2 · พระมิ่งขวัญ",
+          "en": "Part 2 · The Beloved Consort",
+          "zh": "第二部分 · 挚爱的王妃"
+        },
+        "title": {
+          "th": "2.2 พิธีอภิเษกสมรส",
+          "en": "2.2 The Royal Wedding",
+          "zh": "2.2 王室婚礼"
+        },
+        "body": {
+          "th": [
+            "พิธีเสกสมรสพระราชทานจัดขึ้น เมื่อวันที่ 26 สิงหาคม 2461 ณ พระที่นั่งวโรภาษพิมาน พระราชวังบางปะอิน จังหวัดพระนครศรีอยุธยา โดยการพระราชพิธีอภิเษกสมรสในครั้งนั้นเป็นวาระแรกที่มีพิธีการตามแบบแผนพระราชนิยมในพระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว มีความพิเศษอยู่ 3 ประการ คือ",
+            "พิธีการตั้งกระทู้ถามตอบคู่สมรสเป็นครั้งแรก ดังเช่นธรรมเนียมของชาวตะวันตก ว่าจะทรงรักษาสัญญาต่อกันอย่างซื่อตรง",
+            "(ถาม) ฝ่าพระบาทตั้งพระหฤทัยจะทรงรับหม่อมเจ้าหญิงรำไพพรรณีเป็นพระชายา เพื่อทรงถนอมทะนุบำรุงด้วยความเสน่หาและทรงพระเมตตาสืบไปจนตลอดฤา?",
+            "(ตอบ) ข้าพเจ้าตั้งใจเช่นนั้น",
+            "(ถาม) ท่านตั้งหฤทัยที่จะมอบองค์ของท่านเป็นพระชายาแห่งสมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้าประชาธิปกศักดิเดชน์ กรมขุนสุโขทัยธรรมราชา ด้วยความเสน่หาจงรักสมัครจะปฏิบัติอยู่ในพระโอวาทแห่งพระสามีสืบไปจนตลอดนั้นฤา?",
+            "(ตอบ) ข้าพเจ้าตั้งใจเช่นนั้น"
+          ],
+          "en": [
+            "The royally bestowed wedding took place on 26 August 1918 at the Varobhas Bimarn Hall, Bang Pa-In Palace, Ayutthaya. It was the first wedding held according to the form favoured by King Vajiravudh, with three special features:",
+            "For the first time, as in Western custom, the couple were asked questions and gave their promise to be faithful to each other.",
+            "(Question) Is Your Highness resolved to take Princess Rambhai Barni as your consort, to cherish her with love and kindness for all time?",
+            "(Answer) I am so resolved.",
+            "(Question) Are you resolved to give yourself as consort to Prince Prajadhipok of Sukhothai, with love and loyalty, and to follow your husband’s guidance for all time?",
+            "(Answer) I am so resolved."
+          ],
+          "zh": [
+            "1918年8月26日，御赐婚礼在大城府邦巴茵王宫的瓦罗帕披曼殿举行。这是首次按照拉玛六世倡导的仪式举办的婚礼，有三项特别之处：",
+            "首次仿照西方习俗，以问答形式让新人许下彼此忠诚的誓言。",
+            "（问）殿下是否决意迎娶兰派帕妮公主为王妃，并永远以爱与仁慈呵护她？",
+            "（答）我决意如此。",
+            "（问）你是否决意成为素可泰亲王的王妃，以爱与忠诚永远遵从夫君的教诲？",
+            "（答）我决意如此。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-13.webp",
+            "caption": {
+              "th": "ฉายพระรูปคู่วันอภิเษกสมรส",
+              "en": "The royal couple",
+              "zh": "新人合影"
+            }
+          },
+          {
+            "src": "/images/slides/p1-14.webp",
+            "caption": {
+              "th": "พระที่นั่งวโรภาษพิมาน",
+              "en": "Varobhas Bimarn Hall",
+              "zh": "瓦罗帕披曼殿"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2461",
+              "en": "1918",
+              "zh": "1918年"
+            },
+            "text": {
+              "th": "อภิเษกสมรส 26 สิงหาคม ณ พระราชวังบางปะอิน",
+              "en": "Royal wedding, 26 August, Bang Pa-In Palace",
+              "zh": "8月26日于邦巴茵王宫成婚"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 2 · พระมิ่งขวัญ",
+          "en": "Part 2 · The Beloved Consort",
+          "zh": "第二部分 · 挚爱的王妃"
+        },
+        "title": {
+          "th": "2.2 ทะเบียนแต่งงานและของชำร่วย",
+          "en": "2.2 The Marriage Register and Wedding Gifts",
+          "zh": "2.2 结婚登记簿与回礼"
+        },
+        "body": {
+          "th": [
+            "องค์คู่อภิเษกสมรสได้ทรงลงพระนามในสมุด “ทะเบียนแต่งงาน” เป็นคู่แรกในสยาม องค์คู่อภิเษกสมรสได้ทรงลงพระนามในสมุดทะเบียนแต่งงงาน เฉพาะพระพักตร์พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว ผู้ทรงลงพระปรมาภิไธยในช่องพระนามผู้สู่ขอตกแต่ง และช่อง ผู้ทรงเป็นประทานแลพยานในการแต่งงาน แล้วโปรดเกล้าฯให้เจ้านายชั้นพระบรมวงศ์ 12 พระองค์ ทรงลงพระนามเป็นพยานด้วย",
+            "การพระราชทานของชำร่วยงานอภิเษกสมรสเกิดขึ้นครั้งแรก คือแหวนทองคำลงยาประดับเพชรมีจารึกว่าอภิเษกบนลงยาสีเขียว และสมรสบนลงยาสีชมพู ด้านหลังตรงเนื้อทองสลักปี “อภิเษกสมรส ๒๔๖๑” พระราชทานเฉพาะเจ้านายชั้นพระบรมวงศ์ 12 พระองค์ที่ทรงลงพระนามเป็นพยาน"
+          ],
+          "en": [
+            "The couple were the first in Siam to sign a “marriage register”. They signed before King Vajiravudh, who signed as the one seeking the bride’s hand and as giver and witness, and then had twelve senior members of the royal family sign as witnesses.",
+            "Wedding favours were presented for the first time: enamelled gold rings set with a diamond, inscribed “Abhiseka” on green enamel and “Somrasa” (marriage) on pink, with “Royal Wedding 2461” engraved inside. They were given only to the twelve royal witnesses."
+          ],
+          "zh": [
+            "这对新人是暹罗首对在“结婚登记簿”上签名的夫妇。他们在拉玛六世面前签名，国王亲自签署求婚人及主婚证婚人栏，并命十二位高级王室成员签名作证。",
+            "婚礼首次赠送纪念回礼：镶钻珐琅金戒指，绿色珐琅上刻“灌顶”、粉色珐琅上刻“婚配”字样，戒指内侧刻有“佛历2461年成婚”，仅赐予十二位作证的王室成员。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-15.webp"
+          },
+          {
+            "src": "/images/slides/p1-16.webp",
+            "caption": {
+              "th": "สมุดทะเบียนแต่งงาน",
+              "en": "The marriage register",
+              "zh": "结婚登记簿"
+            }
+          },
+          {
+            "src": "/images/slides/p1-17.webp",
+            "caption": {
+              "th": "ลงพระนามในทะเบียนแต่งงาน",
+              "en": "Signatures in the register",
+              "zh": "登记簿上的签名"
+            }
+          },
+          {
+            "src": "/images/slides/p1-18.webp",
+            "caption": {
+              "th": "แหวนของชำร่วยอภิเษกสมรส",
+              "en": "Wedding ring favour",
+              "zh": "婚礼纪念戒指"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 2 · พระมิ่งขวัญ",
+          "en": "Part 2 · The Beloved Consort",
+          "zh": "第二部分 · 挚爱的王妃"
+        },
+        "title": {
+          "th": "2.3 วังศุโขทัย เรือนหอปลูกรัก",
+          "en": "2.3 Sukhothai Palace, Home of Their Love",
+          "zh": "2.3 素可泰宫：爱的新居"
+        },
+        "body": {
+          "th": [
+            "วังศุโขทัยนี้พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัวได้พระราชทานที่ดิน และสมเด็จพระศรีพัชรินทราบรมราชินีนาถ พระบรมราชชนนีได้โปรดเกล้า ฯ ให้สร้างตำหนักขึ้นพระราชทานเป็นเรือนหอ ให้แก่ เจ้าฟ้าประชาธิปกศักดิเดชน์ กรมขุนศุโขทัยธรรมราชา และหม่อมเจ้าหญิงรำไพพรรณี ประทับ และด้วยเหตุที่สมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้าประชาธิปกศักดิเดชน์ ทรงกรมเป็นกรมขุนศุโขไทยธรรมราชา ตั้งแต่ พ.ศ. 2448 วังนี้จึงมีพระนามว่า วังศุโขทัย และชวนให้ทรงคิดนำโอ่งดินเผาสุโขทัยมา ตกแต่งเป็นเครื่องประดับสนามในวัง",
+            "เมื่อแรกมีตำหนักสำคัญอยู่ในบริเวณวังเพียง 2 หลัง คือตำหนักใหญ่ และตำหนักริมคลองสามเสน ส่วนตำหนักไม้ที่อยู่เคียงกันกับตำหนักใหญ่ได้สร้างเพิ่มเติมขึ้นหลังจากที่เสด็จมาประทับแล้วราวสองถึงสามปี ในฐานะพระชายาทรงฝึกฝนเรียนรู้พระราชกิจ ทรงปกครองวังศุโขทัยตั้งแต่พระชนมายุเพียง 14 - 15 พรรษา ทรงครองพระองค์ร่วมกันในวิถีสมัยใหม่ โปรดอ่านหนังสือเพื่อข่าวสารและความรู้ ทรงกีฬาต่าง ๆ ทรงมีรสนิยมไปในทางเดียวกัน จึงเพิ่มพูนความกลมเกลียวผูกพัน"
+          ],
+          "en": [
+            "King Vajiravudh granted the land and Queen Saovabha had a residence built as a wedding home for Prince Prajadhipok and Princess Rambhai Barni. As the Prince had held the title Prince of Sukhothai since 1905, it was named Sukhothai Palace, which inspired them to decorate its lawns with Sukhothai earthenware jars.",
+            "At first the palace had two main buildings, the Great Residence and the residence by Samsen Canal; a wooden house beside the Great Residence was added two or three years later. As consort, she learned her royal duties and ran the palace from only 14 or 15 years of age. The couple lived in a modern way, loved reading for news and knowledge, played various sports and shared the same tastes, which deepened their bond."
+          ],
+          "zh": [
+            "拉玛六世赐予土地，邵瓦帕王太后下令建造宫邸，作为巴差提朴亲王与兰派帕妮公主的新居。亲王自1905年起受封素可泰亲王，故宫名为“素可泰宫”，他们还用素可泰陶缸装点庭院草坪。",
+            "起初宫内只有大殿和三森运河畔宫邸两座主要建筑，两三年后在大殿旁增建了木屋。作为王妃，她年仅14、15岁便学习王室事务、主持素可泰宫。两人过着现代生活，喜爱读书看报、从事各种运动，志趣相投，感情愈加深厚。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-19.webp",
+            "caption": {
+              "th": "วังศุโขทัย",
+              "en": "Sukhothai Palace",
+              "zh": "素可泰宫"
+            }
+          },
+          {
+            "src": "/images/slides/p1-20.webp",
+            "caption": {
+              "th": "พระชายาทรงศึกษาและจัดดอกไม้กรองมาลัย",
+              "en": "The consort, fond of study and garlands",
+              "zh": "好学、爱花环的王妃"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
+          "en": "Part 3 · The First Invested Queen of Siam",
+          "zh": "第三部分 · 暹罗首位受册封的王后"
+        },
+        "title": {
+          "th": "3.1 แต่งตั้งพระบรมราชินีครั้งแรกในสยาม",
+          "en": "3.1 Siam’s First Investiture of a Queen",
+          "zh": "3.1 暹罗首次王后册封大典"
+        },
+        "body": {
+          "th": [
+            "เมื่อวันที่ 25 กุมภาพันธ์ 2468 พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวทรงบรมราชาภิเษกเป็นพระมหากษัตริย์อย่างสมบูรณ์ ตามลำดับพระราชพิธีนั้น ทรงพระกรุณาโปรดเกล้าโปรดกระหม่อมให้พระเจ้าบรมวงศ์เธอ กรมพระยาดำรงราชานุภาพ เสนาบดีกระทรวงมุรธาธร อ่านประกาศกระแสพระบรมราชโองการ สถาปนาหม่อมเจ้ารำไพพรรณี ขึ้นเป็น สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี จบแล้วทรงหลั่งน้ำพระมหาสังข์ ทรงเจิม และ พระราชทานเครื่องราชอิสริยาภรณ์ มหาจักรีบรมราชวงศ์ กับเครื่องราชอิสริยาภรณ์นพรัตนราชวราภรณ์อันเป็นโบราณมงคล และเครื่องราชูปโภคสำหรับตำแหน่งพระอัครมเหสี",
+            "ต่อมาในเดือนมีนาคม ทรงพระกรุณาโปรดเกล้าฯ ให้สตรีมีศักดิ์เป็นนางสนองพระโอฐและนางพระกำนัล รับราชการในสมเด็จพระบรมราชินี นับเป็นครั้งแรกที่มีการสถาปนาพระอิสริยยศสมเด็จพระบรมราชินีในพระราชพิธีบรมราชาภิเษกของสยาม"
+          ],
+          "en": [
+            "On 25 February 1926 (B.E. 2468) King Prajadhipok was fully crowned. In the course of the ceremony, Prince Damrong Rajanubhab, Minister of the Privy Seal, read the royal command raising Princess Rambhai Barni to be Her Majesty Queen Rambhai Barni. The King then poured lustral water from the sacred conch, anointed her, and conferred on her the Order of the Royal House of Chakri, the ancient and auspicious Order of the Nine Gems, and the royal regalia of the principal queen.",
+            "In March, ladies of rank were appointed her ladies-in-waiting and maids of honour. It was the first time in Siam that the title of Queen was conferred within a coronation ceremony."
+          ],
+          "zh": [
+            "1926年2月25日（佛历2468年），巴差提朴国王举行完整的加冕大典。仪式中，掌玺大臣丹隆亲王宣读圣旨，册封兰派帕妮公主为兰派帕妮王后。国王随后以圣螺之水为她行灌顶礼、点圣油，并授予她却克里王室勋章、象征吉祥的九宝勋章以及正宫王后的御用器物。",
+            "同年三月，多位贵族女性被任命为王后的侍从女官。这是暹罗首次在加冕典礼中册封王后。"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-02.webp",
+              "en": "/images/slides/board-en-02.webp",
+              "zh": "/images/slides/board-en-02.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: พระบรมราชินีในรัชกาลที่ 7",
+              "en": "Board: Queen of King Rama VII",
+              "zh": "展板：拉玛七世王后"
+            }
+          },
+          {
+            "src": "/images/slides/p1-21.webp",
+            "caption": {
+              "th": "พระราชทานน้ำพระมหาสังข์ ณ พระที่นั่งไพศาลทักษิณ",
+              "en": "The investiture in the Phaisan Thaksin Hall",
+              "zh": "派讪他信殿中的册封"
+            }
+          },
+          {
+            "src": "/images/slides/p1-22.webp",
+            "caption": {
+              "th": "ทรงฉายในระหว่างพระราชพิธีบรมราชาภิเษก",
+              "en": "Portrait during the Coronation",
+              "zh": "加冕典礼期间的肖像"
+            }
+          },
+          {
+            "src": "/images/slides/p1-23.webp",
+            "caption": {
+              "th": "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี",
+              "en": "Queen Rambhai Barni",
+              "zh": "兰派帕妮王后"
+            }
+          }
+        ],
+        "videos": [
+          {
+            "file": "/videos/slides/zone1-coronation-40s.mp4",
+            "start": 0,
+            "end": 40,
+            "label": {
+              "th": "ชมวิดีโอ",
+              "en": "Watch video",
+              "zh": "观看视频"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2468",
+              "en": "1926",
+              "zh": "1926年"
+            },
+            "text": {
+              "th": "สถาปนาพระบรมราชินี 25 กุมภาพันธ์",
+              "en": "Invested as Queen, 25 February",
+              "zh": "2月25日受册封为王后"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
+          "en": "Part 3 · The First Invested Queen of Siam",
+          "zh": "第三部分 · 暹罗首位受册封的王后"
+        },
+        "title": {
+          "th": "3.2 เคียงคู่พระบารมี ณ ต่างแดน",
+          "en": "3.2 At the King’s Side Abroad",
+          "zh": "3.2 伴驾出访"
+        },
+        "body": {
+          "th": [
+            "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ทรงปรากฏพระองค์ในฐานะพระบรมราชินีเคียงคู่พระมหากษัตริย์สยามในการเสด็จฯ เยือนไม่ว่าจะเป็นในประเทศหรือต่างประเทศโดยตลอด อันเป็นการนำภาพลักษณ์พระจริยวัตรงดงาม เรียบง่าย และสง่างาม ตามยุคสมัย ให้เป็นที่ประจักษ์ต่อสื่อต่างประเทศเสมอ อาทิ ครั้งเสด็จฯ เยือนแคนาดา พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวทรงพระประชวร สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี เสด็จออกแทนพระองค์ ณ ห้องโถงบนเรือ เอมเพรส ออฟเจแปน พระราชทานพระราชวโรกาสให้ข้าราชการชั้นสูงของแคนาดาเข้าเฝ้า",
+            "ซึ่งตลอดรัชสมัยทรงเสด็จฯ ต่างประเทศรวม 4 ครั้ง คือ"
+          ],
+          "en": [
+            "Queen Rambhai Barni appeared at the King’s side on royal visits at home and abroad throughout the reign, presenting to the foreign press a graceful, simple and dignified manner in keeping with the times. During the visit to Canada, when the King was unwell, she received senior Canadian officials on his behalf in the hall of the liner Empress of Japan.",
+            "Throughout the reign there were four royal visits abroad:"
+          ],
+          "zh": [
+            "整个统治期间，兰派帕妮王后在国内外巡访中始终陪伴国王左右，以优雅、朴素而端庄的风范呈现在外国媒体面前。访问加拿大时，国王抱恙，王后在“日本皇后”号邮轮大厅代表国王接见加拿大高级官员。",
+            "在位期间共进行了四次出访："
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-03.webp",
+              "en": "/images/slides/board-en-03.webp",
+              "zh": "/images/slides/board-en-03.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: เสด็จฯ เคียงคู่พระบารมีต่างแดน",
+              "en": "Board: Royal Visits Abroad",
+              "zh": "展板：伴驾出访"
+            }
+          },
+          {
+            "src": "/images/slides/p1-35.webp"
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
+          "en": "Part 3 · The First Invested Queen of Siam",
+          "zh": "第三部分 · 暹罗首位受册封的王后"
+        },
+        "title": {
+          "th": "1) สิงคโปร์ ชวา และบาหลี",
+          "en": "1) Singapore, Java and Bali",
+          "zh": "1）新加坡、爪哇与巴厘"
+        },
+        "body": {
+          "th": [
+            "1) เสด็จฯ เยือนสิงคโปร์ ชวา และบาหลี ระหว่างวันที่ 31 กรกฎาคม – 11 ตุลาคม 2472",
+            "ขณะนั้นสิงคโปร์อยู่ภายใต้การปกครองของอังกฤษซึ่งพระองค์ได้รับเสด็จอย่างสมพระเกียรติ  ทอดพระเนตรกิจการและความเจริญก้าวหน้าของประเทศต่าง ๆ ซึ่งได้รับเทคโนโลยีและวิทยาการจากชาติตะวันตก เป็นแนวทางเพื่อใช้ปรับปรุงและพัฒนาประเทศ นอกจากนี้ยังทรงเจริญพระราชไมตรีกับทั้งบุคคลสำคัญและบุคคลอื่น ๆ ในสิงคโปร์อีกด้วย"
+          ],
+          "en": [
+            "Visit to Singapore, Java and Bali, 31 July – 11 October 1929",
+            "Singapore was then under British rule, and Their Majesties were received with full honours. They observed the affairs and progress of the countries, which had received technology and learning from the West, as guidance for improving and developing Siam, and strengthened friendships with leading figures and others in Singapore."
+          ],
+          "zh": [
+            "1929年7月31日至10月11日 访问新加坡、爪哇和巴厘",
+            "当时新加坡处于英国统治之下，国王与王后受到隆重接待。他们考察了各地引进西方科技与知识后的事业与进步，作为改良和发展国家的借鉴，并与新加坡各界人士增进友谊。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-24.webp"
+          },
+          {
+            "src": "/images/slides/p1-25.webp"
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2472",
+              "en": "1929",
+              "zh": "1929年"
+            },
+            "text": {
+              "th": "เสด็จฯ สิงคโปร์ ชวา บาหลี",
+              "en": "Visit to Singapore, Java and Bali",
+              "zh": "访问新加坡、爪哇、巴厘"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
+          "en": "Part 3 · The First Invested Queen of Siam",
+          "zh": "第三部分 · 暹罗首位受册封的王后"
+        },
+        "title": {
+          "th": "2) อินโดจีนของฝรั่งเศส",
+          "en": "2) French Indochina",
+          "zh": "2）法属印度支那"
+        },
+        "body": {
+          "th": [
+            "2) เสด็จฯ เยือนอินโดจีนแห่งฝรั่งเศส ระหว่างวันที่ 6 เมษายน – 8 พฤษภาคม 2473",
+            "ทรงพระกรุณาโปรดเกล้า ฯ ให้หล่อรูปช้างสำริดพระราชทานเป็นที่ระลึกในการเสด็จประพาสอินโดจีน เพื่อเป็นที่ระลึกและทรงขอบใจในการรับเสด็จ รูปช้างสำริดนี้ปัจจุบันตั้งอยู่ที่สวนสัตว์นครโฮจิมินห์ สาธารณรัฐสังคมนิยมเวียดนาม"
+          ],
+          "en": [
+            "Visit to French Indochina, 6 April – 8 May 1930",
+            "The King had a bronze elephant cast and presented it in remembrance of the visit and in gratitude for the welcome. The bronze elephant now stands in the Ho Chi Minh City zoo, Vietnam."
+          ],
+          "zh": [
+            "1930年4月6日至5月8日 访问法属印度支那",
+            "国王下令铸造铜象相赠，以纪念此次出访并答谢接待。这尊铜象如今仍立于越南胡志明市动物园。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-26.webp",
+            "caption": {
+              "th": "ช้างสำริดพระราชทานที่ระลึก",
+              "en": "The commemorative bronze elephant",
+              "zh": "纪念铜象"
+            }
+          },
+          {
+            "src": "/images/slides/p1-27.webp",
+            "caption": {
+              "th": "วิทยาลัยฝรั่งเศส-จีน เมืองโชลอง 16 เมษายน 2473",
+              "en": "Lycée Franco-chinois, Cholon, 16 April 1930",
+              "zh": "堤岸中法学校，1930年4月16日"
+            }
+          },
+          {
+            "src": "/images/slides/p1-28.webp",
+            "caption": {
+              "th": "อนุสาวรีย์ทหารญวนในมหาสงคราม 15 เมษายน 2473",
+              "en": "Memorial to Annamese soldiers of the Great War, 15 April 1930",
+              "zh": "一战安南士兵纪念碑，1930年4月15日"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2473",
+              "en": "1930",
+              "zh": "1930年"
+            },
+            "text": {
+              "th": "เสด็จฯ อินโดจีนของฝรั่งเศส",
+              "en": "Visit to French Indochina",
+              "zh": "访问法属印度支那"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
+          "en": "Part 3 · The First Invested Queen of Siam",
+          "zh": "第三部分 · 暹罗首位受册封的王后"
+        },
+        "title": {
+          "th": "3) สหรัฐอเมริกา แคนาดา และญี่ปุ่น",
+          "en": "3) United States, Canada and Japan",
+          "zh": "3）美国、加拿大与日本"
+        },
+        "body": {
+          "th": [
+            "3) เสด็จฯ เยือนสหรัฐอเมริกา แคนนาดา และญี่ปุ่น ระหว่างวันที่ 6 เมษายน – 28 กันยายน 2474",
+            "วัตถุประสงค์การเสด็จฯ มี 2 ประการ คือ เพื่อทรงศึกษาสภาพระบอบประชาธิปไตยของสหรัฐอเมริกา และเพื่อผ่าตัดพระเนตรที่ประชวรพระโรคต้อ พระองค์ได้พระราชทานสัมภาษณ์หนังสือพิมพ์นิวยอร์คไทม์ เมื่อวันที่ 27 เมษายน 2474 ถึงแนวพระราชดำริเรื่องการปกครองในการวางรากฐานการให้ประชาชนมีสิทธิในการออกเสียงเลือกตั้ง โดยเริ่มจากการปกครองตามแบบเทศบาล ก่อนที่จะมีการปกครองแบบรัฐสภาต่อไป"
+          ],
+          "en": [
+            "Visit to the United States, Canada and Japan, 6 April – 28 September 1931",
+            "The visit had two purposes: to study democracy in the United States, and for the King to have surgery for cataract. In an interview with The New York Times on 27 April 1931, the King set out his ideas on government: laying the ground for the people’s right to vote, beginning with municipal government, before moving on to parliamentary rule."
+          ],
+          "zh": [
+            "1931年4月6日至9月28日 访问美国、加拿大和日本",
+            "此行有两个目的：考察美国的民主制度，以及为国王的白内障施行手术。1931年4月27日，国王接受《纽约时报》采访，阐述其治国构想：先从市政自治入手，为人民行使选举权奠定基础，再迈向议会政治。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-29.webp"
+          },
+          {
+            "src": "/images/slides/p1-30.webp"
+          },
+          {
+            "src": "/images/slides/p1-31.webp"
+          },
+          {
+            "src": "/images/slides/p1-32.webp"
+          },
+          {
+            "src": "/images/slides/p1-33.webp"
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2474",
+              "en": "1931",
+              "zh": "1931年"
+            },
+            "text": {
+              "th": "เสด็จฯ สหรัฐอเมริกา แคนาดา ญี่ปุ่น",
+              "en": "Visit to the US, Canada and Japan",
+              "zh": "访问美国、加拿大、日本"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
+          "en": "Part 3 · The First Invested Queen of Siam",
+          "zh": "第三部分 · 暹罗首位受册封的王后"
+        },
+        "title": {
+          "th": "4) ยุโรป",
+          "en": "4) Europe",
+          "zh": "4）欧洲"
+        },
+        "body": {
+          "th": [
+            "4) เสด็จฯ เยือนยุโรป ระหว่างวันที่ 12 มกราคม 2476 - 27 สิงหาคม 2477",
+            "ภายหลังการเปลี่ยนแปลงการปกครอง ทรงเสด็จฯ เยือนยุโรป โดยเสด็จฯ เยือนประเทศฝรั่งเศส อิตาลี วาติกัน อังกฤษ เดนมาร์ก เยอรมนี เบลเยียม เชคโกสโลวาเกีย ฮังการี และสวิตเซอร์แลนด์ ตามลำดับ เพื่อทรงเจริญสัมพันธไมตรี และทอดพระเนตรความเคลื่อนไหวด้านการเมืองการปกครอง ทรงได้รับการถวายต้อนรับเป็นอย่างดีในฐานะองค์พระประมุขของประเทศไทย"
+          ],
+          "en": [
+            "Visit to Europe, 12 January – 27 August 1934 (B.E. 2476–2477)",
+            "After the change of government in 1932, Their Majesties visited France, Italy, the Vatican, England, Denmark, Germany, Belgium, Czechoslovakia, Hungary and Switzerland to strengthen friendship and observe political developments, and were warmly received as the sovereigns of Siam."
+          ],
+          "zh": [
+            "1934年1月12日至8月27日（佛历2476–2477年） 访问欧洲",
+            "政体变革之后，国王与王后先后访问法国、意大利、梵蒂冈、英国、丹麦、德国、比利时、捷克斯洛伐克、匈牙利和瑞士，增进邦交、考察政治动向，并以国家元首身份受到盛情款待。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-34.webp"
+          },
+          {
+            "src": "/images/slides/p1-36.webp"
+          },
+          {
+            "src": "/images/slides/p1-37.webp"
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2476",
+              "en": "1934",
+              "zh": "1934年"
+            },
+            "text": {
+              "th": "เสด็จฯ เยือนยุโรป",
+              "en": "Royal visit to Europe",
+              "zh": "出访欧洲"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 4 · พระบรมราชินีในรัชกาลที่ 7",
+          "en": "Part 4 · Queen of King Rama VII",
+          "zh": "第四部分 · 拉玛七世王后"
+        },
+        "title": {
+          "th": "เสด็จนิวัตประเทศไทยและสวนบ้านแก้ว",
+          "en": "Return to Thailand and Suan Ban Kaeo",
+          "zh": "归国与班盖园"
+        },
+        "body": {
+          "th": [
+            "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี เสด็จ ฯ เสด็จนิวัตประเทศไทย เมื่อ พ.ศ. 2492 ทรงอัญเชิญพระบรมอัฐิของพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวกลับมาประกอบพระราชพิธีตามธรรมเนียมราชประเพณีแล้ว ทรงมีพระราชประสงค์หาที่ดินในต่างจังหวัดไว้เป็นที่ประทับ จึงทรงซื้อที่ดินที่จังหวัดจันทบุรีโดยเรียกว่า “สวนบ้านแก้ว” และ ณ สถานที่แห่งนี้เอง ทรงสนับสนุนทำการเกษตรเพื่อเป็นการสาธิตแก่ประชาชน และได้ทรงส่งเสริมหัตถกรรมการทอเสื่อกกพื้นเมืองให้เจริญก้าวหน้าขึ้น"
+          ],
+          "en": [
+            "Queen Rambhai Barni returned to Thailand in 1949, bringing back King Prajadhipok’s ashes for rites according to royal tradition. Wishing to live in the provinces, she bought land in Chanthaburi and named it “Suan Ban Kaeo”. There she supported farming as a demonstration for the people and advanced the local craft of reed-mat weaving."
+          ],
+          "zh": [
+            "兰派帕妮王后于1949年回到泰国，迎回巴差提朴国王的骨灰，按王室传统举行仪式。她希望在外府定居，于是在尖竹汶府购置土地，命名为“班盖园”。在这里，她开展农业示范供民众学习，并推动本地蒲草席编织工艺的发展。"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-04.webp",
+              "en": "/images/slides/board-en-04.webp",
+              "zh": "/images/slides/board-en-04.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: ชีวิตหลังนิวัตประเทศและสวนบ้านแก้ว",
+              "en": "Board: Return and Suan Ban Kaeo",
+              "zh": "展板：归国与班盖园"
+            }
+          },
+          {
+            "src": "/images/slides/p1-38.webp"
+          },
+          {
+            "src": "/images/slides/p1-39.webp"
+          },
+          {
+            "src": "/images/slides/p1-40.webp"
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2492",
+              "en": "1949",
+              "zh": "1949年"
+            },
+            "text": {
+              "th": "นิวัตประเทศไทย และประทับที่สวนบ้านแก้ว",
+              "en": "Returned to Thailand; Suan Ban Kaeo",
+              "zh": "归国，定居班盖园"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 4 · พระบรมราชินีในรัชกาลที่ 7",
+          "en": "Part 4 · Queen of King Rama VII",
+          "zh": "第四部分 · 拉玛七世王后"
+        },
+        "title": {
+          "th": "บั้นปลายพระชนม์ชีพ",
+          "en": "Later Life",
+          "zh": "晚年"
+        },
+        "body": {
+          "th": [
+            "เมื่อพระองค์ทรงมีพระชนมายุสูงขึ้น มิได้เสด็จไปประทับที่สวนบ้านแก้ว โปรดเกล้าฯ ให้ขายสวนบ้านแก้วในราคาถูกแก่กระทรวงศึกษาธิการ ให้เป็นที่ตั้งวิทยาลัยครูรำไพพรรณี ต่อมา คือ มหาวิทยาลัยราชภัฏรำไพพรรณี ซึ่งยังคงอนุรักษ์พระตำหนักเป็นแหล่งเรียนรู้พระราชประวัติและพระราชกรณียกิจ ทรงรำลึกถึงพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวเสมอ ที่จันทบุรี พระราชทานเงินสร้างอาคารโรงพยาบาล ทรงอุปถัมภ์เพื่อยกระดับและพัฒนาโรงพยาบาลจันทบุรีให้สามารถรับใช้ประชาชนจันทบุรีและจังหวัดใกล้เคียง ด้วยเหตุนี้โรงพยาบาลจึงได้รับพระราชทานนามใหม่ว่า โรงพยาบาลพระปกเกล้า จันทบุรี กระทั่งสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 เสด็จสวรรคตในวันที่ 22 พฤษภาคม 2527 ณ วังศุโขทัย สิริพระชนมพรรษา 79 พรรษา"
+          ],
+          "en": [
+            "As she grew older and no longer stayed at Suan Ban Kaeo, she had it sold at a low price to the Ministry of Education as the site of Rambhai Barni Teachers’ College, now Rambhai Barni Rajabhat University, which still preserves the royal residence as a place to learn about her life and work. Always remembering King Prajadhipok, in Chanthaburi she gave funds for hospital buildings and supported the improvement of Chanthaburi Hospital to serve the people of the province and its neighbours; it was renamed Prapokklao Hospital, Chanthaburi. Queen Rambhai Barni passed away on 22 May 1984 at Sukhothai Palace, aged 79."
+          ],
+          "zh": [
+            "年事渐高、不再居住班盖园后，王后以低价将其售予教育部，作为兰派帕妮师范学院的校址，即今兰派帕妮皇家大学，校内至今保存着王后行宫，作为了解其生平与事业的学习场所。王后始终缅怀巴差提朴国王，在尖竹汶捐资兴建医院楼宇，扶持尖竹汶医院发展以服务本府及邻近府的民众，该医院后获赐名“尖竹汶帕波告医院”。兰派帕妮王后于1984年5月22日在素可泰宫逝世，享年79岁。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p1-41.webp"
+          },
+          {
+            "src": "/images/slides/p1-42.webp"
+          },
+          {
+            "src": "/images/slides/p1-43.webp"
+          }
+        ],
+        "videos": [
+          {
+            "file": "/videos/slides/zone2-bone-1-78s.mp4",
+            "start": 0,
+            "end": 78,
+            "label": {}
+          },
+          {
+            "file": "/videos/slides/zone2-bone-2-57s.mp4",
+            "start": 0,
+            "end": 57,
+            "label": {}
+          },
+          {
+            "file": "/videos/slides/zone2-bone-3-114s.mp4",
+            "start": 0,
+            "end": 114,
+            "label": {}
+          },
+          {
+            "file": "/videos/slides/zone2-bone-4-221s.mp4",
+            "start": 0,
+            "end": 221,
+            "label": {}
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2527",
+              "en": "1984",
+              "zh": "1984年"
+            },
+            "text": {
+              "th": "เสด็จสวรรคต 22 พฤษภาคม พระชนมพรรษา 79 พรรษา",
+              "en": "Passed away on 22 May, aged 79",
+              "zh": "5月22日逝世，享年79岁"
+            }
+          }
+        ]
+      }
+    ]
   },
-  "slides": [
-   {
-    "section": {
-     "th": "โซนที่ 1 · หม่อมเจ้าหญิงรำไพพรรณี",
-     "en": "Part 1 · Princess Rambhai Barni",
-     "zh": "第一部分 · 兰派帕妮公主"
-    },
+  "zone-2-unesco": {
     "title": {
-     "th": "1.1 แรกรุ่งอรุณ",
-     "en": "1.1 The First Light of Dawn",
-     "zh": "1.1 黎明初现"
+      "th": "100 ปี พระราชกรณียกิจ",
+      "en": "100 Years of Royal Contributions",
+      "zh": "王室事业100年"
     },
-    "body": {
-     "th": [
-      "หม่อมเจ้าหญิงรำไพพรรณี เป็นพระธิดาของ สมเด็จพระเจ้าบรมวงศ์เธอ กรมพระสวัสดิวัดนวิศิษฎ์ (ต้นราชสกุลสวัสดิวัตน์) พระองค์เจ้าอาภาพรรณี (พระธิดาในพระเจ้าบรมวงศ์เธอ พระองค์เจ้าคัคณางคยุคล กรมหลวงพิชิตปรีชากร) ทรงพระราชสมภพเมื่อย่ำรุ่งวันอังคารที่ 20 ธันวาคม 2447 ในรัชกาลพระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว พระนาม “รำไพพรรณี” บ่งบอกถึงเวลารุ่งอรุณแห่งกาลพระราชสมภพ และมีพระนามลำลองว่า “ท่านหญิงนา” ทรงมีพระเชษฐาและพระอนุชาร่วมพระมารดา ที่เจริญชันษาเป็นวัยผู้ใหญ่ 5 พระองค์ ได้แก่",
-      "หม่อมเจ้าโสภณภราไดย สวัสดิวัตน์",
-      "หม่อมเจ้ารำไพพรรณี สวัสดิวัตน์",
-      "หม่อมเจ้านนทิยาวัด สวัสดิวัตน์",
-      "หม่อมเจ้าอรชุนชิษณุ สวัสดิวัตน์",
-      "หม่อมเจ้ายุธิษเฐียร สวัสดิวัตน์"
-     ],
-     "en": [
-      "Princess Rambhai Barni was a daughter of Prince Svasti Sobhana, Prince Svastivatana Visishta (founder of the Svastivatana family) and Princess Abha Barni (daughter of Prince Gaganang Yugala, Prince Bijit Prijakara). She was born at daybreak on Tuesday, 20 December 1904, in the reign of King Chulalongkorn. Her name “Rambhai Barni” evokes the dawn hour of her birth; her nickname was “Than Ying Na”. Five of the brothers and sisters born to the same mother lived to adulthood:",
-      "Prince Sobhana Bharadaya Svastivatana",
-      "Princess Rambhai Barni Svastivatana",
-      "Prince Nandiyavat Svastivatana",
-      "Prince Arjuna Jisnu Svastivatana",
-      "Prince Yudhisthira Svastivatana"
-     ],
-     "zh": [
-      "兰派帕妮公主是帕萨瓦王子（Svastivatana家族始祖）与阿帕帕妮公主（比七亲王之女）的女儿。她于1904年12月20日（星期二）拂晓时分诞生于朱拉隆功国王（拉玛五世）在位期间。“兰派帕妮”之名即象征她降生时的黎明时光，昵称为“娜公主”。与她同母、长大成人的兄弟姐妹共五位：",
-      "索帕纳·帕拉代亲王",
-      "兰派帕妮公主",
-      "南提亚瓦亲王",
-      "阿周那·奇沙努亲王",
-      "育提沙提亲王"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-01.webp",
-       "en": "/images/slides/board-en-01.webp",
-       "zh": "/images/slides/board-en-01.webp"
+    "slides": [
+      {
+        "section": {
+          "th": "โซนที่ 1 · ยูเนสโกประกาศยกย่อง",
+          "en": "Part 1 · UNESCO Recognition",
+          "zh": "第一部分 · 联合国教科文组织表彰"
+        },
+        "title": {
+          "th": "ยูเนสโกประกาศยกย่อง",
+          "en": "Honoured by UNESCO",
+          "zh": "联合国教科文组织的表彰"
+        },
+        "body": {
+          "th": [
+            "ด้วยวันที่ 20 ธันวาคม 2567 เป็นวันครบรอบ 120 ปี แห่งวันพระราชสมภพ สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 และ วันที่ 25 กุมภาพันธ์ 2569 เป็นวันครบรอบ 100 ปี แห่งวันสถาปนาพระองค์เป็นสมเด็จพระบรมราชินี ในพระราชพิธีบรมราชาภิเษกของพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว",
+            "องค์การยูเนสโกในการประชุมสามัญ เมื่อวันที่ 13 พฤศจิกายน 2568 มีมติรับรองการประกาศยกย่องและร่วมเฉลิมฉลอง ปี 2569 – 2570 จำนวน 66 รายการ โดยรายการที่ 58 (การเรียงลำดับรายการเป็นตามลำดับอักษรชื่อประเทศที่เสนอ (A – Z) กรณีนี้มีประเทศที่ให้การสนับสนุนไว้ล่วงหน้า 5 ประเทศ คือ อียิปต์ ฝรั่งเศส ฮังการี ญี่ปุ่น และเวียดนาม) เป็น “วาระ 100 ปี พระราชกรณียกิจด้านการศึกษา การพัฒนาสังคม และความเสมอภาคทางเพศ ของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี” การประกาศเช่นนี้ถือเป็นการเฉลิมถือเป็นการเฉลิมพระเกียรติพระองค์ว่าทรงเป็น บุคคลสำคัญของโลก"
+          ],
+          "en": [
+            "20 December 2024 marked the 120th anniversary of the birth of Queen Rambhai Barni, Queen of King Rama VII, and 25 February 2026 the 100th anniversary of her investiture as Queen at the Coronation of King Prajadhipok.",
+            "On 13 November 2025 the UNESCO General Conference approved 66 anniversaries for commemoration in 2026–2027. Number 58 on the list (ordered alphabetically by proposing country; this one was supported in advance by five countries: Egypt, France, Hungary, Japan and Viet Nam) is “the centenary of the contributions of Queen Rambhai Barni to education, social development and gender equality”. The proclamation honours her as an eminent personality of the world."
+          ],
+          "zh": [
+            "2024年12月20日是拉玛七世王后兰派帕妮诞辰120周年；2026年2月25日是她在巴差提朴国王加冕典礼上受册封为王后100周年。",
+            "2025年11月13日，联合国教科文组织大会通过决议，确认2026–2027年度共同纪念的66项周年。名单第58项（按提名国名称字母排序；本项事先获得埃及、法国、匈牙利、日本和越南五国支持）为“兰派帕妮王后在教育、社会发展与性别平等方面贡献100周年”。此项公布彰显王后为世界杰出人物。"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-05.webp",
+              "en": "/images/slides/board-en-05.webp",
+              "zh": "/images/slides/board-en-05.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: ยูเนสโกประกาศยกย่อง",
+              "en": "Board: UNESCO Recognition",
+              "zh": "展板：联合国教科文组织表彰"
+            }
+          },
+          {
+            "src": "/images/slides/p2-45.webp"
+          },
+          {
+            "src": "/images/slides/p2-44.webp"
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2567",
+              "en": "2024",
+              "zh": "2024年"
+            },
+            "text": {
+              "th": "ครบ 120 ปี วันพระราชสมภพ",
+              "en": "120th anniversary of her birth",
+              "zh": "诞辰120周年"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2568",
+              "en": "2025",
+              "zh": "2025年"
+            },
+            "text": {
+              "th": "ยูเนสโกมีมติรับรองการประกาศยกย่อง",
+              "en": "UNESCO approves the commemoration",
+              "zh": "联合国教科文组织通过表彰决议"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2569",
+              "en": "2026",
+              "zh": "2026年"
+            },
+            "text": {
+              "th": "ครบ 100 ปี วันสถาปนาพระบรมราชินี",
+              "en": "Centenary of her investiture",
+              "zh": "册封王后100周年"
+            }
+          }
+        ]
       },
-      "caption": {
-       "th": "บอร์ด: ประสูติและอภิเษกสมรส",
-       "en": "Board: Birth and Royal Wedding",
-       "zh": "展板：诞辰与婚礼"
-      }
-     },
-     {
-      "src": "/images/slides/p1-01.webp",
-      "caption": {
-       "th": "หม่อมเจ้าหญิงรำไพพรรณี",
-       "en": "Princess Rambhai Barni",
-       "zh": "兰派帕妮公主"
-      }
-     },
-     {
-      "src": "/images/slides/p1-02.webp",
-      "caption": {
-       "th": "กรมพระสวัสดิวัดนวิศิษฎ์ กับพระองค์เจ้าอาภาพรรณี",
-       "en": "Her parents, Prince Svasti and Princess Abha Barni",
-       "zh": "其父母帕萨瓦亲王与阿帕帕妮公主"
-      }
-     },
-     {
-      "src": "/images/slides/p1-03.webp",
-      "caption": {
-       "th": "พระองค์เจ้าอาภาพรรณี",
-       "en": "Princess Abha Barni",
-       "zh": "阿帕帕妮公主"
-      }
-     },
-     {
-      "src": "/images/slides/p1-04.webp",
-      "caption": {
-       "th": "พระเชษฐาและพระอนุชาร่วมพระมารดา",
-       "en": "With her brothers",
-       "zh": "与同母兄弟"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2447",
-       "en": "1904",
-       "zh": "1904年"
+      {
+        "section": {
+          "th": "โซนที่ 2 · พระราชกรณียกิจด้านการศึกษา",
+          "en": "Part 2 · Royal Work for Education",
+          "zh": "第二部分 · 教育方面的王室事业"
+        },
+        "title": {
+          "th": "2.1 ทุนทรัพย์เพื่อการศึกษา",
+          "en": "2.1 Funds for Education",
+          "zh": "2.1 教育资助"
+        },
+        "body": {
+          "th": [
+            "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 ทรงเห็นความสำคัญของการเข้าถึงการศึกษาที่มีคุณภาพดีมาโดยตลอด ในส่วนพระองค์เอง ทรงมีพระอุปนิสัยในการเรียนรู้ตลอดพระชนมชีพ จึงทรงปรับพระองค์กับความผันแปรในพระราชสถานะหลายคราได้อย่างดี รวมทั้งยังทรงมีขัตติยะมานะ คือความหนักแน่นและความเพียรในการดำรงพระเกียรติ และการประกอบพระราชกรณียกิจอันเป็นประโยชน์แก่ประชาชน ครั้งยังประทับอยู่อังกฤษในช่วงสงครามโลกครั้งที่สองแม้ว่าจะอยู่ในความติดขัดขาดแคลน พระองค์ก็ยังพระราชทานทุนการศึกษาแก่เยาวชนชาวไทยอยู่เสมอด้วยเห็นถึงความสำคัญของการศึกษาในทุกขณะ"
+          ],
+          "en": [
+            "Queen Rambhai Barni always saw the importance of access to good education. A lifelong learner herself, she adapted well to the many changes in her position, and held with royal resolve and perseverance to her dignity and to work of benefit to the people. While living in England during the Second World War, even amid hardship and shortage, she continued to grant scholarships to young Thais, seeing that education matters at all times."
+          ],
+          "zh": [
+            "兰派帕妮王后一向重视人们接受优质教育的机会。她本人终身好学，因此能从容应对身份地位的多次变迁，并以王室的坚毅与恒心维护尊严、从事造福民众的事业。第二次世界大战期间旅居英国时，即使处境艰难、物资匮乏，她仍不断向泰国青年颁发奖学金，深知教育时时重要。"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-06.webp",
+              "en": "/images/slides/board-en-06.webp",
+              "zh": "/images/slides/board-en-06.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: พระราชกรณียกิจด้านการศึกษา",
+              "en": "Board: Work for Education",
+              "zh": "展板：教育事业"
+            }
+          },
+          {
+            "src": "/images/slides/p2-46.webp"
+          }
+        ]
       },
-      "text": {
-       "th": "พระราชสมภพ 20 ธันวาคม",
-       "en": "Born on 20 December",
-       "zh": "12月20日诞生"
+      {
+        "section": {
+          "th": "โซนที่ 2 · พระราชกรณียกิจด้านการศึกษา",
+          "en": "Part 2 · Royal Work for Education",
+          "zh": "第二部分 · 教育方面的王室事业"
+        },
+        "title": {
+          "th": "2.2 ทุนทักษะเพื่อวิชาชีพ",
+          "en": "2.2 Skills for Livelihoods",
+          "zh": "2.2 职业技能资助"
+        },
+        "body": {
+          "th": [
+            "เมื่อเสด็จนิวัติพระนครเมื่อ ปี 2492 ทรงปรับเปลี่ยนพระองค์ตามพระราชสถานะที่เปลี่ยนแปลง โดยเสด็จฯ ไปประทับที่จังหวัดจันทบุรี ณ สวนบ้านแก้ว ทรงทำสวนทำไร่พัฒนาอาชีพแก่ชาวบ้านในพื้นที่เป็นเวลากว่า 18 ปี โดยที่พระองค์ทรงเรียนรู้ทักษะทั้งด้านเกษตรกรรม และหัตถกรรมพื้นบ้าน และนำความรู้ทักษะจากผู้เชี่ยวชาญเฉพาะด้านสมัยใหม่มาพัฒนาต่อยอดทักษะเดิมถ่ายทอดให้คนในท้องถิ่นใช้ประกอบอาชีพ รวมถึงพระองค์ยังทรงใส่พระทัยเรื่องการศึกษาของบรรดาเด็ก ๆ ที่แวดล้อม ทั้งลูกหลานข้าราชบริพาร คนงาน และช่างทอเสื่อ พระกรุณาพระราชทานคำแนะนำต่าง ๆ และพระราชทานทุนสำหรับการศึกษาด้วย",
+            "จนในช่วงปลายพระชนมชีพ ก็ได้ทรงขายสวนบ้านแก้วในราคาย่อมเยาให้แก่กระทรวงศึกษาธิการเพื่อใช้พื้นที่ตั้งเป็นวิทยาลัยครูจันทบุรี เพราะพระองค์ทรงเล็งเห็นประโยชน์ต่อประชาชนในภูมิภาคที่จะมีสถาบันการศึกษาขั้นสูง จะได้ไม่ต้องจากบ้านออกไปเรียนไกล ๆ ซึ่งวิทยาลัยครูนี้ต่อมาก็ได้พัฒนามาเป็นมหาวิทยาลัยราชภัฏรำไพพรรณีในปัจจุบัน"
+          ],
+          "en": [
+            "Returning to Bangkok in 1949, she adapted to her changed position and went to live at Suan Ban Kaeo, Chanthaburi, where for over 18 years she farmed and developed livelihoods for local people. She learned both farming and folk crafts, brought in modern knowledge from specialists to build on existing skills, and passed them on. She also cared for the education of the children around her—of courtiers, workers and mat weavers—giving advice and scholarships.",
+            "Towards the end of her life she sold Suan Ban Kaeo at a modest price to the Ministry of Education for Chanthaburi Teachers’ College, seeing the benefit of higher education in the region so people need not leave home to study far away. The college later became today’s Rambhai Barni Rajabhat University."
+          ],
+          "zh": [
+            "1949年归国后，她顺应身份的变化，定居尖竹汶府班盖园，18年多时间里耕作种植、帮助当地民众发展生计。她既学农业，也学民间手工艺，并引入专家的现代知识提升原有技能，再传授给当地人用于谋生。她还关心身边儿童——侍臣、工人和织席匠子女——的教育，给予指导和学费资助。",
+            "晚年她以低廉价格将班盖园售予教育部建立尖竹汶师范学院，因为她看到当地设立高等学府能让民众不必远离家乡求学。该学院后来发展为今天的兰派帕妮皇家大学。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p2-47.webp"
+          },
+          {
+            "src": "/images/slides/p2-48.webp"
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2492",
+              "en": "1949",
+              "zh": "1949年"
+            },
+            "text": {
+              "th": "เสด็จนิวัติ ประทับสวนบ้านแก้ว",
+              "en": "Return; life at Suan Ban Kaeo",
+              "zh": "归国，定居班盖园"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · พระราชกรณียกิจด้านการพัฒนาสังคม",
+          "en": "Part 3 · Royal Work for Social Development",
+          "zh": "第三部分 · 社会发展方面的王室事业"
+        },
+        "title": {
+          "th": "3.1 พัฒนาเกษตรกรรม",
+          "en": "3.1 Developing Agriculture",
+          "zh": "3.1 发展农业"
+        },
+        "body": {
+          "th": [
+            "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 นอกจากทรงสนับสนุนการศึกษาอย่างต่อเนื่องแล้วยังทรงใส่พระทัยในการพัฒนาคนในสังคมให้มีทักษะการดำรงชีพและทักษะอาชีพด้วย เมื่อหลังเสด็จนิวัตประเทศไทย ปี 2492 ทรงปรับพระองค์ตามพระราชสถานะ เสด็จฯ ประทับ สวนบ้านแก้ว จังหวัดจันทบุรี ทรงทำสวนทำไร่เป็นนักพัฒนาการเกษตร และพัฒนางานหัตถกรรม โดยพระองค์ทรงปรึกษากับผู้มีประสบการณ์ ความชำนาญเฉพาะศาสตร์ มาใช้พัฒนาทักษะองค์ความรู้ที่ประชาชนในท้องถิ่นมีอยู่เดิม ได้แก่",
+            "ด้านการเกษตร โปรดเกล้าฯ ให้ปลูกพืชหลายชนิดเพื่อความอยู่รอดยั่งยืนของไร่ ไม่ใช่พืชเศรษฐกิจเชิงเดี่ยว ทั้งยังไว้เลี้ยงวัวไว้ปราบหญ้า ใช้มูลวัวเป็นปุ๋ยแทนการใช้ปุ๋ยเคมี เลี้ยงเป็ดและไก่ไว้ออกไข่เพื่อประกอบอาหารพระราชทาน 3 มื้อ แก่คนงาน"
+          ],
+          "en": [
+            "Besides her constant support for education, Queen Rambhai Barni cared about giving people life and work skills. After returning to Thailand in 1949 she lived at Suan Ban Kaeo, Chanthaburi, farming and developing agriculture and handicrafts, consulting experienced specialists to build on the knowledge local people already had:",
+            "Agriculture: she had many kinds of crops grown for a sustainable farm rather than a single cash crop; raised cattle to keep down weeds and used their manure instead of chemical fertiliser; and kept ducks and chickens whose eggs went into the three daily meals provided for workers."
+          ],
+          "zh": [
+            "除持续支持教育外，兰派帕妮王后还关心培养民众的生活与职业技能。1949年归国后，她住在尖竹汶府班盖园，亲自耕作、推动农业与手工艺发展，并请教各领域行家，在当地人原有知识基础上加以提升：",
+            "农业方面：种植多种作物以实现农场可持续发展，而非单一经济作物；养牛除草，以牛粪代替化肥；养鸭养鸡产蛋，用于为工人提供一日三餐。"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-07.webp",
+              "en": "/images/slides/board-en-07.webp",
+              "zh": "/images/slides/board-en-07.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: พระราชกรณียกิจด้านการพัฒนาสังคม",
+              "en": "Board: Work for Social Development",
+              "zh": "展板：社会发展事业"
+            }
+          },
+          {
+            "src": "/images/slides/p2-49.webp"
+          },
+          {
+            "src": "/images/slides/p2-50.webp"
+          },
+          {
+            "src": "/images/slides/p2-51.webp"
+          },
+          {
+            "src": "/images/slides/p2-55.webp"
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · พระราชกรณียกิจด้านการพัฒนาสังคม",
+          "en": "Part 3 · Royal Work for Social Development",
+          "zh": "第三部分 · 社会发展方面的王室事业"
+        },
+        "title": {
+          "th": "3.1 หัตถกรรมทอเสื่อ สบก. (เสื่อสมเด็จฯ)",
+          "en": "3.1 Mat Weaving: “Somdet Mats”",
+          "zh": "3.1 草席手工艺：“王后草席”"
+        },
+        "body": {
+          "th": [
+            "ด้านหัตถกรรม พระองค์ทรงสนพระทัยและมีพระราชมานะในการทรงฝึกทักษะการทอเสื่อกกพื้นถิ่น โดยทรงปรึกษากับช่างทอเสื่อในพื้นที่ในการปรับเส้นใยให้มีขนาดเล็กลง แล้วโปรดเกล้าฯ ให้พระอนุชาผู้เป็นอาจารย์วิชาเคมี มหาวิทยาลัยในประเทศสิงคโปร์ ช่วยคิดวิธีย้อมสีเสื่อให้สีไม่ตก และทรงแนะนำการประยุกต์ลวดลายใหม่ๆ มาทอเสื่อ จากการทรงมีประสบการณืจากลวดลายผ้าในราชสำนัก รวมถึงการปักผ้าลวดลายสีสันสวยงามที่เคยได้ทอดพระเนตรครั้งเสด็จฯ เยือนประเทศฮังการี แล้วทรงนำผืนเสื่อที่ได้มาประดิษฐ์เป็นวัสดุเครื่องใช้ที่เหมาะแก่ความต้องการของตลาดในยุคสมัย อาทิ กระเป๋าถือสตรี ที่รองจานรองแก้วน้ำ และกล่องกระดาษทิชชู ออกจำหน่ายในฐานะเป็นงานฝีมือชาวบ้าน ตราสัญลักษณ์ สบก สวนบ้านแก้ว ที่รู้จักกันแพร่หลายในนาม เสื่อสมเด็จฯ จึงได้เป็นอาชีพเสริมแก่หญิงชาวบ้านสืบมาถึงปัจจุบัน"
+          ],
+          "en": [
+            "Handicrafts: she took a keen interest in local reed-mat weaving. Consulting local weavers, she had the fibres made finer, asked her younger brother, a chemistry lecturer at a university in Singapore, to devise colour-fast dyes, and suggested new patterns drawn from court textiles and the colourful embroidery she had seen in Hungary. The mats were made into goods suited to the market—handbags, placemats, coasters and tissue boxes—sold as village craftwork under the SBK Suan Ban Kaeo mark. Widely known as “Somdet mats”, they still provide extra income for village women today."
+          ],
+          "zh": [
+            "手工艺方面：王后对当地蒲草席编织十分投入。她与本地织匠商议，将纤维加工得更细；请在新加坡大学教授化学的弟弟研究不褪色的染法；并从宫廷织物纹样以及访问匈牙利时所见的彩色刺绣中汲取灵感，设计新花样。草席被制成适合市场需求的用品——女士手提包、餐垫、杯垫、纸巾盒等——以班盖园“SBK”标志作为民间手工艺品出售。这些广为人知的“王后草席”至今仍是村中妇女的副业收入。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p2-56.webp"
+          },
+          {
+            "src": "/images/slides/p2-53.webp"
+          },
+          {
+            "src": "/images/slides/p2-54.webp"
+          },
+          {
+            "src": "/images/slides/p2-52.webp"
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 3 · พระราชกรณียกิจด้านการพัฒนาสังคม",
+          "en": "Part 3 · Royal Work for Social Development",
+          "zh": "第三部分 · 社会发展方面的王室事业"
+        },
+        "title": {
+          "th": "3.2 พัฒนาสาธารณสุขในท้องถิ่น",
+          "en": "3.2 Local Public Health",
+          "zh": "3.2 发展地方卫生事业"
+        },
+        "body": {
+          "th": [
+            "นอกจากนั้นพระองค์ยังสนับสนุนให้ประชาชนมีคุณภาพชีวิตที่ดีด้านสุขภาพ โดยเมื่อปี 2496 ได้พระราชทานตึกผ่าตัดแก่โรงพยาบาลประจำจังหวัด และพระราชทานชื่อว่า ตึกประชาธิปก ด้วยทรงอุทิศพระราชกุศลถายพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว ความทราบถึงรัฐบาลจึงได้จัดสรรงบประมาณขยายโรงพยาบาลและเปลี่ยนชื่อเป็น โรงพยาบาลพระปกเกล้า ปัจจุบันพัฒนาเป็นโรงพยาบาลศูนย์ที่ทันสมัยให้บริการทางการแพทย์ การพยาบาลแก่ประชาชนในจังหวัดจันทบุรี และในภูมิภาคตะวันออก"
+          ],
+          "en": [
+            "She also supported the people’s health. In 1953 she gave an operating-theatre building to the provincial hospital, naming it the Prajadhipok Building in dedication of merit to King Prajadhipok. When the government learned of this it allotted a budget to expand the hospital and renamed it Prapokklao Hospital, now a modern regional centre serving the people of Chanthaburi and eastern Thailand."
+          ],
+          "zh": [
+            "王后也关心民众健康。1953年，她向府立医院捐建手术楼，命名为“巴差提朴楼”，以功德回向巴差提朴国王。政府得知后拨款扩建医院，并更名为帕波告医院，如今已发展为现代化的区域中心医院，服务尖竹汶府及泰国东部民众。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p2-57.webp"
+          },
+          {
+            "src": "/images/slides/p2-58.webp"
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2496",
+              "en": "1953",
+              "zh": "1953年"
+            },
+            "text": {
+              "th": "พระราชทานตึกผ่าตัด “ตึกประชาธิปก”",
+              "en": "Gave the Prajadhipok operating-theatre building",
+              "zh": "捐建“巴差提朴”手术楼"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 4 · สนับสนุนความเสมอภาคทางเพศ",
+          "en": "Part 4 · Supporting Gender Equality",
+          "zh": "第四部分 · 支持性别平等"
+        },
+        "title": {
+          "th": "4.1 พระองค์อย่างสู่กฎหมาย",
+          "en": "4.1 From Royal Example to Law",
+          "zh": "4.1 从王室表率到立法"
+        },
+        "body": {
+          "th": [
+            "พระราชมรดกพิธีสถาปนาพระบรมราชินีในพระราชพิธีบรมราชาภิเษก ซึ่งเกิดขึ้นครั้งแรกในสมัยพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว ได้ทรงพระกรุณาโปรดเกล้าฯ แต่งตั้งหม่อมเจ้าหญิงรำไพพรรณีเป็น สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี เมื่อวันที่ 25 กุมภาพันธ์ 2468 อันเป็นพระราชวิสัยทัศน์ที่สอดประสานกับความเคลื่อนไหวในโลกของการเรียกร้องส่งเสริมสถานภาพสตรี โดยตลอดรัชสมัยรัชกาลที่ 7 พระองค์ทรงเคียงข้างพระบรมราชสวามีในการเสด็จฯ เยือนทั้งในประเทศ และต่างประเทศ อันเป็นการนำภาพลักษณ์ เรียบง่าย และสง่างาม เพื่อเจริญสัมพันธไมตรีเป็นที่ประจักษ์ต่อนานาอารยประเทศอยู่เสมอ",
+            "การปรากฎพระองค์เคียงคู่ของพระมหากษัตริย์และพระบรมราชินี นั้นอาจนับได้ว่าเป็นธรรมเนียมการแสดงถึงการยกย่องให้เกียรติแบบครองคู่สมรสคนเดียว อันเป็นการดำรงพระองค์เป็นตัวอย่างแก่สังคมไทยในสมัยนั้นที่มักเป็นแบบหนึ่งผัวหลายเมีย โดยมีการตรากฎหมายสำคัญที่เรียกว่า “พระราชบัญญัติแก้ไขเพิ่มเติมกฎหมายลักษณะผัวเมีย พุทธศักราช 2473” กล่าวได้ว่า เป็นกฎหมายฉบับแรกที่รับรองสถานะหญิงที่เป็นภรรยาด้วยทะเบียนสมรสและการหย่า",
+            "ทว่าการเริ่มต้นของการเปลี่ยนแปลงค่านิยมดั้งเดิมที่ยอมรับให้ชายมีภรรยาได้หลายคนมาเป็นสังคมผัวเดียวเมียเดียวมิใช่เรื่องง่าย ทรงใช้วิธีการละมุนละม่อมด้วยการตราพระราชบัญญัตินี้ไว้ตั้งแต่ปี 2473 และให้มีผลบังคับใช้เมื่อวันที่ 1 เมษายน 2475 หรืออีก 2 ปีต่อมา พระราชบัญญัติฉบับนี้ระบุให้มีการจดทะเบียนสมรส จดทะเบียนหย่า และจดทะเบียนรับรองบุตร เพื่อทดแทนธรรมเนียมดั้งเดิมเป็นครั้งแรกในสังคมไทย"
+          ],
+          "en": [
+            "The investiture of a Queen at the coronation took place for the first time in King Prajadhipok’s reign: on 25 February 1926 Princess Rambhai Barni was made Her Majesty Queen Rambhai Barni, a far-sighted step in harmony with the world movement to advance the status of women. Throughout the reign she was at the King’s side on visits at home and abroad, presenting a simple and dignified image that strengthened friendship among nations.",
+            "The King and Queen appearing side by side can be seen as honouring marriage to a single spouse, an example to a Thai society then commonly polygamous. An important law followed—the Act Amending the Law on Husband and Wife, B.E. 2473 (1930)—arguably the first to recognise a wife’s status through registration of marriage and divorce.",
+            "Changing the old acceptance of several wives into monogamy was not easy. A gentle approach was taken: the Act was passed in 1930 but came into force two years later, on 1 April 1932. For the first time in Thai society it required registration of marriage, divorce and recognition of children, replacing traditional custom."
+          ],
+          "zh": [
+            "在加冕典礼中册封王后，始于巴差提朴国王时期：1926年2月25日，兰派帕妮公主受封为王后。这一富有远见之举，与当时世界上提升妇女地位的潮流相呼应。在位期间，王后始终陪伴国王巡访国内外，以朴素端庄的形象增进与各国的友好关系。",
+            "国王与王后并肩出现，可视为对一夫一妻制的尊崇，为当时普遍一夫多妻的泰国社会树立了榜样。其后颁布了重要法律《佛历2473年（1930年）夫妻法修正案》，可谓首部以结婚与离婚登记承认妻子地位的法律。",
+            "将允许多妻的传统观念转为一夫一妻并非易事。政府采取温和方式：1930年颁布该法，两年后即1932年4月1日起施行。该法规定办理结婚登记、离婚登记和认领子女登记，首次在泰国社会取代传统习俗。"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-08.webp",
+              "en": "/images/slides/board-en-08.webp",
+              "zh": "/images/slides/board-en-08.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: ความเสมอภาคทางเพศ",
+              "en": "Board: Gender Equality",
+              "zh": "展板：性别平等"
+            }
+          },
+          {
+            "src": "/images/slides/p2-59.webp",
+            "caption": {
+              "th": "พระบาทสมเด็จพระปกเกล้าฯ และสมเด็จพระนางเจ้ารำไพพรรณี",
+              "en": "King Prajadhipok and Queen Rambhai Barni",
+              "zh": "巴差提朴国王与兰派帕妮王后"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2468",
+              "en": "1926",
+              "zh": "1926年"
+            },
+            "text": {
+              "th": "สถาปนาพระบรมราชินี",
+              "en": "Investiture as Queen",
+              "zh": "册封王后"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2473",
+              "en": "1930",
+              "zh": "1930年"
+            },
+            "text": {
+              "th": "ตราพระราชบัญญัติแก้ไขเพิ่มเติมกฎหมายลักษณะผัวเมีย",
+              "en": "Amendment to the law on husband and wife",
+              "zh": "颁布夫妻法修正案"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2475",
+              "en": "1932",
+              "zh": "1932年"
+            },
+            "text": {
+              "th": "กฎหมายมีผลบังคับใช้ 1 เมษายน",
+              "en": "The law takes effect on 1 April",
+              "zh": "4月1日法律施行"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "โซนที่ 4 · สนับสนุนความเสมอภาคทางเพศ",
+          "en": "Part 4 · Supporting Gender Equality",
+          "zh": "第四部分 · 支持性别平等"
+        },
+        "title": {
+          "th": "4.2 การศึกษาชายและหญิง",
+          "en": "4.2 Education for Men and Women",
+          "zh": "4.2 男女教育"
+        },
+        "body": {
+          "th": [
+            "ในสมัยรัชกาลที่ 7 ทรงมีพระบรมราชาบายให้เร่งรัดการจัดการศึกษาขั้นพื้นฐานจนบรรลุได้ถึงราวร้อยละ 80 ของจำนวนตำบลในประเทศ มีทั้งโรงเรียนชาย หญิง และสหศึกษา และเมื่อจุฬาลงกรณ์มหาวิทยาลัย สามารถประสาทปริญญาได้ ก็ทรงโปรดเกล้าฯ ให้หญิงได้เข้าศึกษาพร้อมกับชายได้ นับเป็นช่วงเปลี่ยนผ่านของกระแสการจัดการอุดมศึกษาในประเทศไทย จากการอุดมศึกษาเพื่อชนชั้นนำมาเป็นเพื่อสังคมโดยรวม มิได้มุ่งเน้นการสร้างบุคลากรเพื่อรองรับระบบราชการซึ่งเคยเป็นภารกิจหลักของจุฬาลงกรณ์มหาวิทยาลัยนับแต่แรกตั้ง"
+          ],
+          "en": [
+            "In the reign of King Rama VII, the King’s policy was to speed up basic education until it reached about 80 per cent of the country’s sub-districts, with boys’, girls’ and co-educational schools. When Chulalongkorn University could confer degrees, he had women admitted to study alongside men—a turning point in Thai higher education, from education for an elite to education for society as a whole, no longer aimed only at producing staff for the civil service, which had been the university’s main task since its founding."
+          ],
+          "zh": [
+            "拉玛七世时期，国王推行加速普及基础教育的政策，使学校覆盖全国约80%的区，设有男校、女校和男女合校。当朱拉隆功大学能够授予学位时，国王准许女性与男性一同入学。这是泰国高等教育的转折点：从面向精英转为面向全社会，不再仅以培养公务人员为目标——那曾是该大学创立以来的主要任务。"
+          ]
+        },
+        "images": [
+          {
+            "src": "/images/slides/p2-60.webp"
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "ข้อมูลเพิ่มเติม",
+          "en": "More Information",
+          "zh": "更多信息"
+        },
+        "title": {
+          "th": "มูลนิธิประชาธิปก-รำไพพรรณี",
+          "en": "Prachathipok-Rambhai Barni Foundation",
+          "zh": "巴差提朴-兰派帕妮基金会"
+        },
+        "body": {
+          "th": [
+            "ทรงก่อตั้งมูลนิธิประชาธิปก พ.ศ. 2518 ด้วยทุนเริ่มต้นกว่า 2.7 ล้านบาท เพื่อสนับสนุนโรงพยาบาลพระปกเกล้า จันทบุรี วิทยาลัยพยาบาลพระปกเกล้า และวิทยาลัยครูจันทบุรี ต่อมาเปลี่ยนชื่อเป็นมูลนิธิประชาธิปก-รำไพพรรณี"
+          ],
+          "en": [
+            "She founded the Prachathipok Foundation in 1975 with initial funds of about 2.7 million baht to support Phra Pokklao Hospital in Chanthaburi, its nursing college and the teacher college. It was renamed the Prachathipok-Rambhai Barni Foundation in 1985."
+          ],
+          "zh": [
+            "她于1975年以约270万泰铢创立巴差提朴基金会，用于支持尖竹汶府的巴差提朴医院、护理学院和师范学院。1985年基金会更名为“巴差提朴-兰派帕妮基金会”。"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-09.webp",
+              "en": "/images/slides/board-en-09.webp",
+              "zh": "/images/slides/board-en-09.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: มูลนิธิประชาธิปก-รำไพพรรณี",
+              "en": "Board: Prachathipok-Rambhai Barni Foundation",
+              "zh": "展板：巴差提朴-兰派帕妮基金会"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2499",
+              "en": "BE 2499 (1956)",
+              "zh": "1956年"
+            },
+            "text": {
+              "th": "โรงพยาบาลพระปกเกล้า จันทบุรี ก่อสร้างเสร็จสมบูรณ์",
+              "en": "Phra Pokklao Hospital in Chanthaburi completed",
+              "zh": "尖竹汶府巴差提朴医院落成"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2518",
+              "en": "BE 2518 (1975)",
+              "zh": "1975年"
+            },
+            "text": {
+              "th": "ก่อตั้งมูลนิธิประชาธิปก",
+              "en": "Prachathipok Foundation established",
+              "zh": "巴差提朴基金会成立"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2528",
+              "en": "BE 2528 (1985)",
+              "zh": "1985年"
+            },
+            "text": {
+              "th": "เปลี่ยนชื่อเป็นมูลนิธิประชาธิปก-รำไพพรรณี 11 พฤศจิกายน",
+              "en": "Renamed Prachathipok-Rambhai Barni Foundation on 11 November",
+              "zh": "11月11日更名为巴差提朴-兰派帕妮基金会"
+            }
+          }
+        ]
+      },
+      {
+        "section": {
+          "th": "ข้อมูลเพิ่มเติม",
+          "en": "More Information",
+          "zh": "更多信息"
+        },
+        "title": {
+          "th": "พิพิธภัณฑ์พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว",
+          "en": "Phra Pokklao Museum",
+          "zh": "巴差提朴国王博物馆"
+        },
+        "body": {
+          "th": [
+            "พิพิธภัณฑ์เป็นแหล่งเรียนรู้ที่เผยแพร่คุณูปการของพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว และสมเด็จพระนางเจ้ารำไพพรรณี รวมถึงพัฒนาการประชาธิปไตยไทย ผ่านนิทรรศการและการให้บริการค้นคว้าข้อมูล ปัจจุบันอยู่ระหว่างการปรับปรุงอาคารและนิทรรศการ"
+          ],
+          "en": [
+            "The museum shares the legacy of King Prajadhipok and Queen Rambhai Barni and the development of Thai democracy through exhibitions and research services. It is currently being renovated, and a new exhibition is expected in late 2027."
+          ],
+          "zh": [
+            "博物馆通过展览和研究服务，传播巴差提朴国王与兰派帕妮王后的贡献，以及泰国民主的发展历程。博物馆目前正在翻修，新展览预计于2027年底开放。"
+          ]
+        },
+        "images": [
+          {
+            "src": {
+              "th": "/images/slides/board-th-10.webp",
+              "en": "/images/slides/board-en-10.webp",
+              "zh": "/images/slides/board-en-10.webp"
+            },
+            "caption": {
+              "th": "บอร์ด: พิพิธภัณฑ์พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว",
+              "en": "Board: Phra Pokklao Museum",
+              "zh": "展板：巴差提朴国王博物馆"
+            }
+          }
+        ],
+        "years": [
+          {
+            "year": {
+              "th": "พ.ศ. 2545",
+              "en": "BE 2545 (2002)",
+              "zh": "2002年"
+            },
+            "text": {
+              "th": "เปิดพิพิธภัณฑ์อย่างเป็นทางการ 7 ธันวาคม",
+              "en": "Museum officially opened on 7 December",
+              "zh": "12月7日博物馆正式开馆"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2551",
+              "en": "BE 2551 (2008)",
+              "zh": "2008年"
+            },
+            "text": {
+              "th": "เปิดนิทรรศการถาวรสมเด็จพระนางเจ้ารำไพพรรณี 9 มกราคม",
+              "en": "Permanent exhibition on Queen Rambhai Barni opened on 9 January",
+              "zh": "1月9日兰派帕妮王后常设展开放"
+            }
+          },
+          {
+            "year": {
+              "th": "พ.ศ. 2565",
+              "en": "BE 2565 (2022)",
+              "zh": "2022年"
+            },
+            "text": {
+              "th": "เปิดศูนย์การเรียนรู้ประชาธิปไตย 14 มิถุนายน",
+              "en": "Democracy Learning Centre opened on 14 June",
+              "zh": "6月14日民主学习中心开放"
+            }
+          },
+          {
+            "year": {
+              "th": "ปลายปี พ.ศ. 2570",
+              "en": "Late BE 2570 (2027)",
+              "zh": "2027年底"
+            },
+            "text": {
+              "th": "คาดว่าจะเปิดนิทรรศการใหม่",
+              "en": "New exhibition expected",
+              "zh": "新展览预计开放"
+            }
+          }
+        ]
       }
-     }
     ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 1 · หม่อมเจ้าหญิงรำไพพรรณี",
-     "en": "Part 1 · Princess Rambhai Barni",
-     "zh": "第一部分 · 兰派帕妮公主"
-    },
-    "title": {
-     "th": "1.2 ร่มพระบารมีสมเด็จป้า",
-     "en": "1.2 Under the Care of the Queen, Her Aunt",
-     "zh": "1.2 王后姑母的庇护下"
-    },
-    "body": {
-     "th": [
-      "พ.ศ. 2449 สมเด็จพระศรีพัชรินทรา บรมราชินีนาถ ทรงรับเจ้านายเล็ก ๆ และบุตรหลานข้าราชบริพารจำนวนมากไว้ในพระบรมราชินูปถัมภ์ ด้วยมีพระราชอัชฌาศัยทรงพระเมตตาเด็ก ๆ หม่อมเจ้ารำไพพรรณี พระชันษา 2 ปี  เป็นพระนัดดาใกล้ชิดสมเด็จพระศรีพัชรินทรา จึงโปรดให้เสด็จมาประทับ ณ พระตำหนักสวนสี่ฤดู พระราชวังดุสิต ให้ทรงหัดเรียนเขียนอ่าน ทรงฝึกฝนการเย็บปักถักร้อยงานผ้า ดอกไม้ และอาหาร เป็นความรู้สำหรับราชกุมารีตามราชประเพณี",
-      "เมื่อหม่อมเจ้ารำไพพรรณีประทับที่พระตำหนักสวนสี่ฤดูเป็นช่วงเวลาที่พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว และสมเด็จพระศรีพัชรินทรา บรมราชินีนาถ โปรดทรงงานเกษตรกรรม ทรงทดลองการเลี้ยงสัตว์ ปลูกพืชผักทำนาในแปลงนาส่วนพระองค์ ที่ทุ่งพญาไท",
-      "บางโอกาส หม่อมเจ้ารำไพพรรณีตามเสด็จพระบิดามารดาไปประทับร่วมกับเจ้าพี่เจ้าน้อง ทรงพระสำราญด้วยสภาพแวดล้อมแปลกแตกต่างจากในราชสำนัก บางครั้งทรงลงสรงน้ำในแม่น้ำเจ้าพระยากับเจ้านายพี่น้องฝ่ายชาย นับเป็นวีรกรรมตั้งแต่ทรงพระเยาว์ ทั้งสองบรรยากาศเป็นพระประสบการณ์และพื้นฐานสำหรับพระราชกรณียกิจต่อมา"
-     ],
-     "en": [
-      "In 1906 Queen Saovabha Phongsri took many young royals and courtiers’ children under her royal patronage, out of her love for children. Princess Rambhai Barni, then two years old, was a close niece of the Queen, who had her live at the Four Seasons Mansion in Dusit Palace, where she learned to read and write and practised needlework, flower arranging and cooking, as befitted a royal daughter.",
-      "While she lived there, King Chulalongkorn and Queen Saovabha took up farming, raising animals, growing vegetables and planting rice in the royal fields at Phya Thai.",
-      "At times she accompanied her parents to stay with her brothers and sisters, enjoying surroundings unlike court life, and sometimes swimming in the Chao Phraya River with the young princes. Both worlds became the experience and foundation for her later royal work."
-     ],
-     "zh": [
-      "1906年，邵瓦帕王后出于对儿童的喜爱，将许多年幼的王室成员和侍臣子女收入庇护之下。两岁的兰派帕妮公主是王后亲近的侄女，王后让她住进杜实宫的四季宫，学习读写，练习针线、插花与烹饪，这是公主应具备的传统修养。",
-      "公主居住期间，朱拉隆功国王与邵瓦帕王后热衷农事，在帕雅泰的王室田地上尝试畜牧、种菜和种稻。",
-      "公主有时随父母与兄弟姐妹同住，享受与宫廷迥异的环境，甚至与年幼的王子们一起在湄南河游泳。这两种生活都为她日后的王室事业打下了基础。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-05.webp",
-      "caption": {
-       "th": "เมื่อพระชันษา 2 ปี ทรงถวายตัวแด่สมเด็จพระศรีพัชรินทรา",
-       "en": "Presented to Queen Saovabha at the age of two",
-       "zh": "两岁时觐见邵瓦帕王后"
-      }
-     },
-     {
-      "src": "/images/slides/p1-06.webp",
-      "caption": {
-       "th": "สมเด็จพระศรีพัชรินทรา บรมราชินีนาถ",
-       "en": "Queen Saovabha Phongsri",
-       "zh": "邵瓦帕王后"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2449",
-       "en": "1906",
-       "zh": "1906年"
-      },
-      "text": {
-       "th": "ทรงอยู่ในพระบรมราชินูปถัมภ์สมเด็จพระศรีพัชรินทรา",
-       "en": "Under the patronage of Queen Saovabha",
-       "zh": "受邵瓦帕王后庇护"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 1 · หม่อมเจ้าหญิงรำไพพรรณี",
-     "en": "Part 1 · Princess Rambhai Barni",
-     "zh": "第一部分 · 兰派帕妮公主"
-    },
-    "title": {
-     "th": "1.3 การศึกษาและพระราชพิธีเกศากันต์",
-     "en": "1.3 Schooling and the Tonsure Ceremony",
-     "zh": "1.3 求学与剃髻礼"
-    },
-    "body": {
-     "th": [
-      "23 ตุลาคม 2453 พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัวเสด็จสวรรคต สมเด็จพระบรมราชินีนาถเสด็จฯ ไปประทับเพื่อทรงจัดการงานพระบรมศพ ณ พระบรมมหาราชวัง หม่อมเจ้ารำไพพรรณี พระชันษา 6 ปี ตามเสด็จไปด้วย จึงโปรดให้ทรงเริ่มต้นการศึกษา ณ โรงเรียนราชินี",
-      "รัชสมัยพระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว สมเด็จพระศรีพัชรินทราบรมราชินีนาถ พระบรมราชชนนี เสด็จประทับ ณ พระตำหนักวังพญาไทจึงโปรดเกล้าฯ ให้จัดครูถวายการสอนหม่อมเจ้าหญิงรำไพพรรณีที่พระตำหนัก เนื่องจากวังพญาไทอยู่ห่างจากไกลโรงเรียนราชินี",
-      "29 มีนาคม 2459 พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัวทรงพระกรุณาโปรดเกล้าฯ ให้จัดพระราชพิธีเกศากันต์พระราชทานพร้อมเจ้านายพี่น้องหลายพระองค์ เมื่อเกศากันต์แล้วยังคงประทับที่วังพญาไท โปรดเกล้าฯ ให้ทรงศึกษาวิชาความรู้สำหรับราชกุมารีและวิชาตามพระอัธยาศัย"
-     ],
-     "en": [
-      "On 23 October 1910 King Chulalongkorn passed away. The Queen moved to the Grand Palace to arrange the royal funeral; Princess Rambhai Barni, aged six, went with her and began her studies at Rajini School.",
-      "In the reign of King Vajiravudh, the Queen Mother lived at Phya Thai Palace. As the palace was far from Rajini School, she had teachers come to instruct the princess there.",
-      "On 29 March 1917 (B.E. 2459) King Vajiravudh held the royal tonsure ceremony for her together with other young royals. Afterwards she continued to live at Phya Thai Palace, studying the accomplishments of a royal daughter and subjects of her own interest."
-     ],
-     "zh": [
-      "1910年10月23日，朱拉隆功国王驾崩。王后移居大王宫办理国丧，六岁的兰派帕妮公主随行，并开始在王后学校（Rajini School）就读。",
-      "拉玛六世时期，王太后居于帕雅泰宫。由于离王后学校较远，王太后安排教师到宫中为公主授课。",
-      "1917年3月29日，拉玛六世为公主与其他王室子弟举行剃髻礼。此后她仍住在帕雅泰宫，学习公主应有的知识与自己喜爱的学问。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-07.webp",
-      "caption": {
-       "th": "ณ พระตำหนักวังพญาไท",
-       "en": "At Phya Thai Palace",
-       "zh": "在帕雅泰宫"
-      }
-     },
-     {
-      "src": "/images/slides/p1-08.webp",
-      "caption": {
-       "th": "ท่านหญิงนาและท่านหญิงพวง เตรียมการเกศากันต์",
-       "en": "Preparing for the tonsure ceremony",
-       "zh": "剃髻礼前的准备"
-      }
-     },
-     {
-      "src": "/images/slides/p1-09.webp",
-      "caption": {
-       "th": "พระราชพิธีเกศากันต์",
-       "en": "Royal tonsure ceremony",
-       "zh": "剃髻礼"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2453",
-       "en": "1910",
-       "zh": "1910年"
-      },
-      "text": {
-       "th": "ทรงเริ่มการศึกษา ณ โรงเรียนราชินี",
-       "en": "Began studies at Rajini School",
-       "zh": "入读王后学校"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2459",
-       "en": "1917",
-       "zh": "1917年"
-      },
-      "text": {
-       "th": "พระราชพิธีเกศากันต์ 29 มีนาคม",
-       "en": "Royal tonsure ceremony, 29 March",
-       "zh": "3月29日举行剃髻礼"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 2 · พระมิ่งขวัญ",
-     "en": "Part 2 · The Beloved Consort",
-     "zh": "第二部分 · 挚爱的王妃"
-    },
-    "title": {
-     "th": "2.1 แรกพบผูกพระราชสัมพันธ์",
-     "en": "2.1 First Meeting and Royal Bond",
-     "zh": "2.1 初识与结缘"
-    },
-    "body": {
-     "th": [
-      "เมื่อสมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้าประชาธิปกศักดิเดชน์ กรมขุนศุโขทัยธรรมราชา ทรงสำเร็จการศึกษาวิชาทหารจากอังกฤษแล้ว เสด็จกลับเมืองไทย ทรงรับราชการทหาร  เมื่อเสด็จฯ มาเฝ้าสมเด็จแม่ที่วังพญาไท สมเด็จพระศรีพัชรินทรา บรมราชินีนาถโปรดให้หม่อมเจ้ารำไพพรรณีทรงรับใช้ใกล้ชิดจนสองพระองค์มีพระหฤทัยผูกพัน เมื่อใดที่สมเด็จพระบรมราชชนนี เสด็จฯ แปรพระราชฐานไปประทับแรม ณ พระตำหนักชายทะเลที่หัวหิน ก็โปรดเกล้าฯ ให้ทั้งสมเด็จพระเจ้าน้องยาเธอเจ้าฟ้าฯ กรมขุนศุโขทัยธรรมราชา และหม่อมเจ้าหญิงรำไพพรรณี โดยเสด็จพระราชดำเนินด้วย",
-      "ทั้งสองพระองค์พร้อมด้วยเจ้าพี่เจ้าน้ององค์อื่น ๆ ทรงโปรดที่จะเสด็จไปทรงสำราญพระอิริยาบถและจัดงานการละเล่นที่ตำหนักแสนสำราญของพระเจ้าบรมวงศ์เธอ กรมพระนเรศวรฤทธิ์ ซึ่งมีบริเวณติดกันกับพระตำหนักของสมเด็จพระบรมราชชนนีอยู่เสมอ ๆ เป็นเหตุให้ทั้งสองพระองค์ทรงสนิทสนมคุ้นเคยกันมากยิ่งขึ้น ภายหลังพระองค์ทรงผนวชเป็นพระภิกษุในพระบวรพุทธศาสนาแล้ว จึงกราบบังคมทูลพระกรุณาขอพระราชทานพระบรมราชานุญาตเสกสมรส"
-     ],
-     "en": [
-      "After completing his military studies in England, Prince Prajadhipok of Sukhothai returned to Siam and served in the army. When he visited his mother at Phya Thai Palace, the Queen had Princess Rambhai Barni attend him closely, and the two grew attached. Whenever the Queen Mother went to stay at the seaside residence in Hua Hin, she had both of them accompany her.",
-      "With other young royals they enjoyed outings and games at the Saen Samran residence of Prince Naret Worarit, next to the Queen Mother’s, and grew ever closer. After serving as a Buddhist monk, the Prince asked for royal permission to marry."
-     ],
-     "zh": [
-      "从英国完成军事学业后，素可泰亲王巴差提朴回到暹罗从军。当他到帕雅泰宫拜见母后时，王后让兰派帕妮公主在旁侍奉，两人渐生情意。每当王太后前往华欣海滨行宫小住，都让两人随行。",
-      "两人常与其他王室成员在王太后行宫旁的“乐园”别墅游玩嬉戏，感情日深。亲王出家为僧修行之后，向国王请求恩准成婚。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-10.webp"
-     },
-     {
-      "src": "/images/slides/p1-11.webp"
-     },
-     {
-      "src": "/images/slides/p1-12.webp",
-      "caption": {
-       "th": "ตามเสด็จแปรพระราชฐาน ณ หัวหิน",
-       "en": "With the royal party at Hua Hin",
-       "zh": "随驾华欣"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 2 · พระมิ่งขวัญ",
-     "en": "Part 2 · The Beloved Consort",
-     "zh": "第二部分 · 挚爱的王妃"
-    },
-    "title": {
-     "th": "2.2 พิธีอภิเษกสมรส",
-     "en": "2.2 The Royal Wedding",
-     "zh": "2.2 王室婚礼"
-    },
-    "body": {
-     "th": [
-      "พิธีเสกสมรสพระราชทานจัดขึ้น เมื่อวันที่ 26 สิงหาคม 2461 ณ พระที่นั่งวโรภาษพิมาน พระราชวังบางปะอิน จังหวัดพระนครศรีอยุธยา โดยการพระราชพิธีอภิเษกสมรสในครั้งนั้นเป็นวาระแรกที่มีพิธีการตามแบบแผนพระราชนิยมในพระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว มีความพิเศษอยู่ 3 ประการ คือ",
-      "พิธีการตั้งกระทู้ถามตอบคู่สมรสเป็นครั้งแรก ดังเช่นธรรมเนียมของชาวตะวันตก ว่าจะทรงรักษาสัญญาต่อกันอย่างซื่อตรง",
-      "(ถาม) ฝ่าพระบาทตั้งพระหฤทัยจะทรงรับหม่อมเจ้าหญิงรำไพพรรณีเป็นพระชายา เพื่อทรงถนอมทะนุบำรุงด้วยความเสน่หาและทรงพระเมตตาสืบไปจนตลอดฤา?",
-      "(ตอบ) ข้าพเจ้าตั้งใจเช่นนั้น",
-      "(ถาม) ท่านตั้งหฤทัยที่จะมอบองค์ของท่านเป็นพระชายาแห่งสมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้าประชาธิปกศักดิเดชน์ กรมขุนสุโขทัยธรรมราชา ด้วยความเสน่หาจงรักสมัครจะปฏิบัติอยู่ในพระโอวาทแห่งพระสามีสืบไปจนตลอดนั้นฤา?",
-      "(ตอบ) ข้าพเจ้าตั้งใจเช่นนั้น"
-     ],
-     "en": [
-      "The royally bestowed wedding took place on 26 August 1918 at the Varobhas Bimarn Hall, Bang Pa-In Palace, Ayutthaya. It was the first wedding held according to the form favoured by King Vajiravudh, with three special features:",
-      "For the first time, as in Western custom, the couple were asked questions and gave their promise to be faithful to each other.",
-      "(Question) Is Your Highness resolved to take Princess Rambhai Barni as your consort, to cherish her with love and kindness for all time?",
-      "(Answer) I am so resolved.",
-      "(Question) Are you resolved to give yourself as consort to Prince Prajadhipok of Sukhothai, with love and loyalty, and to follow your husband’s guidance for all time?",
-      "(Answer) I am so resolved."
-     ],
-     "zh": [
-      "1918年8月26日，御赐婚礼在大城府邦巴茵王宫的瓦罗帕披曼殿举行。这是首次按照拉玛六世倡导的仪式举办的婚礼，有三项特别之处：",
-      "首次仿照西方习俗，以问答形式让新人许下彼此忠诚的誓言。",
-      "（问）殿下是否决意迎娶兰派帕妮公主为王妃，并永远以爱与仁慈呵护她？",
-      "（答）我决意如此。",
-      "（问）你是否决意成为素可泰亲王的王妃，以爱与忠诚永远遵从夫君的教诲？",
-      "（答）我决意如此。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-13.webp",
-      "caption": {
-       "th": "ฉายพระรูปคู่วันอภิเษกสมรส",
-       "en": "The royal couple",
-       "zh": "新人合影"
-      }
-     },
-     {
-      "src": "/images/slides/p1-14.webp",
-      "caption": {
-       "th": "พระที่นั่งวโรภาษพิมาน",
-       "en": "Varobhas Bimarn Hall",
-       "zh": "瓦罗帕披曼殿"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2461",
-       "en": "1918",
-       "zh": "1918年"
-      },
-      "text": {
-       "th": "อภิเษกสมรส 26 สิงหาคม ณ พระราชวังบางปะอิน",
-       "en": "Royal wedding, 26 August, Bang Pa-In Palace",
-       "zh": "8月26日于邦巴茵王宫成婚"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 2 · พระมิ่งขวัญ",
-     "en": "Part 2 · The Beloved Consort",
-     "zh": "第二部分 · 挚爱的王妃"
-    },
-    "title": {
-     "th": "2.2 ทะเบียนแต่งงานและของชำร่วย",
-     "en": "2.2 The Marriage Register and Wedding Gifts",
-     "zh": "2.2 结婚登记簿与回礼"
-    },
-    "body": {
-     "th": [
-      "องค์คู่อภิเษกสมรสได้ทรงลงพระนามในสมุด “ทะเบียนแต่งงาน” เป็นคู่แรกในสยาม องค์คู่อภิเษกสมรสได้ทรงลงพระนามในสมุดทะเบียนแต่งงงาน เฉพาะพระพักตร์พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว ผู้ทรงลงพระปรมาภิไธยในช่องพระนามผู้สู่ขอตกแต่ง และช่อง ผู้ทรงเป็นประทานแลพยานในการแต่งงาน แล้วโปรดเกล้าฯให้เจ้านายชั้นพระบรมวงศ์ 12 พระองค์ ทรงลงพระนามเป็นพยานด้วย",
-      "การพระราชทานของชำร่วยงานอภิเษกสมรสเกิดขึ้นครั้งแรก คือแหวนทองคำลงยาประดับเพชรมีจารึกว่าอภิเษกบนลงยาสีเขียว และสมรสบนลงยาสีชมพู ด้านหลังตรงเนื้อทองสลักปี “อภิเษกสมรส ๒๔๖๑” พระราชทานเฉพาะเจ้านายชั้นพระบรมวงศ์ 12 พระองค์ที่ทรงลงพระนามเป็นพยาน"
-     ],
-     "en": [
-      "The couple were the first in Siam to sign a “marriage register”. They signed before King Vajiravudh, who signed as the one seeking the bride’s hand and as giver and witness, and then had twelve senior members of the royal family sign as witnesses.",
-      "Wedding favours were presented for the first time: enamelled gold rings set with a diamond, inscribed “Abhiseka” on green enamel and “Somrasa” (marriage) on pink, with “Royal Wedding 2461” engraved inside. They were given only to the twelve royal witnesses."
-     ],
-     "zh": [
-      "这对新人是暹罗首对在“结婚登记簿”上签名的夫妇。他们在拉玛六世面前签名，国王亲自签署求婚人及主婚证婚人栏，并命十二位高级王室成员签名作证。",
-      "婚礼首次赠送纪念回礼：镶钻珐琅金戒指，绿色珐琅上刻“灌顶”、粉色珐琅上刻“婚配”字样，戒指内侧刻有“佛历2461年成婚”，仅赐予十二位作证的王室成员。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-15.webp"
-     },
-     {
-      "src": "/images/slides/p1-16.webp",
-      "caption": {
-       "th": "สมุดทะเบียนแต่งงาน",
-       "en": "The marriage register",
-       "zh": "结婚登记簿"
-      }
-     },
-     {
-      "src": "/images/slides/p1-17.webp",
-      "caption": {
-       "th": "ลงพระนามในทะเบียนแต่งงาน",
-       "en": "Signatures in the register",
-       "zh": "登记簿上的签名"
-      }
-     },
-     {
-      "src": "/images/slides/p1-18.webp",
-      "caption": {
-       "th": "แหวนของชำร่วยอภิเษกสมรส",
-       "en": "Wedding ring favour",
-       "zh": "婚礼纪念戒指"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 2 · พระมิ่งขวัญ",
-     "en": "Part 2 · The Beloved Consort",
-     "zh": "第二部分 · 挚爱的王妃"
-    },
-    "title": {
-     "th": "2.3 วังศุโขทัย เรือนหอปลูกรัก",
-     "en": "2.3 Sukhothai Palace, Home of Their Love",
-     "zh": "2.3 素可泰宫：爱的新居"
-    },
-    "body": {
-     "th": [
-      "วังศุโขทัยนี้พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัวได้พระราชทานที่ดิน และสมเด็จพระศรีพัชรินทราบรมราชินีนาถ พระบรมราชชนนีได้โปรดเกล้า ฯ ให้สร้างตำหนักขึ้นพระราชทานเป็นเรือนหอ ให้แก่ เจ้าฟ้าประชาธิปกศักดิเดชน์ กรมขุนศุโขทัยธรรมราชา และหม่อมเจ้าหญิงรำไพพรรณี ประทับ และด้วยเหตุที่สมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้าประชาธิปกศักดิเดชน์ ทรงกรมเป็นกรมขุนศุโขไทยธรรมราชา ตั้งแต่ พ.ศ. 2448 วังนี้จึงมีพระนามว่า วังศุโขทัย และชวนให้ทรงคิดนำโอ่งดินเผาสุโขทัยมา ตกแต่งเป็นเครื่องประดับสนามในวัง",
-      "เมื่อแรกมีตำหนักสำคัญอยู่ในบริเวณวังเพียง 2 หลัง คือตำหนักใหญ่ และตำหนักริมคลองสามเสน ส่วนตำหนักไม้ที่อยู่เคียงกันกับตำหนักใหญ่ได้สร้างเพิ่มเติมขึ้นหลังจากที่เสด็จมาประทับแล้วราวสองถึงสามปี ในฐานะพระชายาทรงฝึกฝนเรียนรู้พระราชกิจ ทรงปกครองวังศุโขทัยตั้งแต่พระชนมายุเพียง 14 - 15 พรรษา ทรงครองพระองค์ร่วมกันในวิถีสมัยใหม่ โปรดอ่านหนังสือเพื่อข่าวสารและความรู้ ทรงกีฬาต่าง ๆ ทรงมีรสนิยมไปในทางเดียวกัน จึงเพิ่มพูนความกลมเกลียวผูกพัน"
-     ],
-     "en": [
-      "King Vajiravudh granted the land and Queen Saovabha had a residence built as a wedding home for Prince Prajadhipok and Princess Rambhai Barni. As the Prince had held the title Prince of Sukhothai since 1905, it was named Sukhothai Palace, which inspired them to decorate its lawns with Sukhothai earthenware jars.",
-      "At first the palace had two main buildings, the Great Residence and the residence by Samsen Canal; a wooden house beside the Great Residence was added two or three years later. As consort, she learned her royal duties and ran the palace from only 14 or 15 years of age. The couple lived in a modern way, loved reading for news and knowledge, played various sports and shared the same tastes, which deepened their bond."
-     ],
-     "zh": [
-      "拉玛六世赐予土地，邵瓦帕王太后下令建造宫邸，作为巴差提朴亲王与兰派帕妮公主的新居。亲王自1905年起受封素可泰亲王，故宫名为“素可泰宫”，他们还用素可泰陶缸装点庭院草坪。",
-      "起初宫内只有大殿和三森运河畔宫邸两座主要建筑，两三年后在大殿旁增建了木屋。作为王妃，她年仅14、15岁便学习王室事务、主持素可泰宫。两人过着现代生活，喜爱读书看报、从事各种运动，志趣相投，感情愈加深厚。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-19.webp",
-      "caption": {
-       "th": "วังศุโขทัย",
-       "en": "Sukhothai Palace",
-       "zh": "素可泰宫"
-      }
-     },
-     {
-      "src": "/images/slides/p1-20.webp",
-      "caption": {
-       "th": "พระชายาทรงศึกษาและจัดดอกไม้กรองมาลัย",
-       "en": "The consort, fond of study and garlands",
-       "zh": "好学、爱花环的王妃"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
-     "en": "Part 3 · The First Invested Queen of Siam",
-     "zh": "第三部分 · 暹罗首位受册封的王后"
-    },
-    "title": {
-     "th": "3.1 แต่งตั้งพระบรมราชินีครั้งแรกในสยาม",
-     "en": "3.1 Siam’s First Investiture of a Queen",
-     "zh": "3.1 暹罗首次王后册封大典"
-    },
-    "body": {
-     "th": [
-      "เมื่อวันที่ 25 กุมภาพันธ์ 2468 พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวทรงบรมราชาภิเษกเป็นพระมหากษัตริย์อย่างสมบูรณ์ ตามลำดับพระราชพิธีนั้น ทรงพระกรุณาโปรดเกล้าโปรดกระหม่อมให้พระเจ้าบรมวงศ์เธอ กรมพระยาดำรงราชานุภาพ เสนาบดีกระทรวงมุรธาธร อ่านประกาศกระแสพระบรมราชโองการ สถาปนาหม่อมเจ้ารำไพพรรณี ขึ้นเป็น สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี จบแล้วทรงหลั่งน้ำพระมหาสังข์ ทรงเจิม และ พระราชทานเครื่องราชอิสริยาภรณ์ มหาจักรีบรมราชวงศ์ กับเครื่องราชอิสริยาภรณ์นพรัตนราชวราภรณ์อันเป็นโบราณมงคล และเครื่องราชูปโภคสำหรับตำแหน่งพระอัครมเหสี",
-      "ต่อมาในเดือนมีนาคม ทรงพระกรุณาโปรดเกล้าฯ ให้สตรีมีศักดิ์เป็นนางสนองพระโอฐและนางพระกำนัล รับราชการในสมเด็จพระบรมราชินี นับเป็นครั้งแรกที่มีการสถาปนาพระอิสริยยศสมเด็จพระบรมราชินีในพระราชพิธีบรมราชาภิเษกของสยาม"
-     ],
-     "en": [
-      "On 25 February 1926 (B.E. 2468) King Prajadhipok was fully crowned. In the course of the ceremony, Prince Damrong Rajanubhab, Minister of the Privy Seal, read the royal command raising Princess Rambhai Barni to be Her Majesty Queen Rambhai Barni. The King then poured lustral water from the sacred conch, anointed her, and conferred on her the Order of the Royal House of Chakri, the ancient and auspicious Order of the Nine Gems, and the royal regalia of the principal queen.",
-      "In March, ladies of rank were appointed her ladies-in-waiting and maids of honour. It was the first time in Siam that the title of Queen was conferred within a coronation ceremony."
-     ],
-     "zh": [
-      "1926年2月25日（佛历2468年），巴差提朴国王举行完整的加冕大典。仪式中，掌玺大臣丹隆亲王宣读圣旨，册封兰派帕妮公主为兰派帕妮王后。国王随后以圣螺之水为她行灌顶礼、点圣油，并授予她却克里王室勋章、象征吉祥的九宝勋章以及正宫王后的御用器物。",
-      "同年三月，多位贵族女性被任命为王后的侍从女官。这是暹罗首次在加冕典礼中册封王后。"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-02.webp",
-       "en": "/images/slides/board-en-02.webp",
-       "zh": "/images/slides/board-en-02.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: พระบรมราชินีในรัชกาลที่ 7",
-       "en": "Board: Queen of King Rama VII",
-       "zh": "展板：拉玛七世王后"
-      }
-     },
-     {
-      "src": "/images/slides/p1-21.webp",
-      "caption": {
-       "th": "พระราชทานน้ำพระมหาสังข์ ณ พระที่นั่งไพศาลทักษิณ",
-       "en": "The investiture in the Phaisan Thaksin Hall",
-       "zh": "派讪他信殿中的册封"
-      }
-     },
-     {
-      "src": "/images/slides/p1-22.webp",
-      "caption": {
-       "th": "ทรงฉายในระหว่างพระราชพิธีบรมราชาภิเษก",
-       "en": "Portrait during the Coronation",
-       "zh": "加冕典礼期间的肖像"
-      }
-     },
-     {
-      "src": "/images/slides/p1-23.webp",
-      "caption": {
-       "th": "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี",
-       "en": "Queen Rambhai Barni",
-       "zh": "兰派帕妮王后"
-      }
-     }
-    ],
-    "videos": [
-     {
-      "id": "0tJWLOt6_mc",
-      "start": 1044,
-      "end": 1084,
-      "label": {
-       "th": "ชมวิดีโอ",
-       "en": "Watch video",
-       "zh": "观看视频"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2468",
-       "en": "1926",
-       "zh": "1926年"
-      },
-      "text": {
-       "th": "สถาปนาพระบรมราชินี 25 กุมภาพันธ์",
-       "en": "Invested as Queen, 25 February",
-       "zh": "2月25日受册封为王后"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
-     "en": "Part 3 · The First Invested Queen of Siam",
-     "zh": "第三部分 · 暹罗首位受册封的王后"
-    },
-    "title": {
-     "th": "3.2 เคียงคู่พระบารมี ณ ต่างแดน",
-     "en": "3.2 At the King’s Side Abroad",
-     "zh": "3.2 伴驾出访"
-    },
-    "body": {
-     "th": [
-      "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ทรงปรากฏพระองค์ในฐานะพระบรมราชินีเคียงคู่พระมหากษัตริย์สยามในการเสด็จฯ เยือนไม่ว่าจะเป็นในประเทศหรือต่างประเทศโดยตลอด อันเป็นการนำภาพลักษณ์พระจริยวัตรงดงาม เรียบง่าย และสง่างาม ตามยุคสมัย ให้เป็นที่ประจักษ์ต่อสื่อต่างประเทศเสมอ อาทิ ครั้งเสด็จฯ เยือนแคนาดา พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวทรงพระประชวร สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี เสด็จออกแทนพระองค์ ณ ห้องโถงบนเรือ เอมเพรส ออฟเจแปน พระราชทานพระราชวโรกาสให้ข้าราชการชั้นสูงของแคนาดาเข้าเฝ้า",
-      "ซึ่งตลอดรัชสมัยทรงเสด็จฯ ต่างประเทศรวม 4 ครั้ง คือ"
-     ],
-     "en": [
-      "Queen Rambhai Barni appeared at the King’s side on royal visits at home and abroad throughout the reign, presenting to the foreign press a graceful, simple and dignified manner in keeping with the times. During the visit to Canada, when the King was unwell, she received senior Canadian officials on his behalf in the hall of the liner Empress of Japan.",
-      "Throughout the reign there were four royal visits abroad:"
-     ],
-     "zh": [
-      "整个统治期间，兰派帕妮王后在国内外巡访中始终陪伴国王左右，以优雅、朴素而端庄的风范呈现在外国媒体面前。访问加拿大时，国王抱恙，王后在“日本皇后”号邮轮大厅代表国王接见加拿大高级官员。",
-      "在位期间共进行了四次出访："
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-03.webp",
-       "en": "/images/slides/board-en-03.webp",
-       "zh": "/images/slides/board-en-03.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: เสด็จฯ เคียงคู่พระบารมีต่างแดน",
-       "en": "Board: Royal Visits Abroad",
-       "zh": "展板：伴驾出访"
-      }
-     },
-     {
-      "src": "/images/slides/p1-35.webp"
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
-     "en": "Part 3 · The First Invested Queen of Siam",
-     "zh": "第三部分 · 暹罗首位受册封的王后"
-    },
-    "title": {
-     "th": "1) สิงคโปร์ ชวา และบาหลี",
-     "en": "1) Singapore, Java and Bali",
-     "zh": "1）新加坡、爪哇与巴厘"
-    },
-    "body": {
-     "th": [
-      "1) เสด็จฯ เยือนสิงคโปร์ ชวา และบาหลี ระหว่างวันที่ 31 กรกฎาคม – 11 ตุลาคม 2472",
-      "ขณะนั้นสิงคโปร์อยู่ภายใต้การปกครองของอังกฤษซึ่งพระองค์ได้รับเสด็จอย่างสมพระเกียรติ  ทอดพระเนตรกิจการและความเจริญก้าวหน้าของประเทศต่าง ๆ ซึ่งได้รับเทคโนโลยีและวิทยาการจากชาติตะวันตก เป็นแนวทางเพื่อใช้ปรับปรุงและพัฒนาประเทศ นอกจากนี้ยังทรงเจริญพระราชไมตรีกับทั้งบุคคลสำคัญและบุคคลอื่น ๆ ในสิงคโปร์อีกด้วย"
-     ],
-     "en": [
-      "Visit to Singapore, Java and Bali, 31 July – 11 October 1929",
-      "Singapore was then under British rule, and Their Majesties were received with full honours. They observed the affairs and progress of the countries, which had received technology and learning from the West, as guidance for improving and developing Siam, and strengthened friendships with leading figures and others in Singapore."
-     ],
-     "zh": [
-      "1929年7月31日至10月11日 访问新加坡、爪哇和巴厘",
-      "当时新加坡处于英国统治之下，国王与王后受到隆重接待。他们考察了各地引进西方科技与知识后的事业与进步，作为改良和发展国家的借鉴，并与新加坡各界人士增进友谊。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-24.webp"
-     },
-     {
-      "src": "/images/slides/p1-25.webp"
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2472",
-       "en": "1929",
-       "zh": "1929年"
-      },
-      "text": {
-       "th": "เสด็จฯ สิงคโปร์ ชวา บาหลี",
-       "en": "Visit to Singapore, Java and Bali",
-       "zh": "访问新加坡、爪哇、巴厘"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
-     "en": "Part 3 · The First Invested Queen of Siam",
-     "zh": "第三部分 · 暹罗首位受册封的王后"
-    },
-    "title": {
-     "th": "2) อินโดจีนของฝรั่งเศส",
-     "en": "2) French Indochina",
-     "zh": "2）法属印度支那"
-    },
-    "body": {
-     "th": [
-      "2) เสด็จฯ เยือนอินโดจีนแห่งฝรั่งเศส ระหว่างวันที่ 6 เมษายน – 8 พฤษภาคม 2473",
-      "ทรงพระกรุณาโปรดเกล้า ฯ ให้หล่อรูปช้างสำริดพระราชทานเป็นที่ระลึกในการเสด็จประพาสอินโดจีน เพื่อเป็นที่ระลึกและทรงขอบใจในการรับเสด็จ รูปช้างสำริดนี้ปัจจุบันตั้งอยู่ที่สวนสัตว์นครโฮจิมินห์ สาธารณรัฐสังคมนิยมเวียดนาม"
-     ],
-     "en": [
-      "Visit to French Indochina, 6 April – 8 May 1930",
-      "The King had a bronze elephant cast and presented it in remembrance of the visit and in gratitude for the welcome. The bronze elephant now stands in the Ho Chi Minh City zoo, Vietnam."
-     ],
-     "zh": [
-      "1930年4月6日至5月8日 访问法属印度支那",
-      "国王下令铸造铜象相赠，以纪念此次出访并答谢接待。这尊铜象如今仍立于越南胡志明市动物园。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-26.webp",
-      "caption": {
-       "th": "ช้างสำริดพระราชทานที่ระลึก",
-       "en": "The commemorative bronze elephant",
-       "zh": "纪念铜象"
-      }
-     },
-     {
-      "src": "/images/slides/p1-27.webp",
-      "caption": {
-       "th": "วิทยาลัยฝรั่งเศส-จีน เมืองโชลอง 16 เมษายน 2473",
-       "en": "Lycée Franco-chinois, Cholon, 16 April 1930",
-       "zh": "堤岸中法学校，1930年4月16日"
-      }
-     },
-     {
-      "src": "/images/slides/p1-28.webp",
-      "caption": {
-       "th": "อนุสาวรีย์ทหารญวนในมหาสงคราม 15 เมษายน 2473",
-       "en": "Memorial to Annamese soldiers of the Great War, 15 April 1930",
-       "zh": "一战安南士兵纪念碑，1930年4月15日"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2473",
-       "en": "1930",
-       "zh": "1930年"
-      },
-      "text": {
-       "th": "เสด็จฯ อินโดจีนของฝรั่งเศส",
-       "en": "Visit to French Indochina",
-       "zh": "访问法属印度支那"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
-     "en": "Part 3 · The First Invested Queen of Siam",
-     "zh": "第三部分 · 暹罗首位受册封的王后"
-    },
-    "title": {
-     "th": "3) สหรัฐอเมริกา แคนาดา และญี่ปุ่น",
-     "en": "3) United States, Canada and Japan",
-     "zh": "3）美国、加拿大与日本"
-    },
-    "body": {
-     "th": [
-      "3) เสด็จฯ เยือนสหรัฐอเมริกา แคนนาดา และญี่ปุ่น ระหว่างวันที่ 6 เมษายน – 28 กันยายน 2474",
-      "วัตถุประสงค์การเสด็จฯ มี 2 ประการ คือ เพื่อทรงศึกษาสภาพระบอบประชาธิปไตยของสหรัฐอเมริกา และเพื่อผ่าตัดพระเนตรที่ประชวรพระโรคต้อ พระองค์ได้พระราชทานสัมภาษณ์หนังสือพิมพ์นิวยอร์คไทม์ เมื่อวันที่ 27 เมษายน 2474 ถึงแนวพระราชดำริเรื่องการปกครองในการวางรากฐานการให้ประชาชนมีสิทธิในการออกเสียงเลือกตั้ง โดยเริ่มจากการปกครองตามแบบเทศบาล ก่อนที่จะมีการปกครองแบบรัฐสภาต่อไป"
-     ],
-     "en": [
-      "Visit to the United States, Canada and Japan, 6 April – 28 September 1931",
-      "The visit had two purposes: to study democracy in the United States, and for the King to have surgery for cataract. In an interview with The New York Times on 27 April 1931, the King set out his ideas on government: laying the ground for the people’s right to vote, beginning with municipal government, before moving on to parliamentary rule."
-     ],
-     "zh": [
-      "1931年4月6日至9月28日 访问美国、加拿大和日本",
-      "此行有两个目的：考察美国的民主制度，以及为国王的白内障施行手术。1931年4月27日，国王接受《纽约时报》采访，阐述其治国构想：先从市政自治入手，为人民行使选举权奠定基础，再迈向议会政治。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-29.webp"
-     },
-     {
-      "src": "/images/slides/p1-30.webp"
-     },
-     {
-      "src": "/images/slides/p1-31.webp"
-     },
-     {
-      "src": "/images/slides/p1-32.webp"
-     },
-     {
-      "src": "/images/slides/p1-33.webp"
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2474",
-       "en": "1931",
-       "zh": "1931年"
-      },
-      "text": {
-       "th": "เสด็จฯ สหรัฐอเมริกา แคนาดา ญี่ปุ่น",
-       "en": "Visit to the US, Canada and Japan",
-       "zh": "访问美国、加拿大、日本"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · ปฐมบรมราชินีแห่งสยาม",
-     "en": "Part 3 · The First Invested Queen of Siam",
-     "zh": "第三部分 · 暹罗首位受册封的王后"
-    },
-    "title": {
-     "th": "4) ยุโรป",
-     "en": "4) Europe",
-     "zh": "4）欧洲"
-    },
-    "body": {
-     "th": [
-      "4) เสด็จฯ เยือนยุโรป ระหว่างวันที่ 12 มกราคม 2476 - 27 สิงหาคม 2477",
-      "ภายหลังการเปลี่ยนแปลงการปกครอง ทรงเสด็จฯ เยือนยุโรป โดยเสด็จฯ เยือนประเทศฝรั่งเศส อิตาลี วาติกัน อังกฤษ เดนมาร์ก เยอรมนี เบลเยียม เชคโกสโลวาเกีย ฮังการี และสวิตเซอร์แลนด์ ตามลำดับ เพื่อทรงเจริญสัมพันธไมตรี และทอดพระเนตรความเคลื่อนไหวด้านการเมืองการปกครอง ทรงได้รับการถวายต้อนรับเป็นอย่างดีในฐานะองค์พระประมุขของประเทศไทย"
-     ],
-     "en": [
-      "Visit to Europe, 12 January – 27 August 1934 (B.E. 2476–2477)",
-      "After the change of government in 1932, Their Majesties visited France, Italy, the Vatican, England, Denmark, Germany, Belgium, Czechoslovakia, Hungary and Switzerland to strengthen friendship and observe political developments, and were warmly received as the sovereigns of Siam."
-     ],
-     "zh": [
-      "1934年1月12日至8月27日（佛历2476–2477年） 访问欧洲",
-      "政体变革之后，国王与王后先后访问法国、意大利、梵蒂冈、英国、丹麦、德国、比利时、捷克斯洛伐克、匈牙利和瑞士，增进邦交、考察政治动向，并以国家元首身份受到盛情款待。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-34.webp"
-     },
-     {
-      "src": "/images/slides/p1-36.webp"
-     },
-     {
-      "src": "/images/slides/p1-37.webp"
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2476",
-       "en": "1934",
-       "zh": "1934年"
-      },
-      "text": {
-       "th": "เสด็จฯ เยือนยุโรป",
-       "en": "Royal visit to Europe",
-       "zh": "出访欧洲"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 4 · พระบรมราชินีในรัชกาลที่ 7",
-     "en": "Part 4 · Queen of King Rama VII",
-     "zh": "第四部分 · 拉玛七世王后"
-    },
-    "title": {
-     "th": "เสด็จนิวัตประเทศไทยและสวนบ้านแก้ว",
-     "en": "Return to Thailand and Suan Ban Kaeo",
-     "zh": "归国与班盖园"
-    },
-    "body": {
-     "th": [
-      "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี เสด็จ ฯ เสด็จนิวัตประเทศไทย เมื่อ พ.ศ. 2492 ทรงอัญเชิญพระบรมอัฐิของพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวกลับมาประกอบพระราชพิธีตามธรรมเนียมราชประเพณีแล้ว ทรงมีพระราชประสงค์หาที่ดินในต่างจังหวัดไว้เป็นที่ประทับ จึงทรงซื้อที่ดินที่จังหวัดจันทบุรีโดยเรียกว่า “สวนบ้านแก้ว” และ ณ สถานที่แห่งนี้เอง ทรงสนับสนุนทำการเกษตรเพื่อเป็นการสาธิตแก่ประชาชน และได้ทรงส่งเสริมหัตถกรรมการทอเสื่อกกพื้นเมืองให้เจริญก้าวหน้าขึ้น"
-     ],
-     "en": [
-      "Queen Rambhai Barni returned to Thailand in 1949, bringing back King Prajadhipok’s ashes for rites according to royal tradition. Wishing to live in the provinces, she bought land in Chanthaburi and named it “Suan Ban Kaeo”. There she supported farming as a demonstration for the people and advanced the local craft of reed-mat weaving."
-     ],
-     "zh": [
-      "兰派帕妮王后于1949年回到泰国，迎回巴差提朴国王的骨灰，按王室传统举行仪式。她希望在外府定居，于是在尖竹汶府购置土地，命名为“班盖园”。在这里，她开展农业示范供民众学习，并推动本地蒲草席编织工艺的发展。"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-04.webp",
-       "en": "/images/slides/board-en-04.webp",
-       "zh": "/images/slides/board-en-04.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: ชีวิตหลังนิวัตประเทศและสวนบ้านแก้ว",
-       "en": "Board: Return and Suan Ban Kaeo",
-       "zh": "展板：归国与班盖园"
-      }
-     },
-     {
-      "src": "/images/slides/p1-38.webp"
-     },
-     {
-      "src": "/images/slides/p1-39.webp"
-     },
-     {
-      "src": "/images/slides/p1-40.webp"
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2492",
-       "en": "1949",
-       "zh": "1949年"
-      },
-      "text": {
-       "th": "นิวัตประเทศไทย และประทับที่สวนบ้านแก้ว",
-       "en": "Returned to Thailand; Suan Ban Kaeo",
-       "zh": "归国，定居班盖园"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 4 · พระบรมราชินีในรัชกาลที่ 7",
-     "en": "Part 4 · Queen of King Rama VII",
-     "zh": "第四部分 · 拉玛七世王后"
-    },
-    "title": {
-     "th": "บั้นปลายพระชนม์ชีพ",
-     "en": "Later Life",
-     "zh": "晚年"
-    },
-    "body": {
-     "th": [
-      "เมื่อพระองค์ทรงมีพระชนมายุสูงขึ้น มิได้เสด็จไปประทับที่สวนบ้านแก้ว โปรดเกล้าฯ ให้ขายสวนบ้านแก้วในราคาถูกแก่กระทรวงศึกษาธิการ ให้เป็นที่ตั้งวิทยาลัยครูรำไพพรรณี ต่อมา คือ มหาวิทยาลัยราชภัฏรำไพพรรณี ซึ่งยังคงอนุรักษ์พระตำหนักเป็นแหล่งเรียนรู้พระราชประวัติและพระราชกรณียกิจ ทรงรำลึกถึงพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัวเสมอ ที่จันทบุรี พระราชทานเงินสร้างอาคารโรงพยาบาล ทรงอุปถัมภ์เพื่อยกระดับและพัฒนาโรงพยาบาลจันทบุรีให้สามารถรับใช้ประชาชนจันทบุรีและจังหวัดใกล้เคียง ด้วยเหตุนี้โรงพยาบาลจึงได้รับพระราชทานนามใหม่ว่า โรงพยาบาลพระปกเกล้า จันทบุรี กระทั่งสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 เสด็จสวรรคตในวันที่ 22 พฤษภาคม 2527 ณ วังศุโขทัย สิริพระชนมพรรษา 79 พรรษา"
-     ],
-     "en": [
-      "As she grew older and no longer stayed at Suan Ban Kaeo, she had it sold at a low price to the Ministry of Education as the site of Rambhai Barni Teachers’ College, now Rambhai Barni Rajabhat University, which still preserves the royal residence as a place to learn about her life and work. Always remembering King Prajadhipok, in Chanthaburi she gave funds for hospital buildings and supported the improvement of Chanthaburi Hospital to serve the people of the province and its neighbours; it was renamed Prapokklao Hospital, Chanthaburi. Queen Rambhai Barni passed away on 22 May 1984 at Sukhothai Palace, aged 79."
-     ],
-     "zh": [
-      "年事渐高、不再居住班盖园后，王后以低价将其售予教育部，作为兰派帕妮师范学院的校址，即今兰派帕妮皇家大学，校内至今保存着王后行宫，作为了解其生平与事业的学习场所。王后始终缅怀巴差提朴国王，在尖竹汶捐资兴建医院楼宇，扶持尖竹汶医院发展以服务本府及邻近府的民众，该医院后获赐名“尖竹汶帕波告医院”。兰派帕妮王后于1984年5月22日在素可泰宫逝世，享年79岁。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p1-41.webp"
-     },
-     {
-      "src": "/images/slides/p1-42.webp"
-     },
-     {
-      "src": "/images/slides/p1-43.webp"
-     }
-    ],
-    "videos": [
-     {
-      "id": "mxkKNSFvB0s",
-      "start": 55,
-      "end": 133,
-      "label": {
-       "th": "ช่วงที่ 1",
-       "en": "Clip 1",
-       "zh": "片段 1"
-      }
-     },
-     {
-      "id": "mxkKNSFvB0s",
-      "start": 472,
-      "end": 522,
-      "label": {
-       "th": "ช่วงที่ 2",
-       "en": "Clip 2",
-       "zh": "片段 2"
-      }
-     },
-     {
-      "id": "mxkKNSFvB0s",
-      "start": 849,
-      "end": 963,
-      "label": {
-       "th": "ช่วงที่ 3",
-       "en": "Clip 3",
-       "zh": "片段 3"
-      }
-     },
-     {
-      "id": "mxkKNSFvB0s",
-      "start": 1336,
-      "end": 1556,
-      "label": {
-       "th": "ช่วงที่ 4",
-       "en": "Clip 4",
-       "zh": "片段 4"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2527",
-       "en": "1984",
-       "zh": "1984年"
-      },
-      "text": {
-       "th": "เสด็จสวรรคต 22 พฤษภาคม พระชนมพรรษา 79 พรรษา",
-       "en": "Passed away on 22 May, aged 79",
-       "zh": "5月22日逝世，享年79岁"
-      }
-     }
-    ]
-   }
-  ]
- },
- "zone-2-unesco": {
-  "title": {
-   "th": "100 ปี พระราชกรณียกิจ",
-   "en": "100 Years of Royal Contributions",
-   "zh": "王室事业100年"
-  },
-  "slides": [
-   {
-    "section": {
-     "th": "โซนที่ 1 · ยูเนสโกประกาศยกย่อง",
-     "en": "Part 1 · UNESCO Recognition",
-     "zh": "第一部分 · 联合国教科文组织表彰"
-    },
-    "title": {
-     "th": "ยูเนสโกประกาศยกย่อง",
-     "en": "Honoured by UNESCO",
-     "zh": "联合国教科文组织的表彰"
-    },
-    "body": {
-     "th": [
-      "ด้วยวันที่ 20 ธันวาคม 2567 เป็นวันครบรอบ 120 ปี แห่งวันพระราชสมภพ สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 และ วันที่ 25 กุมภาพันธ์ 2569 เป็นวันครบรอบ 100 ปี แห่งวันสถาปนาพระองค์เป็นสมเด็จพระบรมราชินี ในพระราชพิธีบรมราชาภิเษกของพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว",
-      "องค์การยูเนสโกในการประชุมสามัญ เมื่อวันที่ 13 พฤศจิกายน 2568 มีมติรับรองการประกาศยกย่องและร่วมเฉลิมฉลอง ปี 2569 – 2570 จำนวน 66 รายการ โดยรายการที่ 58 (การเรียงลำดับรายการเป็นตามลำดับอักษรชื่อประเทศที่เสนอ (A – Z) กรณีนี้มีประเทศที่ให้การสนับสนุนไว้ล่วงหน้า 5 ประเทศ คือ อียิปต์ ฝรั่งเศส ฮังการี ญี่ปุ่น และเวียดนาม) เป็น “วาระ 100 ปี พระราชกรณียกิจด้านการศึกษา การพัฒนาสังคม และความเสมอภาคทางเพศ ของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี” การประกาศเช่นนี้ถือเป็นการเฉลิมถือเป็นการเฉลิมพระเกียรติพระองค์ว่าทรงเป็น บุคคลสำคัญของโลก"
-     ],
-     "en": [
-      "20 December 2024 marked the 120th anniversary of the birth of Queen Rambhai Barni, Queen of King Rama VII, and 25 February 2026 the 100th anniversary of her investiture as Queen at the Coronation of King Prajadhipok.",
-      "On 13 November 2025 the UNESCO General Conference approved 66 anniversaries for commemoration in 2026–2027. Number 58 on the list (ordered alphabetically by proposing country; this one was supported in advance by five countries: Egypt, France, Hungary, Japan and Viet Nam) is “the centenary of the contributions of Queen Rambhai Barni to education, social development and gender equality”. The proclamation honours her as an eminent personality of the world."
-     ],
-     "zh": [
-      "2024年12月20日是拉玛七世王后兰派帕妮诞辰120周年；2026年2月25日是她在巴差提朴国王加冕典礼上受册封为王后100周年。",
-      "2025年11月13日，联合国教科文组织大会通过决议，确认2026–2027年度共同纪念的66项周年。名单第58项（按提名国名称字母排序；本项事先获得埃及、法国、匈牙利、日本和越南五国支持）为“兰派帕妮王后在教育、社会发展与性别平等方面贡献100周年”。此项公布彰显王后为世界杰出人物。"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-05.webp",
-       "en": "/images/slides/board-en-05.webp",
-       "zh": "/images/slides/board-en-05.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: ยูเนสโกประกาศยกย่อง",
-       "en": "Board: UNESCO Recognition",
-       "zh": "展板：联合国教科文组织表彰"
-      }
-     },
-     {
-      "src": "/images/slides/p2-45.webp"
-     },
-     {
-      "src": "/images/slides/p2-44.webp"
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2567",
-       "en": "2024",
-       "zh": "2024年"
-      },
-      "text": {
-       "th": "ครบ 120 ปี วันพระราชสมภพ",
-       "en": "120th anniversary of her birth",
-       "zh": "诞辰120周年"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2568",
-       "en": "2025",
-       "zh": "2025年"
-      },
-      "text": {
-       "th": "ยูเนสโกมีมติรับรองการประกาศยกย่อง",
-       "en": "UNESCO approves the commemoration",
-       "zh": "联合国教科文组织通过表彰决议"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2569",
-       "en": "2026",
-       "zh": "2026年"
-      },
-      "text": {
-       "th": "ครบ 100 ปี วันสถาปนาพระบรมราชินี",
-       "en": "Centenary of her investiture",
-       "zh": "册封王后100周年"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 2 · พระราชกรณียกิจด้านการศึกษา",
-     "en": "Part 2 · Royal Work for Education",
-     "zh": "第二部分 · 教育方面的王室事业"
-    },
-    "title": {
-     "th": "2.1 ทุนทรัพย์เพื่อการศึกษา",
-     "en": "2.1 Funds for Education",
-     "zh": "2.1 教育资助"
-    },
-    "body": {
-     "th": [
-      "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 ทรงเห็นความสำคัญของการเข้าถึงการศึกษาที่มีคุณภาพดีมาโดยตลอด ในส่วนพระองค์เอง ทรงมีพระอุปนิสัยในการเรียนรู้ตลอดพระชนมชีพ จึงทรงปรับพระองค์กับความผันแปรในพระราชสถานะหลายคราได้อย่างดี รวมทั้งยังทรงมีขัตติยะมานะ คือความหนักแน่นและความเพียรในการดำรงพระเกียรติ และการประกอบพระราชกรณียกิจอันเป็นประโยชน์แก่ประชาชน ครั้งยังประทับอยู่อังกฤษในช่วงสงครามโลกครั้งที่สองแม้ว่าจะอยู่ในความติดขัดขาดแคลน พระองค์ก็ยังพระราชทานทุนการศึกษาแก่เยาวชนชาวไทยอยู่เสมอด้วยเห็นถึงความสำคัญของการศึกษาในทุกขณะ"
-     ],
-     "en": [
-      "Queen Rambhai Barni always saw the importance of access to good education. A lifelong learner herself, she adapted well to the many changes in her position, and held with royal resolve and perseverance to her dignity and to work of benefit to the people. While living in England during the Second World War, even amid hardship and shortage, she continued to grant scholarships to young Thais, seeing that education matters at all times."
-     ],
-     "zh": [
-      "兰派帕妮王后一向重视人们接受优质教育的机会。她本人终身好学，因此能从容应对身份地位的多次变迁，并以王室的坚毅与恒心维护尊严、从事造福民众的事业。第二次世界大战期间旅居英国时，即使处境艰难、物资匮乏，她仍不断向泰国青年颁发奖学金，深知教育时时重要。"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-06.webp",
-       "en": "/images/slides/board-en-06.webp",
-       "zh": "/images/slides/board-en-06.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: พระราชกรณียกิจด้านการศึกษา",
-       "en": "Board: Work for Education",
-       "zh": "展板：教育事业"
-      }
-     },
-     {
-      "src": "/images/slides/p2-46.webp"
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 2 · พระราชกรณียกิจด้านการศึกษา",
-     "en": "Part 2 · Royal Work for Education",
-     "zh": "第二部分 · 教育方面的王室事业"
-    },
-    "title": {
-     "th": "2.2 ทุนทักษะเพื่อวิชาชีพ",
-     "en": "2.2 Skills for Livelihoods",
-     "zh": "2.2 职业技能资助"
-    },
-    "body": {
-     "th": [
-      "เมื่อเสด็จนิวัติพระนครเมื่อ ปี 2492 ทรงปรับเปลี่ยนพระองค์ตามพระราชสถานะที่เปลี่ยนแปลง โดยเสด็จฯ ไปประทับที่จังหวัดจันทบุรี ณ สวนบ้านแก้ว ทรงทำสวนทำไร่พัฒนาอาชีพแก่ชาวบ้านในพื้นที่เป็นเวลากว่า 18 ปี โดยที่พระองค์ทรงเรียนรู้ทักษะทั้งด้านเกษตรกรรม และหัตถกรรมพื้นบ้าน และนำความรู้ทักษะจากผู้เชี่ยวชาญเฉพาะด้านสมัยใหม่มาพัฒนาต่อยอดทักษะเดิมถ่ายทอดให้คนในท้องถิ่นใช้ประกอบอาชีพ รวมถึงพระองค์ยังทรงใส่พระทัยเรื่องการศึกษาของบรรดาเด็ก ๆ ที่แวดล้อม ทั้งลูกหลานข้าราชบริพาร คนงาน และช่างทอเสื่อ พระกรุณาพระราชทานคำแนะนำต่าง ๆ และพระราชทานทุนสำหรับการศึกษาด้วย",
-      "จนในช่วงปลายพระชนมชีพ ก็ได้ทรงขายสวนบ้านแก้วในราคาย่อมเยาให้แก่กระทรวงศึกษาธิการเพื่อใช้พื้นที่ตั้งเป็นวิทยาลัยครูจันทบุรี เพราะพระองค์ทรงเล็งเห็นประโยชน์ต่อประชาชนในภูมิภาคที่จะมีสถาบันการศึกษาขั้นสูง จะได้ไม่ต้องจากบ้านออกไปเรียนไกล ๆ ซึ่งวิทยาลัยครูนี้ต่อมาก็ได้พัฒนามาเป็นมหาวิทยาลัยราชภัฏรำไพพรรณีในปัจจุบัน"
-     ],
-     "en": [
-      "Returning to Bangkok in 1949, she adapted to her changed position and went to live at Suan Ban Kaeo, Chanthaburi, where for over 18 years she farmed and developed livelihoods for local people. She learned both farming and folk crafts, brought in modern knowledge from specialists to build on existing skills, and passed them on. She also cared for the education of the children around her—of courtiers, workers and mat weavers—giving advice and scholarships.",
-      "Towards the end of her life she sold Suan Ban Kaeo at a modest price to the Ministry of Education for Chanthaburi Teachers’ College, seeing the benefit of higher education in the region so people need not leave home to study far away. The college later became today’s Rambhai Barni Rajabhat University."
-     ],
-     "zh": [
-      "1949年归国后，她顺应身份的变化，定居尖竹汶府班盖园，18年多时间里耕作种植、帮助当地民众发展生计。她既学农业，也学民间手工艺，并引入专家的现代知识提升原有技能，再传授给当地人用于谋生。她还关心身边儿童——侍臣、工人和织席匠子女——的教育，给予指导和学费资助。",
-      "晚年她以低廉价格将班盖园售予教育部建立尖竹汶师范学院，因为她看到当地设立高等学府能让民众不必远离家乡求学。该学院后来发展为今天的兰派帕妮皇家大学。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p2-47.webp"
-     },
-     {
-      "src": "/images/slides/p2-48.webp"
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2492",
-       "en": "1949",
-       "zh": "1949年"
-      },
-      "text": {
-       "th": "เสด็จนิวัติ ประทับสวนบ้านแก้ว",
-       "en": "Return; life at Suan Ban Kaeo",
-       "zh": "归国，定居班盖园"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · พระราชกรณียกิจด้านการพัฒนาสังคม",
-     "en": "Part 3 · Royal Work for Social Development",
-     "zh": "第三部分 · 社会发展方面的王室事业"
-    },
-    "title": {
-     "th": "3.1 พัฒนาเกษตรกรรม",
-     "en": "3.1 Developing Agriculture",
-     "zh": "3.1 发展农业"
-    },
-    "body": {
-     "th": [
-      "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี ในรัชกาลที่ 7 นอกจากทรงสนับสนุนการศึกษาอย่างต่อเนื่องแล้วยังทรงใส่พระทัยในการพัฒนาคนในสังคมให้มีทักษะการดำรงชีพและทักษะอาชีพด้วย เมื่อหลังเสด็จนิวัตประเทศไทย ปี 2492 ทรงปรับพระองค์ตามพระราชสถานะ เสด็จฯ ประทับ สวนบ้านแก้ว จังหวัดจันทบุรี ทรงทำสวนทำไร่เป็นนักพัฒนาการเกษตร และพัฒนางานหัตถกรรม โดยพระองค์ทรงปรึกษากับผู้มีประสบการณ์ ความชำนาญเฉพาะศาสตร์ มาใช้พัฒนาทักษะองค์ความรู้ที่ประชาชนในท้องถิ่นมีอยู่เดิม ได้แก่",
-      "ด้านการเกษตร โปรดเกล้าฯ ให้ปลูกพืชหลายชนิดเพื่อความอยู่รอดยั่งยืนของไร่ ไม่ใช่พืชเศรษฐกิจเชิงเดี่ยว ทั้งยังไว้เลี้ยงวัวไว้ปราบหญ้า ใช้มูลวัวเป็นปุ๋ยแทนการใช้ปุ๋ยเคมี เลี้ยงเป็ดและไก่ไว้ออกไข่เพื่อประกอบอาหารพระราชทาน 3 มื้อ แก่คนงาน"
-     ],
-     "en": [
-      "Besides her constant support for education, Queen Rambhai Barni cared about giving people life and work skills. After returning to Thailand in 1949 she lived at Suan Ban Kaeo, Chanthaburi, farming and developing agriculture and handicrafts, consulting experienced specialists to build on the knowledge local people already had:",
-      "Agriculture: she had many kinds of crops grown for a sustainable farm rather than a single cash crop; raised cattle to keep down weeds and used their manure instead of chemical fertiliser; and kept ducks and chickens whose eggs went into the three daily meals provided for workers."
-     ],
-     "zh": [
-      "除持续支持教育外，兰派帕妮王后还关心培养民众的生活与职业技能。1949年归国后，她住在尖竹汶府班盖园，亲自耕作、推动农业与手工艺发展，并请教各领域行家，在当地人原有知识基础上加以提升：",
-      "农业方面：种植多种作物以实现农场可持续发展，而非单一经济作物；养牛除草，以牛粪代替化肥；养鸭养鸡产蛋，用于为工人提供一日三餐。"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-07.webp",
-       "en": "/images/slides/board-en-07.webp",
-       "zh": "/images/slides/board-en-07.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: พระราชกรณียกิจด้านการพัฒนาสังคม",
-       "en": "Board: Work for Social Development",
-       "zh": "展板：社会发展事业"
-      }
-     },
-     {
-      "src": "/images/slides/p2-49.webp"
-     },
-     {
-      "src": "/images/slides/p2-50.webp"
-     },
-     {
-      "src": "/images/slides/p2-51.webp"
-     },
-     {
-      "src": "/images/slides/p2-55.webp"
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · พระราชกรณียกิจด้านการพัฒนาสังคม",
-     "en": "Part 3 · Royal Work for Social Development",
-     "zh": "第三部分 · 社会发展方面的王室事业"
-    },
-    "title": {
-     "th": "3.1 หัตถกรรมทอเสื่อ สบก. (เสื่อสมเด็จฯ)",
-     "en": "3.1 Mat Weaving: “Somdet Mats”",
-     "zh": "3.1 草席手工艺：“王后草席”"
-    },
-    "body": {
-     "th": [
-      "ด้านหัตถกรรม พระองค์ทรงสนพระทัยและมีพระราชมานะในการทรงฝึกทักษะการทอเสื่อกกพื้นถิ่น โดยทรงปรึกษากับช่างทอเสื่อในพื้นที่ในการปรับเส้นใยให้มีขนาดเล็กลง แล้วโปรดเกล้าฯ ให้พระอนุชาผู้เป็นอาจารย์วิชาเคมี มหาวิทยาลัยในประเทศสิงคโปร์ ช่วยคิดวิธีย้อมสีเสื่อให้สีไม่ตก และทรงแนะนำการประยุกต์ลวดลายใหม่ๆ มาทอเสื่อ จากการทรงมีประสบการณืจากลวดลายผ้าในราชสำนัก รวมถึงการปักผ้าลวดลายสีสันสวยงามที่เคยได้ทอดพระเนตรครั้งเสด็จฯ เยือนประเทศฮังการี แล้วทรงนำผืนเสื่อที่ได้มาประดิษฐ์เป็นวัสดุเครื่องใช้ที่เหมาะแก่ความต้องการของตลาดในยุคสมัย อาทิ กระเป๋าถือสตรี ที่รองจานรองแก้วน้ำ และกล่องกระดาษทิชชู ออกจำหน่ายในฐานะเป็นงานฝีมือชาวบ้าน ตราสัญลักษณ์ สบก สวนบ้านแก้ว ที่รู้จักกันแพร่หลายในนาม เสื่อสมเด็จฯ จึงได้เป็นอาชีพเสริมแก่หญิงชาวบ้านสืบมาถึงปัจจุบัน"
-     ],
-     "en": [
-      "Handicrafts: she took a keen interest in local reed-mat weaving. Consulting local weavers, she had the fibres made finer, asked her younger brother, a chemistry lecturer at a university in Singapore, to devise colour-fast dyes, and suggested new patterns drawn from court textiles and the colourful embroidery she had seen in Hungary. The mats were made into goods suited to the market—handbags, placemats, coasters and tissue boxes—sold as village craftwork under the SBK Suan Ban Kaeo mark. Widely known as “Somdet mats”, they still provide extra income for village women today."
-     ],
-     "zh": [
-      "手工艺方面：王后对当地蒲草席编织十分投入。她与本地织匠商议，将纤维加工得更细；请在新加坡大学教授化学的弟弟研究不褪色的染法；并从宫廷织物纹样以及访问匈牙利时所见的彩色刺绣中汲取灵感，设计新花样。草席被制成适合市场需求的用品——女士手提包、餐垫、杯垫、纸巾盒等——以班盖园“SBK”标志作为民间手工艺品出售。这些广为人知的“王后草席”至今仍是村中妇女的副业收入。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p2-56.webp"
-     },
-     {
-      "src": "/images/slides/p2-53.webp"
-     },
-     {
-      "src": "/images/slides/p2-54.webp"
-     },
-     {
-      "src": "/images/slides/p2-52.webp"
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 3 · พระราชกรณียกิจด้านการพัฒนาสังคม",
-     "en": "Part 3 · Royal Work for Social Development",
-     "zh": "第三部分 · 社会发展方面的王室事业"
-    },
-    "title": {
-     "th": "3.2 พัฒนาสาธารณสุขในท้องถิ่น",
-     "en": "3.2 Local Public Health",
-     "zh": "3.2 发展地方卫生事业"
-    },
-    "body": {
-     "th": [
-      "นอกจากนั้นพระองค์ยังสนับสนุนให้ประชาชนมีคุณภาพชีวิตที่ดีด้านสุขภาพ โดยเมื่อปี 2496 ได้พระราชทานตึกผ่าตัดแก่โรงพยาบาลประจำจังหวัด และพระราชทานชื่อว่า ตึกประชาธิปก ด้วยทรงอุทิศพระราชกุศลถายพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว ความทราบถึงรัฐบาลจึงได้จัดสรรงบประมาณขยายโรงพยาบาลและเปลี่ยนชื่อเป็น โรงพยาบาลพระปกเกล้า ปัจจุบันพัฒนาเป็นโรงพยาบาลศูนย์ที่ทันสมัยให้บริการทางการแพทย์ การพยาบาลแก่ประชาชนในจังหวัดจันทบุรี และในภูมิภาคตะวันออก"
-     ],
-     "en": [
-      "She also supported the people’s health. In 1953 she gave an operating-theatre building to the provincial hospital, naming it the Prajadhipok Building in dedication of merit to King Prajadhipok. When the government learned of this it allotted a budget to expand the hospital and renamed it Prapokklao Hospital, now a modern regional centre serving the people of Chanthaburi and eastern Thailand."
-     ],
-     "zh": [
-      "王后也关心民众健康。1953年，她向府立医院捐建手术楼，命名为“巴差提朴楼”，以功德回向巴差提朴国王。政府得知后拨款扩建医院，并更名为帕波告医院，如今已发展为现代化的区域中心医院，服务尖竹汶府及泰国东部民众。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p2-57.webp"
-     },
-     {
-      "src": "/images/slides/p2-58.webp"
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2496",
-       "en": "1953",
-       "zh": "1953年"
-      },
-      "text": {
-       "th": "พระราชทานตึกผ่าตัด “ตึกประชาธิปก”",
-       "en": "Gave the Prajadhipok operating-theatre building",
-       "zh": "捐建“巴差提朴”手术楼"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 4 · สนับสนุนความเสมอภาคทางเพศ",
-     "en": "Part 4 · Supporting Gender Equality",
-     "zh": "第四部分 · 支持性别平等"
-    },
-    "title": {
-     "th": "4.1 พระองค์อย่างสู่กฎหมาย",
-     "en": "4.1 From Royal Example to Law",
-     "zh": "4.1 从王室表率到立法"
-    },
-    "body": {
-     "th": [
-      "พระราชมรดกพิธีสถาปนาพระบรมราชินีในพระราชพิธีบรมราชาภิเษก ซึ่งเกิดขึ้นครั้งแรกในสมัยพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว ได้ทรงพระกรุณาโปรดเกล้าฯ แต่งตั้งหม่อมเจ้าหญิงรำไพพรรณีเป็น สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินี เมื่อวันที่ 25 กุมภาพันธ์ 2468 อันเป็นพระราชวิสัยทัศน์ที่สอดประสานกับความเคลื่อนไหวในโลกของการเรียกร้องส่งเสริมสถานภาพสตรี โดยตลอดรัชสมัยรัชกาลที่ 7 พระองค์ทรงเคียงข้างพระบรมราชสวามีในการเสด็จฯ เยือนทั้งในประเทศ และต่างประเทศ อันเป็นการนำภาพลักษณ์ เรียบง่าย และสง่างาม เพื่อเจริญสัมพันธไมตรีเป็นที่ประจักษ์ต่อนานาอารยประเทศอยู่เสมอ",
-      "การปรากฎพระองค์เคียงคู่ของพระมหากษัตริย์และพระบรมราชินี นั้นอาจนับได้ว่าเป็นธรรมเนียมการแสดงถึงการยกย่องให้เกียรติแบบครองคู่สมรสคนเดียว อันเป็นการดำรงพระองค์เป็นตัวอย่างแก่สังคมไทยในสมัยนั้นที่มักเป็นแบบหนึ่งผัวหลายเมีย โดยมีการตรากฎหมายสำคัญที่เรียกว่า “พระราชบัญญัติแก้ไขเพิ่มเติมกฎหมายลักษณะผัวเมีย พุทธศักราช 2473” กล่าวได้ว่า เป็นกฎหมายฉบับแรกที่รับรองสถานะหญิงที่เป็นภรรยาด้วยทะเบียนสมรสและการหย่า",
-      "ทว่าการเริ่มต้นของการเปลี่ยนแปลงค่านิยมดั้งเดิมที่ยอมรับให้ชายมีภรรยาได้หลายคนมาเป็นสังคมผัวเดียวเมียเดียวมิใช่เรื่องง่าย ทรงใช้วิธีการละมุนละม่อมด้วยการตราพระราชบัญญัตินี้ไว้ตั้งแต่ปี 2473 และให้มีผลบังคับใช้เมื่อวันที่ 1 เมษายน 2475 หรืออีก 2 ปีต่อมา พระราชบัญญัติฉบับนี้ระบุให้มีการจดทะเบียนสมรส จดทะเบียนหย่า และจดทะเบียนรับรองบุตร เพื่อทดแทนธรรมเนียมดั้งเดิมเป็นครั้งแรกในสังคมไทย"
-     ],
-     "en": [
-      "The investiture of a Queen at the coronation took place for the first time in King Prajadhipok’s reign: on 25 February 1926 Princess Rambhai Barni was made Her Majesty Queen Rambhai Barni, a far-sighted step in harmony with the world movement to advance the status of women. Throughout the reign she was at the King’s side on visits at home and abroad, presenting a simple and dignified image that strengthened friendship among nations.",
-      "The King and Queen appearing side by side can be seen as honouring marriage to a single spouse, an example to a Thai society then commonly polygamous. An important law followed—the Act Amending the Law on Husband and Wife, B.E. 2473 (1930)—arguably the first to recognise a wife’s status through registration of marriage and divorce.",
-      "Changing the old acceptance of several wives into monogamy was not easy. A gentle approach was taken: the Act was passed in 1930 but came into force two years later, on 1 April 1932. For the first time in Thai society it required registration of marriage, divorce and recognition of children, replacing traditional custom."
-     ],
-     "zh": [
-      "在加冕典礼中册封王后，始于巴差提朴国王时期：1926年2月25日，兰派帕妮公主受封为王后。这一富有远见之举，与当时世界上提升妇女地位的潮流相呼应。在位期间，王后始终陪伴国王巡访国内外，以朴素端庄的形象增进与各国的友好关系。",
-      "国王与王后并肩出现，可视为对一夫一妻制的尊崇，为当时普遍一夫多妻的泰国社会树立了榜样。其后颁布了重要法律《佛历2473年（1930年）夫妻法修正案》，可谓首部以结婚与离婚登记承认妻子地位的法律。",
-      "将允许多妻的传统观念转为一夫一妻并非易事。政府采取温和方式：1930年颁布该法，两年后即1932年4月1日起施行。该法规定办理结婚登记、离婚登记和认领子女登记，首次在泰国社会取代传统习俗。"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-08.webp",
-       "en": "/images/slides/board-en-08.webp",
-       "zh": "/images/slides/board-en-08.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: ความเสมอภาคทางเพศ",
-       "en": "Board: Gender Equality",
-       "zh": "展板：性别平等"
-      }
-     },
-     {
-      "src": "/images/slides/p2-59.webp",
-      "caption": {
-       "th": "พระบาทสมเด็จพระปกเกล้าฯ และสมเด็จพระนางเจ้ารำไพพรรณี",
-       "en": "King Prajadhipok and Queen Rambhai Barni",
-       "zh": "巴差提朴国王与兰派帕妮王后"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2468",
-       "en": "1926",
-       "zh": "1926年"
-      },
-      "text": {
-       "th": "สถาปนาพระบรมราชินี",
-       "en": "Investiture as Queen",
-       "zh": "册封王后"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2473",
-       "en": "1930",
-       "zh": "1930年"
-      },
-      "text": {
-       "th": "ตราพระราชบัญญัติแก้ไขเพิ่มเติมกฎหมายลักษณะผัวเมีย",
-       "en": "Amendment to the law on husband and wife",
-       "zh": "颁布夫妻法修正案"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2475",
-       "en": "1932",
-       "zh": "1932年"
-      },
-      "text": {
-       "th": "กฎหมายมีผลบังคับใช้ 1 เมษายน",
-       "en": "The law takes effect on 1 April",
-       "zh": "4月1日法律施行"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "โซนที่ 4 · สนับสนุนความเสมอภาคทางเพศ",
-     "en": "Part 4 · Supporting Gender Equality",
-     "zh": "第四部分 · 支持性别平等"
-    },
-    "title": {
-     "th": "4.2 การศึกษาชายและหญิง",
-     "en": "4.2 Education for Men and Women",
-     "zh": "4.2 男女教育"
-    },
-    "body": {
-     "th": [
-      "ในสมัยรัชกาลที่ 7 ทรงมีพระบรมราชาบายให้เร่งรัดการจัดการศึกษาขั้นพื้นฐานจนบรรลุได้ถึงราวร้อยละ 80 ของจำนวนตำบลในประเทศ มีทั้งโรงเรียนชาย หญิง และสหศึกษา และเมื่อจุฬาลงกรณ์มหาวิทยาลัย สามารถประสาทปริญญาได้ ก็ทรงโปรดเกล้าฯ ให้หญิงได้เข้าศึกษาพร้อมกับชายได้ นับเป็นช่วงเปลี่ยนผ่านของกระแสการจัดการอุดมศึกษาในประเทศไทย จากการอุดมศึกษาเพื่อชนชั้นนำมาเป็นเพื่อสังคมโดยรวม มิได้มุ่งเน้นการสร้างบุคลากรเพื่อรองรับระบบราชการซึ่งเคยเป็นภารกิจหลักของจุฬาลงกรณ์มหาวิทยาลัยนับแต่แรกตั้ง"
-     ],
-     "en": [
-      "In the reign of King Rama VII, the King’s policy was to speed up basic education until it reached about 80 per cent of the country’s sub-districts, with boys’, girls’ and co-educational schools. When Chulalongkorn University could confer degrees, he had women admitted to study alongside men—a turning point in Thai higher education, from education for an elite to education for society as a whole, no longer aimed only at producing staff for the civil service, which had been the university’s main task since its founding."
-     ],
-     "zh": [
-      "拉玛七世时期，国王推行加速普及基础教育的政策，使学校覆盖全国约80%的区，设有男校、女校和男女合校。当朱拉隆功大学能够授予学位时，国王准许女性与男性一同入学。这是泰国高等教育的转折点：从面向精英转为面向全社会，不再仅以培养公务人员为目标——那曾是该大学创立以来的主要任务。"
-     ]
-    },
-    "images": [
-     {
-      "src": "/images/slides/p2-60.webp"
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "ข้อมูลเพิ่มเติม",
-     "en": "More Information",
-     "zh": "更多信息"
-    },
-    "title": {
-     "th": "มูลนิธิประชาธิปก-รำไพพรรณี",
-     "en": "Prachathipok-Rambhai Barni Foundation",
-     "zh": "巴差提朴-兰派帕妮基金会"
-    },
-    "body": {
-     "th": [
-      "ทรงก่อตั้งมูลนิธิประชาธิปก พ.ศ. 2518 ด้วยทุนเริ่มต้นกว่า 2.7 ล้านบาท เพื่อสนับสนุนโรงพยาบาลพระปกเกล้า จันทบุรี วิทยาลัยพยาบาลพระปกเกล้า และวิทยาลัยครูจันทบุรี ต่อมาเปลี่ยนชื่อเป็นมูลนิธิประชาธิปก-รำไพพรรณี"
-     ],
-     "en": [
-      "She founded the Prachathipok Foundation in 1975 with initial funds of about 2.7 million baht to support Phra Pokklao Hospital in Chanthaburi, its nursing college and the teacher college. It was renamed the Prachathipok-Rambhai Barni Foundation in 1985."
-     ],
-     "zh": [
-      "她于1975年以约270万泰铢创立巴差提朴基金会，用于支持尖竹汶府的巴差提朴医院、护理学院和师范学院。1985年基金会更名为“巴差提朴-兰派帕妮基金会”。"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-09.webp",
-       "en": "/images/slides/board-en-09.webp",
-       "zh": "/images/slides/board-en-09.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: มูลนิธิประชาธิปก-รำไพพรรณี",
-       "en": "Board: Prachathipok-Rambhai Barni Foundation",
-       "zh": "展板：巴差提朴-兰派帕妮基金会"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2499",
-       "en": "BE 2499 (1956)",
-       "zh": "1956年"
-      },
-      "text": {
-       "th": "โรงพยาบาลพระปกเกล้า จันทบุรี ก่อสร้างเสร็จสมบูรณ์",
-       "en": "Phra Pokklao Hospital in Chanthaburi completed",
-       "zh": "尖竹汶府巴差提朴医院落成"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2518",
-       "en": "BE 2518 (1975)",
-       "zh": "1975年"
-      },
-      "text": {
-       "th": "ก่อตั้งมูลนิธิประชาธิปก",
-       "en": "Prachathipok Foundation established",
-       "zh": "巴差提朴基金会成立"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2528",
-       "en": "BE 2528 (1985)",
-       "zh": "1985年"
-      },
-      "text": {
-       "th": "เปลี่ยนชื่อเป็นมูลนิธิประชาธิปก-รำไพพรรณี 11 พฤศจิกายน",
-       "en": "Renamed Prachathipok-Rambhai Barni Foundation on 11 November",
-       "zh": "11月11日更名为巴差提朴-兰派帕妮基金会"
-      }
-     }
-    ]
-   },
-   {
-    "section": {
-     "th": "ข้อมูลเพิ่มเติม",
-     "en": "More Information",
-     "zh": "更多信息"
-    },
-    "title": {
-     "th": "พิพิธภัณฑ์พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว",
-     "en": "Phra Pokklao Museum",
-     "zh": "巴差提朴国王博物馆"
-    },
-    "body": {
-     "th": [
-      "พิพิธภัณฑ์เป็นแหล่งเรียนรู้ที่เผยแพร่คุณูปการของพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว และสมเด็จพระนางเจ้ารำไพพรรณี รวมถึงพัฒนาการประชาธิปไตยไทย ผ่านนิทรรศการและการให้บริการค้นคว้าข้อมูล ปัจจุบันอยู่ระหว่างการปรับปรุงอาคารและนิทรรศการ"
-     ],
-     "en": [
-      "The museum shares the legacy of King Prajadhipok and Queen Rambhai Barni and the development of Thai democracy through exhibitions and research services. It is currently being renovated, and a new exhibition is expected in late 2027."
-     ],
-     "zh": [
-      "博物馆通过展览和研究服务，传播巴差提朴国王与兰派帕妮王后的贡献，以及泰国民主的发展历程。博物馆目前正在翻修，新展览预计于2027年底开放。"
-     ]
-    },
-    "images": [
-     {
-      "src": {
-       "th": "/images/slides/board-th-10.webp",
-       "en": "/images/slides/board-en-10.webp",
-       "zh": "/images/slides/board-en-10.webp"
-      },
-      "caption": {
-       "th": "บอร์ด: พิพิธภัณฑ์พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว",
-       "en": "Board: Phra Pokklao Museum",
-       "zh": "展板：巴差提朴国王博物馆"
-      }
-     }
-    ],
-    "years": [
-     {
-      "year": {
-       "th": "พ.ศ. 2545",
-       "en": "BE 2545 (2002)",
-       "zh": "2002年"
-      },
-      "text": {
-       "th": "เปิดพิพิธภัณฑ์อย่างเป็นทางการ 7 ธันวาคม",
-       "en": "Museum officially opened on 7 December",
-       "zh": "12月7日博物馆正式开馆"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2551",
-       "en": "BE 2551 (2008)",
-       "zh": "2008年"
-      },
-      "text": {
-       "th": "เปิดนิทรรศการถาวรสมเด็จพระนางเจ้ารำไพพรรณี 9 มกราคม",
-       "en": "Permanent exhibition on Queen Rambhai Barni opened on 9 January",
-       "zh": "1月9日兰派帕妮王后常设展开放"
-      }
-     },
-     {
-      "year": {
-       "th": "พ.ศ. 2565",
-       "en": "BE 2565 (2022)",
-       "zh": "2022年"
-      },
-      "text": {
-       "th": "เปิดศูนย์การเรียนรู้ประชาธิปไตย 14 มิถุนายน",
-       "en": "Democracy Learning Centre opened on 14 June",
-       "zh": "6月14日民主学习中心开放"
-      }
-     },
-     {
-      "year": {
-       "th": "ปลายปี พ.ศ. 2570",
-       "en": "Late BE 2570 (2027)",
-       "zh": "2027年底"
-      },
-      "text": {
-       "th": "คาดว่าจะเปิดนิทรรศการใหม่",
-       "en": "New exhibition expected",
-       "zh": "新展览预计开放"
-      }
-     }
-    ]
-   }
-  ]
- }
+  }
 }

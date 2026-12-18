@@ -19,3 +19,7 @@ coverage/
 # ชุดติดตั้งที่สร้างจากสคริปต์ (สร้างใหม่ได้ด้วย python tools/build_hostatom.py)
 deploy-hostatom/
 deploy-updates/
+
+# คลิปวิดีโอสไลด์ (ไฟล์ใหญ่ ไม่เก็บใน git — อยู่ใน deploy-updates / Final Version)
+frontend/public/videos/slides/
+deploy-windows/public/videos/slides/

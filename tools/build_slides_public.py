@@ -8,7 +8,7 @@ out = os.path.join(root, 'deploy-updates', 'slides-public-v83')
 
 files = ['index.html', 'sw.js', 'registerSW.js', 'manifest.webmanifest', 'version.txt', 'build.txt']
 files += [os.path.basename(p) for p in glob.glob(os.path.join(base, 'workbox-*.js'))]
-for d in ('assets', 'images/slides'):
+for d in ('assets', 'images/slides', 'videos/slides'):
     for r, _, fs in os.walk(os.path.join(base, d)):
         files += [os.path.relpath(os.path.join(r, f), base).replace(os.sep, '/') for f in fs]
 
